@@ -1,0 +1,1313 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-default-color-scheme=light>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="wpsze">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="全球大氣環流現象 一個非常經典且有趣的全球大氣環流現象：無論是在北半球還是南半球，中高緯度的高空（對流層中上部到平流層）基本上都被強勁的西風所統治。 這聽起來可能有點反直覺，畢竟地面上有信風（東風）、中緯度西風和極地東風，但到了高空，情況就變得出奇地統一。   以下是造成這種「全球高空皆西風」局面的核心邏輯： 1. 根本驅動力：南北溫差 太陽輻射在赤道最強，極地最弱。這導致赤道大氣的溫度遠高於極地">
+<meta property="og:type" content="article">
+<meta property="og:title" content="高空西風帶與三圈環流 | Three-cell circulation and upper-level westerly winds">
+<meta property="og:url" content="https://waipangsze.github.io/2026/02/23/Three-cell-circulation-and-upper-level-westerly-winds/index.html">
+<meta property="og:site_name" content="wpsze">
+<meta property="og:description" content="全球大氣環流現象 一個非常經典且有趣的全球大氣環流現象：無論是在北半球還是南半球，中高緯度的高空（對流層中上部到平流層）基本上都被強勁的西風所統治。 這聽起來可能有點反直覺，畢竟地面上有信風（東風）、中緯度西風和極地東風，但到了高空，情況就變得出奇地統一。   以下是造成這種「全球高空皆西風」局面的核心邏輯： 1. 根本驅動力：南北溫差 太陽輻射在赤道最強，極地最弱。這導致赤道大氣的溫度遠高於極地">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://i.imgur.com/co63hRF.png">
+<meta property="article:published_time" content="2026-02-22T22:57:00.000Z">
+<meta property="article:modified_time" content="2026-03-02T13:06:11.583Z">
+<meta property="article:author" content="wpsze">
+<meta property="article:tag" content="NWP">
+<meta property="article:tag" content="WRF">
+<meta property="article:tag" content="MPAS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i.imgur.com/co63hRF.png">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>高空西風帶與三圈環流 | Three-cell circulation and upper-level westerly winds - wpsze</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"waipangsze.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"F7MK-FcxSomhtc1N3hIUDA"},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+
+  
+    <!-- Google tag (gtag.js) -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        Fluid.utils.createScript("https://www.googletagmanager.com/gtag/js?id=F7MK-FcxSomhtc1N3hIUDA", function() {
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', 'F7MK-FcxSomhtc1N3hIUDA');
+        });
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>wpsze</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>Home</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>Archives</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Categories</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>Tags</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>Links</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/bookmark/" target="_self">
+                <i class="iconfont icon-bookmark"></i>
+                <span>Bookmarks</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-books"></i>
+                <span>Docs</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/categories/Physics/" target="_self">
+                    <i class="iconfont icon-plan"></i>
+                    <span>Physics</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/categories/Maths/" target="_self">
+                    <i class="iconfont icon-plan"></i>
+                    <span>Maths</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/categories/CFD/" target="_self">
+                    <i class="iconfont icon-plan"></i>
+                    <span>CFD</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/categories/ML/" target="_self">
+                    <i class="iconfont icon-plan"></i>
+                    <span>ML</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/categories/Meteorology/" target="_self">
+                    <i class="iconfont icon-plan"></i>
+                    <span>Meteorology</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/categories/MPAS/" target="_self">
+                    <i class="iconfont icon-plan"></i>
+                    <span>MPAS</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/categories/PALM/" target="_self">
+                    <i class="iconfont icon-plan"></i>
+                    <span>PALM</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/monitor/" target="_self">
+                    
+                    <span>Real Time Monitoring</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>About Me</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://i.imgur.com/co63hRF.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="高空西風帶與三圈環流 | Three-cell circulation and upper-level westerly winds"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-02-23 06:57" pubdate>
+          February 23, 2026 am
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          4.4k words
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          37 mins
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> views
+        </span>
+        
+
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">高空西風帶與三圈環流 | Three-cell circulation and upper-level westerly winds</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="全球大氣環流現象">全球大氣環流現象</h1>
+<p>一個非常經典且有趣的全球大氣環流現象：<strong>無論是在北半球還是南半球，中高緯度的高空（對流層中上部到平流層）基本上都被強勁的西風所統治。</strong></p>
+<p>這聽起來可能有點反直覺，畢竟地面上有信風（東風）、中緯度西風和極地東風，但到了高空，情況就變得出奇地統一。</p>
+<p><img src="https://i.imgur.com/co63hRF.png" srcset="/img/loading.gif" lazyload /> <img
+src="https://i.imgur.com/XCXawzE.png" srcset="/img/loading.gif" lazyload /></p>
+<p>以下是造成這種「全球高空皆西風」局面的核心邏輯：</p>
+<h2 id="根本驅動力南北溫差">1. 根本驅動力：南北溫差</h2>
+<p>太陽輻射在赤道最強，極地最弱。這導致赤道大氣的溫度遠高於極地。</p>
+<ul>
+<li><strong>熱脹冷縮：</strong>
+赤道上空的空氣受熱膨脹，大氣層厚度大，相同高度的氣壓較高。</li>
+<li><strong>氣壓梯度：</strong>
+這種溫差在南北方向上形成了一個巨大的<strong>水平氣壓梯度力</strong>（從赤道指向兩極）。</li>
+</ul>
+<h2 id="高空氣壓場南高北低">2. 高空氣壓場：南高北低</h2>
+<p>由於赤道熱、極地冷，在萬米高空，赤道上方維持高壓，而極地上方則是低壓。</p>
+<ul>
+<li><strong>北半球：</strong> 氣壓梯度力由南向北。</li>
+<li><strong>南半球：</strong> 氣壓梯度力由北向南。</li>
+</ul>
+<h2 id="地轉偏向力科氏力的調味">3. 地轉偏向力（科氏力）的“調味”</h2>
+<p>空氣一旦在高空開始從赤道向兩極流動，地轉偏向力就會介入：</p>
+<ul>
+<li><strong>在北半球：</strong>
+運動物體向<strong>右</strong>偏。向北流動的氣流向右偏轉，最後變成了自西向東的<strong>西風</strong>。</li>
+<li><strong>在南半球：</strong>
+運動物體向<strong>左</strong>偏。向南流動的氣流向左偏轉，結果也變成了自西向東的<strong>西風</strong>。</li>
+</ul>
+<h2 id="總結">總結</h2>
+<p>我們可以用一個簡單的邏輯鏈來概括：</p>
+<div class="note note-primary">
+            <p><strong>赤道熱/極地冷</strong> <strong>高空氣壓赤道高/極地低</strong><strong>氣流向極地運動</strong> <strong>地轉偏向力使其偏轉</strong><strong>形成全球性高空西風（地轉風）</strong>。</p>
+          </div>
+<h2 id="這種現象的實際影響">這種現象的實際影響</h2>
+<ul>
+<li><strong>噴流（Jet Stream）：</strong>
+這種高空西風在對流層頂附近會形成時速極快的「空中走廊」。</li>
+<li><strong>民航飛行：</strong>
+這種西風對航空影響極大。從中國飛往美國（自西向東）通常比回程快得多，就是因為在高空可以「順風順水」地利用這些盛行西風。</li>
+</ul>
+<hr />
+<h1 id="噴流jet-stream">噴流（Jet Stream)</h1>
+<p>既然你對<strong>噴流（Jet
+Stream）</strong>感興趣，那我們就像剝洋蔥一樣，看看這些在大氣高層縱橫馳騁的「超級高速公路」到底是怎麼回事。</p>
+<p>噴流不僅是高空西風的加強版，它也是地球大氣層中能量最集中的地方。</p>
+<p><img src="https://i.imgur.com/4MONocN.png" srcset="/img/loading.gif" lazyload /></p>
+<h2 id="噴流的長相狹長而強勁">1. 噴流的「長相」：狹長而強勁</h2>
+<p>噴流通常位於對流層頂（海拔約 7-12
+公里），長可達數千公里，寬幾百公里，厚度卻只有幾公里。</p>
+<ul>
+<li><strong>速度極快：</strong> 中心風速通常超過 <span
+class="math inline">\(30 \text{ m/s}\)</span>（約 <span
+class="math inline">\(108 \text{ km/h}\)</span> ），強悍時甚至能達到
+<span class="math inline">\(100 \text{ m/s}\)</span> 以上。</li>
+<li><strong>位置：</strong>
+主要分佈在中高緯度地區。最著名的兩條是<strong>極鋒噴流</strong>（Polar
+Jet）和<strong>副熱帶噴流</strong>（Subtropical Jet）。</li>
+</ul>
+<h2 id="為什麼會形成噴口">2. 為什麼會形成「噴口」？</h2>
+<p>雖然全球高空都是西風，但噴流之所以「噴」起來，是因為那裡有<strong>極其劇烈的溫差</strong>。</p>
+<ul>
+<li><strong>溫度階梯：</strong>
+當冷氣團和暖氣團在高空狹路相逢時，氣壓梯度力會瞬間飆升。</li>
+<li><strong>熱力風關係：</strong>
+物理學上的「熱力風」原理告訴我們，水平溫差越大的地方，風速隨高度增加得越快。在極地冷空氣和赤道暖空氣交界的地方，西風被壓縮成了細長的高速氣流帶。</li>
+</ul>
+<h2 id="噴流的調皮羅斯貝波rossby-waves">3.
+噴流的「調皮」：羅斯貝波（Rossby Waves）</h2>
+<p>噴流並不是平直的，它像一條在空中扭動的巨蛇。這種巨大的波動被稱為<strong>羅斯貝波</strong>。</p>
+<ul>
+<li><strong>脊（Ridge）：</strong>
+噴流向北凸起，帶來南方的暖空氣，天空晴朗。</li>
+<li><strong>槽（Trough）：</strong>
+噴流向南凹陷，引導北極的冷空氣南下。</li>
+</ul>
+<h2 id="它如何主宰我們的天氣">4. 它如何主宰我們的天氣？</h2>
+<p>噴流不僅是天氣的“搬運工”，更是“製造機”：</p>
+<table>
+
+<thead>
+<tr>
+<th>影響方面</th>
+<th>現象描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>寒流爆發</strong></td>
+<td>當噴流波動劇烈（大槽大脊）時，北極的冷空氣會順著「槽」一路狂飆南下，引發極端降溫。</td>
+</tr>
+<tr>
+<td><strong>氣旋生成</strong></td>
+<td>在噴流槽的東側，空氣劇烈上升，是地面氣旋和強降雨的「助產士」。</td>
+</tr>
+<tr>
+<td><strong>航空飛行</strong></td>
+<td>飛行員會盡量躲避逆向噴流（費油、顛簸），並尋找順向噴流以節省時間和燃料。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="現在的隱憂氣候變遷的影響">5. 現在的隱憂：氣候變遷的影響</h2>
+<p>有個科學假說認為，隨著北極暖化的速度超過赤道（北極放大效應），南北溫差正在縮小。這可能導致噴流變得「鬆垮」且波動更慢。</p>
+<ul>
+<li><strong>後果：</strong>
+天氣系統會在一個地方“卡住”，導致原本幾天的降雨變成持續數週的洪澇，或者持久的旱災。</li>
+</ul>
+<hr />
+<h1 id="三圈環流">三圈環流</h1>
+<p>經典的大氣環流<strong>三圈環流模型</strong>。如果把地球大氣比喻成一個巨大的熱力發動機，這三個對流單元（Cells）就是它的三個核心齒輪。</p>
+<p>有趣的是，這三個齒輪的「驅動方式」完全不同。</p>
+<p><img src="https://i.imgur.com/YZ7XIWl.png" srcset="/img/loading.gif" lazyload /></p>
+<h2 id="哈德里環流圈-hadley-cell-動力來源">1. 哈德里環流圈 (Hadley Cell)
+—— “動力來源”</h2>
+<p>這是最強大的對流單元，位於赤道到緯度 <span
+class="math inline">\(30^\circ\)</span> 之間。</p>
+<ul>
+<li><strong>成因：</strong>
+赤道受熱最強，空氣劇烈上升，並在高空向極地流動。</li>
+<li><strong>結果：</strong> * 在北緯 <span
+class="math inline">\(30^\circ\)</span>
+附近，氣流因地轉偏向力和冷卻而下沉，形成<strong>副熱帶高壓帶</strong>（這就是為什麼世界許多大沙漠都在這個緯度）。</li>
+<li>近地面氣流折回赤道，形成<strong>信風</strong>（東北信風/東南信風）。</li>
+</ul>
+<h2 id="極地環流圈-polar-cell-冷鋒哨兵">2. 極地環流圈 (Polar Cell) ——
+“冷鋒哨兵”</h2>
+<p>位於緯度 <span class="math inline">\(60^\circ\)</span>
+到極點之間。</p>
+<ul>
+<li><strong>成因：</strong>
+極地極度寒冷，空氣重而下沉，在地面形成高壓。</li>
+<li><strong>結果：</strong>
+冷空氣向低緯度流動，形成<strong>極地東風</strong>。</li>
+<li>在 <span class="math inline">\(60^\circ\)</span>
+附近與暖空氣相遇並被迫抬升。</li>
+</ul>
+<h2 id="費雷爾環流圈-ferrel-cell-從動的齒輪">3. 費雷爾環流圈 (Ferrel
+Cell) —— “從動的齒輪”</h2>
+<p>位於 <span class="math inline">\(30^\circ\)</span> 到 <span
+class="math inline">\(60^\circ\)</span>
+之間（中緯度地區）。它是最特殊的一個，因為它是<strong>被動</strong>運行的。</p>
+<ul>
+<li><strong>特殊性：</strong>
+它不像前兩者是靠熱力驅動（熱升冷降），而是像一個夾在兩個大齒輪之間的「中介齒輪」。</li>
+<li><strong>結果：</strong> 為了補位，這裡的空氣在 <span
+class="math inline">\(30^\circ\)</span> 下沉，在 <span
+class="math inline">\(60^\circ\)</span> 上升。</li>
+<li>這種逆向轉動在地轉偏向力的作用下，造就了我們熟悉的<strong>盛行西風帶</strong>。</li>
+</ul>
+<h2 id="噴流與這三個齒輪的關係">噴流與這三個「齒輪」的關係</h2>
+<p>噴流其實就產生在這些環流圈的<strong>交界處</strong>，因為那裡是溫差最劇烈、氣壓梯度最陡峭的地方：</p>
+<ol type="1">
+<li><strong>亞熱帶噴流 (Subtropical Jet)：</strong> 位於 <strong>Hadley
+Cell</strong> 和 <strong>Ferrel Cell</strong> 的交會處（約 <span
+class="math inline">\(30^\circ\)</span> 上空）。</li>
+<li><strong>極鋒噴流 (Polar Front Jet)：</strong> 位於 <strong>Ferrel
+Cell</strong> 和 <strong>Polar Cell</strong> 的交會處（約 <span
+class="math inline">\(60^\circ\)</span> 上空）。</li>
+</ol>
+<div class="note note-primary">
+            <p><strong>關鍵點：</strong>極鋒噴流通常比亞熱帶噴流更強、波動更大，因為它面對的是極地冷氣團和中緯度暖氣團的直接硬碰硬。</p>
+          </div>
+<h2
+id="為什麼這個模型只是理想化的">為什麼這個模型只是「理想化」的？</h2>
+<p>雖然三圈環流解釋了全球風帶，但現實中它並不是完美連續的圓環：</p>
+<ul>
+<li><strong>海陸差異：</strong>
+陸地和海洋的比熱容不同，打碎了連續的氣壓帶。</li>
+<li><strong>季節移動：</strong>
+隨著太陽直射點的移動，這三個齒輪會整體「北漂」或「南移」。</li>
+</ul>
+<hr />
+<h1 id="矛盾-ferrel-cell-高空偏南風受地轉偏向力影響不應該變成東風">矛盾:
+Ferrel Cell
+高空偏南風受地轉偏向力影響，不應該變成<strong>東風</strong></h1>
+<p>這是一個非常敏銳的觀察！你可能發現了其中的「矛盾」：在<strong>三圈環流模型</strong>的簡化示意圖中，費雷爾環流（Ferrel
+Cell）在地面是西風，但在高空，氣流似乎是從北向南（北半球）移動的。</p>
+<div class="note note-primary">
+            <p>依直覺，高空偏南風受地轉偏向力影響，不應該變成<strong>東風</strong>嗎？</p>
+          </div>
+<p>事實恰恰相反：<strong>費雷爾環流圈的高空依然是強勁的西風。</strong>
+這裡有兩個核心原因可以解釋這個「反常」現象：</p>
+<h2 id="熱力風效應的統治力最核心原因">1.
+「熱力風」效應的統治力（最核心原因）</h2>
+<p>三圈環流主要描述的是<strong>經向（南北方向）</strong>的空氣翻轉，但它忽略了一個更強大的力量：<strong>全球性的南北溫差。</strong></p>
+<ul>
+<li><strong>溫差製造壓力差：</strong>
+無論哪個對流層單元，赤道方向總是比極地向溫暖。這意味著在任何緯度，只要你往高處走，赤道方向的大氣柱都會比極地方向的更「厚」（氣壓更高）。</li>
+<li><strong>西風累加：</strong>
+這種由溫差引起的氣壓梯度力，在對流層中隨高度增加而增強。</li>
+<li><strong>結果：</strong>
+這種力量遠比費雷爾環流那點微弱的南北移動（經向環流）要強。它強制性地讓整個中緯度高空維持著自西向東的運動。</li>
+</ul>
+<h2 id="費雷爾環流其實是個從動齒輪">2. 費雷爾環流其實是個“從動齒輪”</h2>
+<p>你提到的費雷爾環流在氣象學上被稱為 <strong>動力驅動</strong> 而非
+<strong>熱力驅動</strong>。</p>
+<ul>
+<li>它不像哈德里環流那樣靠受熱上升，它是被兩側的哈德里環流和極地環流像齒輪一樣「帶」著轉的。</li>
+<li>在高空，費雷爾環流那股微弱的由北向南（北半球）的回流，實際上被極其強勁的<strong>西風急流（Jet
+Stream）</strong>給淹沒了。</li>
+</ul>
+<h2 id="動量輸送從低緯度借來的力量">3. 動量輸送：從低緯度借來的力量</h2>
+<p>哈德里環流在赤道上升時，攜帶著巨大的<strong>角動量</strong>（因為赤道轉得最快）。當這些氣流在高空向極地移動進入中緯度（費雷爾環流區）時，由於旋轉半徑縮小，為了守恆，它的西風速度會變得極快。</p>
+<h2 id="總結高空風的真實面貌">總結：高空風的真實面貌</h2>
+<p>如果我們把費雷爾環流圈的高空風拆解開，你會看到：</p>
+<ul>
+<li><strong>南北分量（經向）：</strong>
+非常微弱，表現為從北向南（北半球）。</li>
+<li><strong>東西分量（緯向）：</strong> 極為強大，表現為盛行西風。</li>
+</ul>
+<p><strong>兩者疊加的結果：</strong>
+空氣在高空並不是簡單的南北循環，而是以一種<strong>極快的速度一邊自西向東旋轉，一邊極其緩慢地向南偏移。
+</strong></p>
+<h2 id="換句話說">換句話說：</h2>
+<div class="note note-primary">
+            <p>在地面，費雷爾環流表現為<strong>西風</strong>（盛行西風帶）；到了高空，它依然是<strong>西風</strong>，而且是更猛烈的西風（噴流就在其邊緣）。</p>
+          </div>
+<hr />
+<h1
+id="大氣環流中一個非常穩健的季節性規律">大氣環流中一個非常穩健的季節性規律</h1>
+<p>大氣環流中一個非常穩健的季節性規律：<strong>無論在哪個半球，冬季的高空西風（及噴流）都顯著強於夏季。</strong></p>
+<p>要理解這個現象，我們不需要複雜的公式，只需要抓住一個核心邏輯：<strong>溫差驅動風速。</strong></p>
+<h2 id="核心原理南北溫差的陡峭度">1. 核心原理：南北溫差的“陡峭度”</h2>
+<p>高空西風的動力來源是<strong>熱帶與極地之間的溫差</strong>。</p>
+<ul>
+<li><strong>夏季：</strong>
+極地進入極晝，接收的太陽輻射增加，雖然還是比赤道涼快，但差距縮小了。大氣層變得相對“平緩”，氣壓梯度力較小。</li>
+<li><strong>冬季：</strong>
+極地進入極夜，完全沒有陽光，氣溫驟降；而赤道依然炎熱。這種<strong>劇烈的南北溫差</strong>導致了極高的氣壓梯度。</li>
+</ul>
+<div class="note note-primary">
+            <p><strong>物理直覺：</strong>想像一個溜滑梯。夏季的溫差像是緩坡，空氣滑下來的速度（風速）較慢；冬季的溫差像是一個陡峭的斷崖，空氣「墜落」的速度極快。</p>
+          </div>
+<h2 id="噴流的中心移動與增強">2. 噴流的中心移動與增強</h2>
+<p>由於冬季冷氣團極為強盛，它會將南北交界處的「主戰場」（鋒區）向低緯度推送：</p>
+<ul>
+<li><strong>風速：</strong> 冬季噴流的平均風速通常是夏季的 <strong>2
+倍</strong>左右。在強冷空氣爆發時，中心風速甚至能超過 <span
+class="math inline">\(100 \text{ m/s}\)</span> 。</li>
+<li><strong>位置：</strong>
+冬季噴流會更向<strong>赤道方向</strong>偏移（南移至北緯 <span
+class="math inline">\(30^\circ\)</span>
+附近）；夏季則會向<strong>極地方向</strong>退縮（北移至北緯 <span
+class="math inline">\(40^\circ\)</span>-<span
+class="math inline">\(50^\circ\)</span> 附近）。</li>
+</ul>
+<h2 id="為什麼北半球的冬季西風比南半球更狂野">3.
+為什麼北半球的冬季西風比南半球更「狂野」？</h2>
+<p>雖然兩個半球都有這個規律，但北半球的冬季西風更具戲劇性。</p>
+<ul>
+<li><strong>海陸分佈：</strong>
+北半球有巨大的青藏高原、洛磯山脈。當強勁的西風吹過這些高山時，會產生劇烈的波動（羅斯貝波）。</li>
+<li><strong>阻塞高壓：</strong>
+這種強波動力會導致冬季頻繁出現“阻塞高壓”，讓原本平直的西風變得彎曲，從而引發極其劇烈的寒潮。</li>
+</ul>
+<h2 id="對生活的實際影響">4. 對生活的實際影響</h2>
+<ul>
+<li><strong>民航：</strong>
+冬季從北京飛往洛杉磯（順風），飛行時間往往比夏季短；但回程（逆風）則會比夏季更慢、更耗油，甚至可能因為逆風太強需要中途加油。</li>
+<li><strong>極端天氣：</strong>
+如果冬季噴流變得異常強烈且不穩定，它就像一根失去控制的水管，會把北極的「冷氣」直接甩到南方，造成類似
+2021 年德州那樣的極寒天氣。</li>
+</ul>
+<h2 id="總結-1">總結</h2>
+<p><strong>冬天的西風更強，本質上是因為地球在努力平衡極地和赤道之間巨大的「熱量虧空」。</strong></p>
+<h1 id="熱力風方程thermal-wind-equation">熱力風方程（Thermal Wind
+Equation）</h1>
+<p>釋高空西風及其季節性增強的核心工具是<strong>熱力風方程（Thermal Wind
+Equation）</strong>。高空西風並非獨立存在，<strong>它是地轉偏向力（Coriolis
+Force）與水平溫度梯度耦合的結果</strong>。</p>
+<h2 id="基礎控制方程地轉流-geostrophic-flow">1. 基礎控制方程：地轉流
+(Geostrophic Flow)</h2>
+<p>在對流層中上部，摩擦力可忽略，大氣運動處於<strong>地轉平衡狀態</strong>。其水平運動方程為：</p>
+<p><span class="math display">\[f u_g = -\frac{1}{\rho} \frac{\partial
+p}{\partial y}, \quad f v_g = \frac{1}{\rho} \frac{\partial p}{\partial
+x}\]</span></p>
+<p>其中：<span class="math inline">\(f = 2\Omega \sin \phi\)</span>
+是科里奧利參數（北半球 <span class="math inline">\(f &gt;
+0\)</span>）。<span class="math inline">\((u_g, v_g)\)</span>
+是地轉風的緯向和經向分量。</p>
+<p>為了簡化，我們考慮<strong>靜力學平衡（Hydrostatic
+Balance）</strong>：<span class="math inline">\(\frac{\partial
+p}{\partial z} = -\rho g\)</span>。結合狀態方程 <span
+class="math inline">\(p = \rho RT\)</span>，引入位勢高度 <span
+class="math inline">\(Z\)</span>，地轉風可寫為：</p>
+<p><span class="math display">\[u_g = -\frac{g}{f} \frac{\partial
+Z}{\partial y}, \quad v_g = \frac{g}{f} \frac{\partial Z}{\partial
+x}\]</span></p>
+<h2 id="熱力風方程-the-thermal-wind-equation">2. 熱力風方程 (The Thermal
+Wind Equation)</h2>
+<p><img src="https://i.imgur.com/aRn1sSh.png" srcset="/img/loading.gif" lazyload /></p>
+<p><span class="math display">\[
+\begin{align}
+\mathbf{v}_g &amp;= \frac{1}{f} \mathbf{k} \times \nabla_p \Phi \\
+\mathbf{v}_T &amp;= \frac{1}{f} \mathbf{k} \times \nabla_p ( \Phi_1 -
+\Phi_0 ) \\
+\mathbf{v}_T &amp;= \frac{R}{f} \ln \left [ \frac{p_0}{p_1}\right ]
+\mathbf{k} \times \nabla_p \overline{T} \\
+\end{align}
+\tag{1}
+\]</span></p>
+<ul>
+<li>The thermal wind vector (<span
+class="math inline">\(\mathbf{v}_T\)</span>) is the difference between
+the upper-level wind and lower-level wind (<span
+class="math inline">\(\mathbf{v}_{g,upper} -
+\mathbf{v}_{g,lower}\)</span>)</li>
+<li>subscript "p" on the gradient operator denotes gradient on a
+constant pressure surface</li>
+</ul>
+<p><span class="math display">\[
+\begin{align}
+&amp;\text{(1) Geostrophic Balance} \\
+&amp;v_g = \frac{1}{f} \frac{\partial \Phi}{\partial x} \quad \text{and}
+\quad u_g = -\frac{1}{f} \frac{\partial \Phi}{\partial y} \\[1.2em]
+&amp;\text{(2) Hydrostatic Balance}  \\
+&amp;\frac{\partial \Phi}{\partial p} = -\alpha =
+-\frac{RT}{p}  \\[1.2em]
+&amp;\text{Combine (1) and (2)} \nonumber \\
+&amp;p \frac{\partial v_g}{\partial p} \equiv \frac{\partial
+v_g}{\partial \ln p} = -\frac{R}{f} \left( \frac{\partial T}{\partial x}
+\right)_p  \\[0.8em]
+&amp;p \frac{\partial u_g}{\partial p} \equiv \frac{\partial
+u_g}{\partial \ln p} = +\frac{R}{f} \left( \frac{\partial T}{\partial y}
+\right)_p  \\
+\end{align}
+\tag{2}
+\]</span></p>
+<p><strong>熱力風定義為地轉風隨高度的垂直剪切</strong>
+。通過對地轉風方程關於氣壓 <span class="math inline">\(p\)</span>
+求導，並利用靜力學方程，可以得到經典的熱力風方程（以 <span
+class="math inline">\(p\)</span> 為座標）：</p>
+<p><span class="math display">\[\frac{\partial u_g}{\partial p}
+=  \frac{R}{f p} \left( \frac{\partial T}{\partial y} \right)_p, \quad
+\frac{\partial v_g}{\partial p} = -\frac{R}{f p} \left( \frac{\partial
+T}{\partial x} \right)_p\]</span></p>
+<p>若以高度 <span class="math inline">\(z\)</span>
+為座標，則近似為：</p>
+<p><span class="math display">\[\frac{\partial u_g}{\partial z} \approx
+-\frac{g}{f T_0} \frac{\partial T}{\partial y}\]</span></p>
+<ul>
+<li><strong>數學物理含義</strong>：符號判斷： 在北半球（<span
+class="math inline">\(f &gt;
+0\)</span>），大氣溫度通常隨緯度增加而降低（<span
+class="math inline">\(\frac{\partial T}{\partial y} &lt;
+0\)</span>，指向北）。</li>
+<li><strong>西風增強</strong>： 根據公式，<span
+class="math inline">\(\frac{\partial u_g}{\partial z} &gt;
+0\)</span>。這意味著隨著高度增加，緯向風速 <span
+class="math inline">\(u_g\)</span> 會向正方向（西風）不斷累積增強。</li>
+<li><strong>全球一致性</strong>：
+<ul>
+<li>北半球：<span class="math inline">\(\frac{\partial T}{\partial y}
+&lt; 0, f &gt; 0 \implies \text{西風隨高度增加}\)</span>。</li>
+<li>南半球：<span class="math inline">\(\frac{\partial T}{\partial y}
+&gt; 0\)</span>（向南變冷）, <span class="math inline">\(f &lt; 0
+\implies \text{西風隨高度增加}\)</span>。</li>
+<li><strong>這完美解釋了為什麼兩半球高空皆為西風</strong>。</li>
+</ul></li>
+</ul>
+<h2 id="為什麼冬天西風更強">3. 為什麼冬天西風更強？</h2>
+<p>現在我們利用 <span class="math inline">\(\frac{\partial u_g}{\partial
+z} \propto -\frac{\partial T}{\partial y}\)</span>
+來分析季節變化。<strong>緯向溫差的變化高空西風（特別是噴流）的速度可以看作是底層風速加上熱力風的累加</strong>：</p>
+<p><span class="math display">\[u_g(z) = u_g(0) + \int_{0}^{z} \left(
+-\frac{g}{f T_0} \frac{\partial T}{\partial y} \right) dz\]</span></p>
+<ul>
+<li><strong>冬季（Winter）</strong>：
+太陽直射點在另一半球，極地進入極夜，放射冷卻極強，而熱帶溫度維持較高。這使得經向溫度梯度
+<span class="math inline">\(|\frac{\partial T}{\partial y}|\)</span>
+達到全年最大值。</li>
+<li><strong>夏季（Summer）</strong>：
+太陽直射點移向本半球高緯度，極地受熱增加，南北溫差縮小，<span
+class="math inline">\(|\frac{\partial T}{\partial y}|\)</span>
+變小。</li>
+</ul>
+<h3 id="結論">結論</h3>
+<p>由於冬季的 <span class="math inline">\(\left| \frac{\partial
+T}{\partial y} \right|_{winter} \gg \left| \frac{\partial T}{\partial y}
+\right|_{summer}\)</span>，根據<strong>熱力風方程</strong>，<strong>冬季高空的垂直風剪切極大</strong>。從地面累加到對流層頂，冬季的西風動能遠高於夏季。</p>
+<h2 id="角動量守恒的視角-angular-momentum-conservation">4.
+角動量守恒的視角 (Angular Momentum Conservation)</h2>
+<p>除了熱力風平衡，還必須考慮<strong>哈德里環流（Hadley
+Cell）</strong>的貢獻。空氣從赤道（旋轉半徑 <span
+class="math inline">\(R_{earth}\)</span>）向極地移動時，根據角動量守恒。為了保持
+<span class="math inline">\(L\)</span> 不變，緯向速度 <span
+class="math inline">\(u\)</span> 必須劇烈增加。冬季：
+哈德里環流顯著加強且向低緯度偏移，將更多的角動量從赤道向中緯度輸送。噴流位置：
+這也是為什麼亞熱帶噴流（Subtropical
+Jet）在冬季會變得極其尖銳且位置南移。</p>
+<p>總結從物理學角度看，高空西風是<strong>斜壓性（Baroclinicity）</strong>的體現。<strong>冬季極地與赤道之間巨大的能量勢位差，通過熱力風平衡轉化成了猛烈的高空西風動能。</strong></p>
+<h1 id="references">References</h1>
+<ol type="1">
+<li><a
+target="_blank" rel="noopener" href="https://ocw.mit.edu/courses/12-307-weather-and-climate-laboratory-spring-2009/b5b2713aee9842960630961e0e4e7a52_thermal_wind.pdf">Thermal
+wind | MIT</a></li>
+<li><a
+target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/1940221983720740264?share_code=ofeSJs5tWn0O&amp;utm_psn=2009757221345566825">不少地理老师讲错了，三圈环流存在局限！中纬度高空也是西风！</a></li>
+<li><a
+target="_blank" rel="noopener" href="https://www.zhihu.com/question/1969710843659805344/answer/1971512103375475245?share_code=1ia1tYfYFW1q7&amp;utm_psn=2009759507325133773">气象学上如何定义西风带的『野性』？这种野性具体体现在哪？为何它一旦野起来，就会引发一系列极端天气？</a></li>
+</ol>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/Meteorology/" class="category-chain-item">Meteorology</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/NWP/" class="print-no-link">#NWP</a>
+      
+        <a href="/tags/WRF/" class="print-no-link">#WRF</a>
+      
+        <a href="/tags/MPAS/" class="print-no-link">#MPAS</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>高空西風帶與三圈環流 | Three-cell circulation and upper-level westerly winds</div>
+      <div>https://waipangsze.github.io/2026/02/23/Three-cell-circulation-and-upper-level-westerly-winds/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>Author</div>
+          <div>wpsze</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>Posted on</div>
+          <div>February 23, 2026</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>Updated on</div>
+          <div>March 2, 2026</div>
+        </div>
+      
+      
+        <div class="license-meta-item">
+          <div>Licensed under</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - Attribution">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/02/26/CFD-Direct-Numerical-Simulation-DNS/" title="CFD | Direct Numerical Simulation, DNS">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">CFD | Direct Numerical Simulation, DNS</span>
+                        <span class="visible-mobile">Previous</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/02/13/MPAS-MPAS-JEDI-V302/" title="MPAS | MPAS-JEDI V3.0.2">
+                        <span class="hidden-mobile">MPAS | MPAS-JEDI V3.0.2</span>
+                        <span class="visible-mobile">Next</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>Table of Contents</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+
+    Fluid.utils.listenDOMLoaded(function() {
+      Fluid.events.registerRefreshCallback(function() {
+        if ('mermaid' in window) {
+          mermaid.init();
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9HL36SZ28R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9HL36SZ28R');
+</script>
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+
+  <span id="sitetime"></span>
+  <script language=javascript>
+    function siteTime(){
+      window.setTimeout("siteTime()", 1000);
+      var seconds = 1000;
+      var minutes = seconds * 60;
+      var hours = minutes * 60;
+      var days = hours * 24;
+      var years = days * 365;
+      var today = new Date();
+      var todayYear = today.getFullYear();
+      var todayMonth = today.getMonth()+1;
+      var todayDate = today.getDate();
+      var todayHour = today.getHours();
+      var todayMinute = today.getMinutes();
+      var todaySecond = today.getSeconds();
+      /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
+      year - 作为date对象的年份，为4位年份值
+      month - 0-11之间的整数，做为date对象的月份
+      day - 1-31之间的整数，做为date对象的天数
+      hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
+      minutes - 0-59之间的整数，做为date对象的分钟数
+      seconds - 0-59之间的整数，做为date对象的秒数
+      microseconds - 0-999之间的整数，做为date对象的毫秒数 */
+      var t1 = Date.UTC(2023,04,23,00,00,00); //北京时间2018-2-13 00:00:00
+      var t2 = Date.UTC(todayYear,todayMonth,todayDate,todayHour,todayMinute,todaySecond);
+      var diff = t2-t1;
+      var diffYears = Math.floor(diff/years);
+      var diffDays = Math.floor((diff/days)-diffYears*365);
+      var diffHours = Math.floor((diff-(diffYears*365+diffDays)*days)/hours);
+      var diffMinutes = Math.floor((diff-(diffYears*365+diffDays)*days-diffHours*hours)/minutes);
+      var diffSeconds = Math.floor((diff-(diffYears*365+diffDays)*days-diffHours*hours-diffMinutes*minutes)/seconds);
+      /*document.getElementById("sitetime").innerHTML=" 已运行"+/*diffYears+" 年 "+*/diffDays+" 天 "+diffHours+" 小时 "+diffMinutes+" 分钟 "+diffSeconds+" 秒";
+      document.getElementById("sitetime").innerHTML=" 已運行"+diffYears+" 年 "+diffDays+" 天 ";
+    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    siteTime();
+  </script>
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+
+        Fluid.events.registerRefreshCallback(function() {
+          if ('MathJax' in window && MathJax.startup.document && typeof MathJax.startup.document.state === 'function') {
+            MathJax.startup.document.state(0);
+            MathJax.texReset();
+            MathJax.typeset();
+            MathJax.typesetPromise();
+          }
+        });
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">Blog works best with JavaScript enabled</div>
+  </noscript>
+</body>
+</html>
