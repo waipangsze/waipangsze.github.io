@@ -28,7 +28,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://i.imgur.com/13E7aLb.png">
 <meta property="article:published_time" content="2026-03-31T22:36:00.000Z">
-<meta property="article:modified_time" content="2026-04-03T15:30:07.586Z">
+<meta property="article:modified_time" content="2026-04-04T05:37:19.681Z">
 <meta property="article:author" content="wpsze">
 <meta property="article:tag" content="HPC">
 <meta property="article:tag" content="OpenFOAM">
@@ -359,7 +359,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          763 words
+          860 words
         
       </span>
     
@@ -370,7 +370,7 @@
         
         
         
-          7 mins
+          8 mins
         
       </span>
     
@@ -696,19 +696,10 @@ low-Reynolds simulation instead (no wall functions):</p>
 <ul>
 <li>In <code>0/nut</code> use:
 <ul>
-<li><pre><code class="hljs">  wall
-  &#123;
-      type            calculated;
-      value           uniform 0;
-  &#125;</code></pre></li>
+<li>``` wall { type calculated; value uniform 0; } <figure class="highlight pgsql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br></pre></td><td class="code"><pre><code class="hljs pgsql">  - Use `lowRe` settings <span class="hljs-keyword">for</span> k <span class="hljs-keyword">and</span> epsilon (fixedValue <span class="hljs-keyword">with</span> small <span class="hljs-keyword">values</span> near wall).<br><br>&#123;% note <span class="hljs-keyword">primary</span> %&#125;<br>But <span class="hljs-keyword">for</span> most industrial cylinder/pipe flows, **wall <span class="hljs-keyword">functions</span> (nutkWallFunction) + <span class="hljs-keyword">type</span> wall**; <span class="hljs-keyword">is</span> the standard <span class="hljs-keyword">and</span> recommended way.<br>&#123;% endnote %&#125;<br><br>### What <span class="hljs-keyword">is</span> `physicalType patch;`?<br><br>- `physicalType` <span class="hljs-keyword">is</span> an <span class="hljs-built_in">old</span>, optional entry that `gmshToFoam` (<span class="hljs-keyword">and</span> <span class="hljs-keyword">some</span> other mesh converters) adds <span class="hljs-keyword">for</span> backward compatibility <span class="hljs-keyword">with</span> very <span class="hljs-built_in">old</span> OpenFOAM GUIs (FoamX).<br>- It has almost <span class="hljs-keyword">no</span> effect <span class="hljs-keyword">on</span> the actual simulation <span class="hljs-keyword">in</span> modern `OpenFOAM` (v8, v9, v10, v11, etc.).<br>- The important entry <span class="hljs-keyword">is</span> <span class="hljs-keyword">type</span> (e.g. <span class="hljs-keyword">type</span> wall;, <span class="hljs-keyword">type</span> symmetryPlane;, <span class="hljs-keyword">type</span> patch;, <span class="hljs-keyword">type</span> empty;).<br>- You can safely leave physicalType patch; <span class="hljs-keyword">as</span> it <span class="hljs-keyword">is</span>, <span class="hljs-keyword">or</span> <span class="hljs-keyword">comment</span> it <span class="hljs-keyword">out</span> <span class="hljs-keyword">with</span> `//` <span class="hljs-keyword">if</span> you want a cleaner file. Deleting the whole <span class="hljs-type">line</span> <span class="hljs-keyword">is</span> <span class="hljs-keyword">also</span> fine <span class="hljs-keyword">in</span> most cases.<br><br>```txt<br>FoamFile<br>&#123;<br>    <span class="hljs-keyword">version</span>     <span class="hljs-number">2.0</span>;<br>    <span class="hljs-keyword">format</span>      ascii;<br>    <span class="hljs-keyword">class</span>       polyBoundaryMesh;<br>    <span class="hljs-keyword">location</span>    &quot;constant/polyMesh&quot;;<br>    <span class="hljs-keyword">object</span>      boundary;<br>&#125;<br>// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //<br><br><span class="hljs-number">6</span>  // ← number <span class="hljs-keyword">of</span> patches, change <span class="hljs-keyword">if</span> needed<br><br>frontandback<br>&#123;<br>    <span class="hljs-keyword">type</span>            symmetryPlane;<br>    // physicalType    patch;     ← you can leave <span class="hljs-keyword">or</span> <span class="hljs-keyword">comment</span> <span class="hljs-keyword">out</span><br>    nFaces          XXX;<br>    startFace       YYY;<br>&#125;<br><br>wall<br>&#123;<br>    <span class="hljs-keyword">type</span>            wall;          // ← This must be &quot;wall&quot; <span class="hljs-keyword">for</span> wall <span class="hljs-keyword">functions</span>!<br>    // physicalType    patch;<br>    nFaces          XXX;<br>    startFace       YYY;<br>&#125;<br><br>inlet<br>&#123;<br>    <span class="hljs-keyword">type</span>            patch;<br>    // physicalType    patch;<br>    nFaces          XXX;<br>    startFace       YYY;<br>&#125;<br><br>outlet<br>&#123;<br>    <span class="hljs-keyword">type</span>            patch;<br>    // physicalType    patch;<br>    nFaces          XXX;<br>    startFace       YYY;<br>&#125;<br><br>top<br>&#123;<br>    <span class="hljs-keyword">type</span>            patch;<br>    // physicalType    patch;<br>    nFaces          XXX;<br>    startFace       YYY;<br>&#125;<br><br>bottom<br>&#123;<br>    <span class="hljs-keyword">type</span>            patch;<br>    // physicalType    patch;<br>    nFaces          XXX;<br>    startFace       YYY;<br>&#125;<br></code></pre></td></tr></table></figure></li>
 </ul></li>
-<li>Use <code>lowRe</code> settings for k and epsilon (fixedValue with
-small values near wall).</li>
 </ul></li>
 </ul>
-<div class="note note-primary">
-            <p>But for most industrial cylinder/pipe flows, <strong>wall functions(nutkWallFunction) + type wall</strong>; is the standard and recommendedway.</p>
-          </div>
 <h1 id="references">References</h1>
 
                 
@@ -780,7 +771,7 @@ small values near wall).</li>
       
         <div class="license-meta-item license-meta-date">
           <div>Updated on</div>
-          <div>April 3, 2026</div>
+          <div>April 4, 2026</div>
         </div>
       
       
