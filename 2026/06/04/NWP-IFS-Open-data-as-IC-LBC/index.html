@@ -1,0 +1,1196 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-default-color-scheme=light>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="wpsze">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="NWP | ECMWF | IFS | Open data NWP | Check grib files NWP | plot GFS grib files NWP | ECMWF（歐洲中期天氣預報中心）的IFS（Integrated Forecasting System）購買數據實際成本 NWP | CMA | CMA_GFS real time data    Parameter datab">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NWP | IFS | Open data as IC&#x2F;LBC">
+<meta property="og:url" content="https://waipangsze.github.io/2026/06/04/NWP-IFS-Open-data-as-IC-LBC/index.html">
+<meta property="og:site_name" content="wpsze">
+<meta property="og:description" content="NWP | ECMWF | IFS | Open data NWP | Check grib files NWP | plot GFS grib files NWP | ECMWF（歐洲中期天氣預報中心）的IFS（Integrated Forecasting System）購買數據實際成本 NWP | CMA | CMA_GFS real time data    Parameter datab">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.ecmwf.int/sites/default/files/flags-council-chamber-650px.jpg">
+<meta property="article:published_time" content="2026-06-03T22:00:00.000Z">
+<meta property="article:modified_time" content="2026-06-24T14:53:21.912Z">
+<meta property="article:author" content="wpsze">
+<meta property="article:tag" content="WRF">
+<meta property="article:tag" content="WPS">
+<meta property="article:tag" content="MPAS">
+<meta property="article:tag" content="ECMWF">
+<meta property="article:tag" content="IFS">
+<meta property="article:tag" content="IC&#x2F;LBC">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.ecmwf.int/sites/default/files/flags-council-chamber-650px.jpg">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>NWP | IFS | Open data as IC/LBC - wpsze</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"waipangsze.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"F7MK-FcxSomhtc1N3hIUDA"},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+
+  
+    <!-- Google tag (gtag.js) -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        Fluid.utils.createScript("https://www.googletagmanager.com/gtag/js?id=F7MK-FcxSomhtc1N3hIUDA", function() {
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', 'F7MK-FcxSomhtc1N3hIUDA');
+        });
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>wpsze</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>Home</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>Archives</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Categories</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>Tags</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>Links</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/bookmark/" target="_self">
+                <i class="iconfont icon-bookmark"></i>
+                <span>Bookmarks</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-books"></i>
+                <span>Docs</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/categories/Physics/" target="_self">
+                    <i class="iconfont icon-plan"></i>
+                    <span>Physics</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/categories/Maths/" target="_self">
+                    <i class="iconfont icon-plan"></i>
+                    <span>Maths</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/categories/CFD/" target="_self">
+                    <i class="iconfont icon-plan"></i>
+                    <span>CFD</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/categories/ML/" target="_self">
+                    <i class="iconfont icon-plan"></i>
+                    <span>ML</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/categories/Meteorology/" target="_self">
+                    <i class="iconfont icon-plan"></i>
+                    <span>Meteorology</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/categories/MPAS/" target="_self">
+                    <i class="iconfont icon-plan"></i>
+                    <span>MPAS</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/categories/PALM/" target="_self">
+                    <i class="iconfont icon-plan"></i>
+                    <span>PALM</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/monitor/" target="_self">
+                    
+                    <span>Real Time Monitoring</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>About Me</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://www.ecmwf.int/sites/default/files/flags-council-chamber-650px.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="NWP | IFS | Open data as IC/LBC"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-06-04 06:00" pubdate>
+          June 4, 2026 am
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.4k words
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          21 mins
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> views
+        </span>
+        
+
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">NWP | IFS | Open data as IC/LBC</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <ul>
+<li><a href="https://waipangsze.github.io/2026/06/04/ECMWF-IFS/">NWP |
+ECMWF | IFS | Open data</a></li>
+<li><a
+href="https://waipangsze.github.io/2025/02/05/NWP-Check-grib-files/">NWP
+| Check grib files</a></li>
+<li><a
+href="https://waipangsze.github.io/2025/09/11/NWP-plot-GFS-grib-files/">NWP
+| plot GFS grib files</a></li>
+<li><a
+href="https://waipangsze.github.io/2026/04/09/NWP-ECMEF-IFS-purchasing-data-IC/">NWP
+| ECMWF（歐洲中期天氣預報中心）的IFS（Integrated Forecasting
+System）購買數據實際成本</a></li>
+<li><a
+href="https://waipangsze.github.io/2025/04/02/NWP-CMA-CMA_GFS-real-time-data/">NWP
+| CMA | CMA_GFS real time data</a></li>
+</ul>
+<hr />
+<ul>
+<li><a target="_blank" rel="noopener" href="https://codes.ecmwf.int/grib/param-db/"><strong>Parameter
+database | ECMWF</strong></a></li>
+</ul>
+<hr />
+<h1 id="vtable">Vtable ***</h1>
+<figure class="highlight gherkin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><code class="hljs gherkin">GRIB1|<span class="hljs-string"> Level</span>|<span class="hljs-string"> From </span>|<span class="hljs-string">  To  </span>|<span class="hljs-string"> metgrid  </span>|<span class="hljs-string"> metgrid  </span>|<span class="hljs-string"> metgrid                                  </span>|<span class="hljs-string">GRIB2</span>|<span class="hljs-string">GRIB2</span>|<span class="hljs-string">GRIB2</span>|<span class="hljs-string">GRIB2</span>|<br>Param|<span class="hljs-string"> Type </span>|<span class="hljs-string">Level1</span>|<span class="hljs-string">Level2</span>|<span class="hljs-string"> Name     </span>|<span class="hljs-string"> Units    </span>|<span class="hljs-string"> Description                              </span>|<span class="hljs-string">Discp</span>|<span class="hljs-string">Catgy</span>|<span class="hljs-string">Param</span>|<span class="hljs-string">Level</span>|<br>-----+------+------+------+----------+----------+------------------------------------------+-----------------------+<br> 129 |<span class="hljs-string"> 100  </span>|<span class="hljs-string">   *  </span>|<span class="hljs-string">      </span>|<span class="hljs-string"> HGT      </span>|<span class="hljs-string"> m        </span>|<span class="hljs-string"> Height                                   </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  3  </span>|<span class="hljs-string">  5  </span>|<span class="hljs-string"> 100 </span>|<br> 130 |<span class="hljs-string"> 100  </span>|<span class="hljs-string">   *  </span>|<span class="hljs-string">      </span>|<span class="hljs-string"> TT       </span>|<span class="hljs-string"> K        </span>|<span class="hljs-string"> Temperature                              </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string"> 100 </span>|<br> 131 |<span class="hljs-string"> 100  </span>|<span class="hljs-string">   *  </span>|<span class="hljs-string">      </span>|<span class="hljs-string"> UU       </span>|<span class="hljs-string"> m s-1    </span>|<span class="hljs-string"> U                                        </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  2  </span>|<span class="hljs-string">  2  </span>|<span class="hljs-string"> 100 </span>|<br> 132 |<span class="hljs-string"> 100  </span>|<span class="hljs-string">   *  </span>|<span class="hljs-string">      </span>|<span class="hljs-string"> VV       </span>|<span class="hljs-string"> m s-1    </span>|<span class="hljs-string"> V                                        </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  2  </span>|<span class="hljs-string">  3  </span>|<span class="hljs-string"> 100 </span>|<br> 157 |<span class="hljs-string"> 100  </span>|<span class="hljs-string">   *  </span>|<span class="hljs-string">      </span>|<span class="hljs-string"> RH       </span>|<span class="hljs-string"> %        </span>|<span class="hljs-string"> Relative Humidity                        </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  1  </span>|<span class="hljs-string">  1  </span>|<span class="hljs-string"> 100 </span>|<br> 165 |<span class="hljs-string">  1   </span>|<span class="hljs-string">   0  </span>|<span class="hljs-string">      </span>|<span class="hljs-string"> UU       </span>|<span class="hljs-string"> m s-1    </span>|<span class="hljs-string"> U                 at 10 m                </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  2  </span>|<span class="hljs-string">  2  </span>|<span class="hljs-string"> 103 </span>|<br> 166 |<span class="hljs-string">  1   </span>|<span class="hljs-string">   0  </span>|<span class="hljs-string">      </span>|<span class="hljs-string"> VV       </span>|<span class="hljs-string"> m s-1    </span>|<span class="hljs-string"> V                 at 10 m                </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  2  </span>|<span class="hljs-string">  3  </span>|<span class="hljs-string"> 103 </span>|<br> 167 |<span class="hljs-string">  1   </span>|<span class="hljs-string">   0  </span>|<span class="hljs-string">      </span>|<span class="hljs-string"> TT       </span>|<span class="hljs-string"> K        </span>|<span class="hljs-string"> Temperature       at  2 m                </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string"> 103 </span>|<br> 168 |<span class="hljs-string">  1   </span>|<span class="hljs-string">   0  </span>|<span class="hljs-string">      </span>|<span class="hljs-string"> DEWPT    </span>|<span class="hljs-string"> K        </span>|<span class="hljs-string">                                          </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  6  </span>|<span class="hljs-string"> 103 </span>|<br>     |<span class="hljs-string">  1   </span>|<span class="hljs-string">   0  </span>|<span class="hljs-string">      </span>|<span class="hljs-string"> RH       </span>|<span class="hljs-string"> %        </span>|<span class="hljs-string"> Relative Humidity at 2 m                 </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  1  </span>|<span class="hljs-string">  1  </span>|<span class="hljs-string"> 103 </span>|<br> 172 |<span class="hljs-string">  1   </span>|<span class="hljs-string">   0  </span>|<span class="hljs-string">      </span>|<span class="hljs-string"> LANDSEA  </span>|<span class="hljs-string"> 0/1 Flag </span>|<span class="hljs-string"> Land/Sea flag (1=land, 0 or 2=sea)       </span>|<span class="hljs-string">  2  </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">   1 </span>|<br> 134 |<span class="hljs-string">  1   </span>|<span class="hljs-string">   0  </span>|<span class="hljs-string">      </span>|<span class="hljs-string"> PSFC     </span>|<span class="hljs-string"> Pa       </span>|<span class="hljs-string"> Surface Pressure                         </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  3  </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">   1 </span>|<br> 151 |<span class="hljs-string">  1   </span>|<span class="hljs-string">   0  </span>|<span class="hljs-string">      </span>|<span class="hljs-string"> PMSL     </span>|<span class="hljs-string"> Pa       </span>|<span class="hljs-string"> Sea-level Pressure                       </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  3  </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string"> 101 </span>|<br> 235 |<span class="hljs-string">  1   </span>|<span class="hljs-string">   0  </span>|<span class="hljs-string">      </span>|<span class="hljs-string"> SKINTEMP </span>|<span class="hljs-string"> K        </span>|<span class="hljs-string"> Skin temperature                         </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string"> 17  </span>|<span class="hljs-string">   1 </span>|<br> 141 |<span class="hljs-string">  1   </span>|<span class="hljs-string">   0  </span>|<span class="hljs-string">      </span>|<span class="hljs-string"> SNOW     </span>|<span class="hljs-string"> kg m-2   </span>|<span class="hljs-string">Water Equivalent of Accumulated Snow Depth</span>|<span class="hljs-string">  0  </span>|<span class="hljs-string">  1  </span>|<span class="hljs-string"> 254 </span>|<span class="hljs-string">   1 </span>|<span class="hljs-string"> </span><br><span class="hljs-string">  0  </span>|<span class="hljs-string">  1   </span>|<span class="hljs-string">   0  </span>|<span class="hljs-string">   7  </span>|<span class="hljs-string"> ST000007 </span>|<span class="hljs-string"> K        </span>|<span class="hljs-string"> T of 0-7 cm ground layer                 </span>|<span class="hljs-string">  2  </span>|<span class="hljs-string">  3  </span>|<span class="hljs-string"> 18  </span>|<span class="hljs-string"> 151 </span>|<span class="hljs-string"> </span><br><span class="hljs-string">  1  </span>|<span class="hljs-string">  2   </span>|<span class="hljs-string">   7  </span>|<span class="hljs-string">  28  </span>|<span class="hljs-string"> ST007028 </span>|<span class="hljs-string"> K        </span>|<span class="hljs-string"> T of 7-28 cm ground layer                </span>|<span class="hljs-string">  2  </span>|<span class="hljs-string">  3  </span>|<span class="hljs-string"> 18  </span>|<span class="hljs-string"> 151 </span>|<span class="hljs-string"> </span><br><span class="hljs-string">  2  </span>|<span class="hljs-string">  3   </span>|<span class="hljs-string">  28  </span>|<span class="hljs-string"> 100  </span>|<span class="hljs-string"> ST028100 </span>|<span class="hljs-string"> K        </span>|<span class="hljs-string"> T of 28-100 cm ground layer              </span>|<span class="hljs-string">  2  </span>|<span class="hljs-string">  3  </span>|<span class="hljs-string"> 18  </span>|<span class="hljs-string"> 151 </span>|<span class="hljs-string"> </span><br><span class="hljs-string">  3  </span>|<span class="hljs-string">  4   </span>|<span class="hljs-string"> 100  </span>|<span class="hljs-string"> 289  </span>|<span class="hljs-string"> ST100289 </span>|<span class="hljs-string"> K        </span>|<span class="hljs-string"> T of 100-289 cm ground layer             </span>|<span class="hljs-string">  2  </span>|<span class="hljs-string">  3  </span>|<span class="hljs-string"> 18  </span>|<span class="hljs-string"> 151 </span>|<span class="hljs-string"> </span><br><span class="hljs-string">  0  </span>|<span class="hljs-string">  1   </span>|<span class="hljs-string">   0  </span>|<span class="hljs-string">   7  </span>|<span class="hljs-string"> SM000007 </span>|<span class="hljs-string"> fraction </span>|<span class="hljs-string"> Soil moisture of 0-7 cm ground layer     </span>|<span class="hljs-string">  2  </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string"> 25  </span>|<span class="hljs-string"> 151 </span>|<span class="hljs-string"> </span><br><span class="hljs-string">  1  </span>|<span class="hljs-string">  2   </span>|<span class="hljs-string">   7  </span>|<span class="hljs-string">  28  </span>|<span class="hljs-string"> SM007028 </span>|<span class="hljs-string"> fraction </span>|<span class="hljs-string"> Soil moisture of 7-28 cm ground layer    </span>|<span class="hljs-string">  2  </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string"> 25  </span>|<span class="hljs-string"> 151 </span>|<span class="hljs-string"> </span><br><span class="hljs-string">  2  </span>|<span class="hljs-string">  3   </span>|<span class="hljs-string">  28  </span>|<span class="hljs-string"> 100  </span>|<span class="hljs-string"> SM028100 </span>|<span class="hljs-string"> fraction </span>|<span class="hljs-string"> Soil moisture of 28-100 cm ground layer  </span>|<span class="hljs-string">  2  </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string"> 25  </span>|<span class="hljs-string"> 151 </span>|<span class="hljs-string"> </span><br><span class="hljs-string">  3  </span>|<span class="hljs-string">  4   </span>|<span class="hljs-string"> 100  </span>|<span class="hljs-string"> 289  </span>|<span class="hljs-string"> SM100289 </span>|<span class="hljs-string"> fraction </span>|<span class="hljs-string"> Soil moisture of 100-289 cm ground layer </span>|<span class="hljs-string">  2  </span>|<span class="hljs-string">  0  </span>|<span class="hljs-string"> 25  </span>|<span class="hljs-string"> 151 </span>|<span class="hljs-string"> </span><br><span class="hljs-string">-----+------+------+------+----------+---------+-----------------------------------------+-------------------------+</span><br><span class="hljs-string">#</span><br></code></pre></td></tr></table></figure>
+<h1 id="convert-to-grid_simple">Convert to <code>grid_simple</code></h1>
+<p><code>$ grib_set -r -w packingType=grid_ccsds -s packingType=grid_simple $&#123;1&#125; $&#123;2&#125;</code></p>
+<h1 id="convert-lon-to-0-360">Convert lon to 0-360</h1>
+<ul>
+<li>In order to solving <code>u = 10^30</code> issue. It depends on
+<code>code of MPAS/WRF/ICON...</code>.</li>
+</ul>
+<p><code>$ cdo sellonlatbox,0,360,-90,90 input.grib2 shifted.grib2</code></p>
+<h1 id="check-more-detail-of-grib2-file">Check more detail of grib2
+file</h1>
+<h2 id="grib_ls">grib_ls</h2>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs sh">grib_ls <span class="hljs-variable">$&#123;1&#125;</span><br><br><span class="hljs-comment">#-- Print all keys in namespace, Common namespaces: parameter, geography, statistics</span><br>grib_ls -n parameter <span class="hljs-variable">$&#123;1&#125;</span><br><br><span class="hljs-comment">#-- check the GRIB2 discipline, parameterCategory, and parameterNumber (related to Vtable!!!)</span><br><span class="hljs-comment">#grib_ls -p discipline,parameterCategory,parameterNumber,level,shortName $&#123;1&#125;</span><br>grib_ls -p shortName,discipline,parameterCategory,typeOfLevel,level,typeOfLevel <span class="hljs-variable">$&#123;1&#125;</span><br><span class="hljs-comment">#grib_ls -p typeOfLevel,level,topLevel,bottomLevel,unitsOfFirstFixedSurface $&#123;1&#125; # typeOfLevel = grib2 Level</span><br><span class="hljs-comment">#grib_ls -w shortName=t -p discipline,parameterCategory,parameterNumber,level,shortName $&#123;1&#125;</span><br>grib_ls -w level=0 -p shortName,discipline,parameterCategory,parameterNumber,level,typeOfLevel <span class="hljs-variable">$&#123;1&#125;</span> <span class="hljs-comment"># check surface</span><br></code></pre></td></tr></table></figure>
+
+    <div class="fold">
+      <div class="fold-title fold-info collapsed" data-toggle="collapse" href="#collapse-6ae3e036" role="button" aria-expanded="false" aria-controls="collapse-6ae3e036">
+        <div class="fold-arrow">▶</div>grib_ls -n parameter ${1}
+      </div>
+      <div class="fold-collapse collapse" id="collapse-6ae3e036">
+        <div class="fold-content">
+          <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br></pre></td><td class="code"><pre><code class="hljs log">ifs-grid-shifted.grib2<br>centre      paramId     shortName   units       name        <br>ecmf        136         tcw         kg m**-2    Total column water <br>ecmf        260360      sot         K           Soil temperature <br>ecmf        133         q           kg kg**-1   Specific humidity <br>ecmf        168         2d          K           2 metre dewpoint temperature <br>ecmf        169         ssrd        J m**-2     Surface short-wave (solar) radiation downwards <br>ecmf        137         tcwv        kg m**-2    Total column vertically-integrated water vapour <br>ecmf        260015      ptype       (Code table 4.201)  Precipitation type <br>ecmf        260360      sot         K           Soil temperature <br>ecmf        260360      sot         K           Soil temperature <br>ecmf        260048      tprate      kg m**-2 s**-1  Total precipitation rate <br>ecmf        172         lsm         (0 - 1)     Land-sea mask <br>ecmf        32          asn         (0 - 1)     Snow albedo <br>ecmf        33          rsn         kg m**-3    Snow density <br>ecmf        135         w           Pa s**-1    Vertical velocity <br>ecmf        262000      sithick     m           Sea ice thickness <br>ecmf        260199      vsw         m**3 m**-3  Volumetric soil moisture <br>ecmf        175         strd        J m**-2     Surface long-wave (thermal) radiation downwards <br>ecmf        132         v           m s**-1     V component of wind <br>ecmf        176         ssr         J m**-2     Surface net short-wave (solar) radiation <br>ecmf        131         u           m s**-1     U component of wind <br>ecmf        157         r           %           Relative humidity <br>ecmf        138         vo          s**-1       Vorticity (relative) <br>ecmf        138         vo          s**-1       Vorticity (relative) <br>ecmf        260199      vsw         m**3 m**-3  Volumetric soil moisture <br>ecmf        156         gh          gpm         Geopotential height <br>ecmf        156         gh          gpm         Geopotential height <br>ecmf        177         str         J m**-2     Surface net long-wave (thermal) radiation <br>ecmf        260199      vsw         m**3 m**-3  Volumetric soil moisture <br>ecmf        179         ttr         J m**-2     Top net long-wave (thermal) radiation <br>ecmf        155         d           s**-1       Divergence <br>ecmf        155         d           s**-1       Divergence <br>ecmf        260199      vsw         m**3 m**-3  Volumetric soil moisture <br>ecmf        156         gh          gpm         Geopotential height <br>ecmf        130         t           K           Temperature <br>ecmf        130         t           K           Temperature <br>ecmf        180         ewss        N m**-2 s   Time-integrated eastward turbulent surface stress <br>ecmf        132         v           m s**-1     V component of wind <br>ecmf        49          10fg        m s**-1     Maximum 10 metre wind gust since previous post-processing <br>ecmf        181         nsss        N m**-2 s   Time-integrated northward turbulent surface stress <br>ecmf        157         r           %           Relative humidity <br>ecmf        131         u           m s**-1     U component of wind <br>ecmf        157         r           %           Relative humidity <br>ecmf        133         q           kg kg**-1   Specific humidity <br>ecmf        133         q           kg kg**-1   Specific humidity <br>ecmf        130         t           K           Temperature <br>ecmf        260360      sot         K           Soil temperature <br>ecmf        135         w           Pa s**-1    Vertical velocity <br>ecmf        135         w           Pa s**-1    Vertical velocity <br>ecmf        133         q           kg kg**-1   Specific humidity <br>ecmf        205         ro          m           Runoff     <br>ecmf        132         v           m s**-1     V component of wind <br>ecmf        156         gh          gpm         Geopotential height <br>ecmf        131         u           m s**-1     U component of wind <br>ecmf        141         sd          m of water equivalent  Snow depth <br>ecmf        131         u           m s**-1     U component of wind <br>ecmf        228         tp          m           Total precipitation <br>ecmf        132         v           m s**-1     V component of wind <br>ecmf        138         vo          s**-1       Vorticity (relative) <br>ecmf        144         sf          m of water equivalent  Snowfall   <br>ecmf        138         vo          s**-1       Vorticity (relative) <br>ecmf        135         w           Pa s**-1    Vertical velocity <br>ecmf        201         mx2t        K           Maximum temperature at 2 metres since previous post-processing <br>ecmf        130         t           K           Temperature <br>ecmf        151         msl         Pa          Mean sea level pressure <br>ecmf        202         mn2t        K           Minimum temperature at 2 metres since previous post-processing <br>ecmf        156         gh          gpm         Geopotential height <br>ecmf        155         d           s**-1       Divergence <br>ecmf        156         gh          gpm         Geopotential height <br>ecmf        155         d           s**-1       Divergence <br>ecmf        262140      sve         m s**-1     Eastward surface sea water velocity <br>ecmf        133         q           kg kg**-1   Specific humidity <br>ecmf        138         vo          s**-1       Vorticity (relative) <br>ecmf        262139      svn         m s**-1     Northward surface sea water velocity <br>ecmf        0           unknown     unknown     unknown    <br>ecmf        157         r           %           Relative humidity <br>ecmf        157         r           %           Relative humidity <br>ecmf        135         w           Pa s**-1    Vertical velocity <br>ecmf        155         d           s**-1       Divergence <br>ecmf        130         t           K           Temperature <br>ecmf        130         t           K           Temperature <br>ecmf        228246      100u        m s**-1     100 metre U wind component <br>ecmf        262124      zos         m           Sea surface height <br>ecmf        228247      100v        m s**-1     100 metre V wind component <br>ecmf        133         q           kg kg**-1   Specific humidity <br>ecmf        133         q           kg kg**-1   Specific humidity <br>ecmf        138         vo          s**-1       Vorticity (relative) <br>ecmf        157         r           %           Relative humidity <br>ecmf        160         sdor        m           Standard deviation of sub-gridscale orography <br>ecmf        132         v           m s**-1     V component of wind <br>ecmf        131         u           m s**-1     U component of wind <br>ecmf        235         skt         K           Skin temperature <br>ecmf        131         u           m s**-1     U component of wind <br>ecmf        132         v           m s**-1     V component of wind <br>ecmf        135         w           Pa s**-1    Vertical velocity <br>ecmf        135         w           Pa s**-1    Vertical velocity <br>ecmf        163         slor        Numeric     Slope of sub-gridscale orography <br>ecmf        155         d           s**-1       Divergence <br>ecmf        164         tcc         (0 - 1)     Total cloud cover <br>ecmf        131         u           m s**-1     U component of wind <br>ecmf        132         v           m s**-1     V component of wind <br>ecmf        138         vo          s**-1       Vorticity (relative) <br>ecmf        138         vo          s**-1       Vorticity (relative) <br>ecmf        156         gh          gpm         Geopotential height <br>ecmf        156         gh          gpm         Geopotential height <br>ecmf        157         r           %           Relative humidity <br>ecmf        165         10u         m s**-1     10 metre U wind component <br>ecmf        155         d           s**-1       Divergence <br>ecmf        156         gh          gpm         Geopotential height <br>ecmf        166         10v         m s**-1     10 metre V wind component <br>ecmf        130         t           K           Temperature <br>ecmf        155         d           s**-1       Divergence <br>ecmf        130         t           K           Temperature <br>ecmf        132         v           m s**-1     V component of wind <br>ecmf        167         2t          K           2 metre temperature <br>ecmf        131         u           m s**-1     U component of wind <br>ecmf        157         r           %           Relative humidity <br>ecmf        133         q           kg kg**-1   Specific humidity <br>ecmf        133         q           kg kg**-1   Specific humidity <br>ecmf        157         r           %           Relative humidity <br>ecmf        130         t           K           Temperature <br>ecmf        133         q           kg kg**-1   Specific humidity <br>ecmf        135         w           Pa s**-1    Vertical velocity <br>ecmf        135         w           Pa s**-1    Vertical velocity <br>ecmf        156         gh          gpm         Geopotential height <br>ecmf        131         u           m s**-1     U component of wind <br>ecmf        132         v           m s**-1     V component of wind <br>ecmf        131         u           m s**-1     U component of wind <br>ecmf        135         w           Pa s**-1    Vertical velocity <br>ecmf        138         vo          s**-1       Vorticity (relative) <br>ecmf        132         v           m s**-1     V component of wind <br>ecmf        138         vo          s**-1       Vorticity (relative) <br>ecmf        130         t           K           Temperature <br>ecmf        155         d           s**-1       Divergence <br>ecmf        138         vo          s**-1       Vorticity (relative) <br>ecmf        156         gh          gpm         Geopotential height <br>ecmf        155         d           s**-1       Divergence <br>ecmf        156         gh          gpm         Geopotential height <br>ecmf        133         q           kg kg**-1   Specific humidity <br>ecmf        157         r           %           Relative humidity <br>ecmf        155         d           s**-1       Divergence <br>ecmf        130         t           K           Temperature <br>ecmf        157         r           %           Relative humidity <br>ecmf        135         w           Pa s**-1    Vertical velocity <br>ecmf        130         t           K           Temperature <br>ecmf        133         q           kg kg**-1   Specific humidity <br>ecmf        157         r           %           Relative humidity <br>ecmf        133         q           kg kg**-1   Specific humidity <br>ecmf        131         u           m s**-1     U component of wind <br>ecmf        138         vo          s**-1       Vorticity (relative) <br>ecmf        135         w           Pa s**-1    Vertical velocity <br>ecmf        132         v           m s**-1     V component of wind <br>ecmf        131         u           m s**-1     U component of wind <br>ecmf        132         v           m s**-1     V component of wind <br>ecmf        135         w           Pa s**-1    Vertical velocity <br>ecmf        155         d           s**-1       Divergence <br>ecmf        129         z           m**2 s**-2  Geopotential <br>ecmf        132         v           m s**-1     V component of wind <br>ecmf        156         gh          gpm         Geopotential height <br>ecmf        131         u           m s**-1     U component of wind <br>ecmf        138         vo          s**-1       Vorticity (relative) <br>ecmf        134         sp          Pa          Surface pressure <br>ecmf        157         r           %           Relative humidity <br>ecmf        155         d           s**-1       Divergence <br>ecmf        130         t           K           Temperature <br>164 of 164 messages in ifs-grid-shifted.grib2<br></code></pre></td></tr></table></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="fold">
+      <div class="fold-title fold-info collapsed" data-toggle="collapse" href="#collapse-9c51fa20" role="button" aria-expanded="false" aria-controls="collapse-9c51fa20">
+        <div class="fold-arrow">▶</div>grib_ls -w level=0 -p shortName,discipline,parameterCategory,parameterNumber,level,typeOfLevel ${1}
+      </div>
+      <div class="fold-collapse collapse" id="collapse-9c51fa20">
+        <div class="fold-content">
+          <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><code class="hljs log">ifs-grid-shifted.grib2<br>shortName          discipline         parameterCategory  parameterNumber    level              typeOfLevel        <br>tcw                0                  1                  51                 0                  entireAtmosphere  <br>ssrd               0                  4                  7                  0                  surface           <br>tcwv               0                  1                  64                 0                  entireAtmosphere  <br>ptype              0                  1                  19                 0                  surface           <br>tprate             0                  1                  52                 0                  surface           <br>lsm                2                  0                  0                  0                  surface           <br>asn                0                  19                 192                0                  surface           <br>rsn                0                  1                  61                 0                  surface           <br>sithick            10                 2                  1                  0                  surface           <br>strd               0                  5                  3                  0                  surface           <br>ssr                0                  4                  9                  0                  surface           <br>str                0                  5                  5                  0                  surface           <br>ttr                0                  5                  5                  0                  nominalTop        <br>ewss               0                  2                  62                 0                  surface           <br>nsss               0                  2                  63                 0                  surface           <br>ro                 2                  0                  201                0                  surface           <br>sd                 0                  1                  254                0                  surface           <br>tp                 0                  1                  193                0                  surface           <br>sf                 0                  1                  198                0                  surface           <br>msl                0                  3                  0                  0                  meanSea           <br>sve                10                 3                  14                 0                  surface           <br>svn                10                 3                  15                 0                  surface           <br>unknown            0                  7                  6                  0                  mostUnstableParcel <br>zos                10                 3                  1                  0                  surface           <br>sdor               0                  3                  20                 0                  surface           <br>skt                0                  0                  17                 0                  surface           <br>slor               0                  3                  22                 0                  surface           <br>tcc                0                  6                  192                0                  entireAtmosphere  <br>z                  0                  3                  4                  0                  surface           <br>sp                 0                  3                  0                  0                  surface           <br>30 of 164 messages in ifs-grid-shifted.grib2<br></code></pre></td></tr></table></figure>
+        </div>
+      </div>
+    </div>
+<h2 id="g2print.exe">./g2print.exe</h2>
+<ul>
+<li><code>./g2print.exe $&#123;1&#125;</code></li>
+</ul>
+
+    <div class="fold">
+      <div class="fold-title fold-info collapsed" data-toggle="collapse" href="#collapse-05eef982" role="button" aria-expanded="false" aria-controls="collapse-05eef982">
+        <div class="fold-arrow">▶</div>./g2print.exe ${1}
+      </div>
+      <div class="fold-collapse collapse" id="collapse-05eef982">
+        <div class="fold-content">
+          <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br></pre></td><td class="code"><pre><code class="hljs log"> ungrib - grib edition num           2<br> reading from grib file = ifs-grid-shifted.grib2                                                                                                  <br>      ECMWF                           <br>---------------------------------------------------------------------------------------<br> rec Prod Cat Param  Lvl    Lvl      Lvl     Prod    Name            Time          Fcst<br> num Disc     num    code   one      two     Templ                                 hour<br>---------------------------------------------------------------------------------------<br>   1   0    1  51       1       0       0       0     UNKNOWN  2026-03-22_00:00:00   00          <br>   2   2    3  18     151       3       4       0     UNKNOWN  2026-03-22_00:00:00   00          <br>   3   0    1   0     100   15000       0       0     SPFH     2026-03-22_00:00:00   00          <br>   4   0    0   6     103       2       0       0     DPT      2026-03-22_00:00:00   00          <br>   5   0    4   7       1       0       0       8     DSWRF    2026-03-22_00:00:00   00  PDT4.8  <br>   6   0    1  64       1       0       0       0     UNKNOWN  2026-03-22_00:00:00   00          <br>   7   0    1  19       1       0       0       0     UNKNOWN  2026-03-22_00:00:00   00          <br>   8   2    3  18     151       1       2       0     UNKNOWN  2026-03-22_00:00:00   00          <br>   9   2    3  18     151       0       1       0     UNKNOWN  2026-03-22_00:00:00   00          <br>  10   0    1  52       1       0       0       0     UNKNOWN  2026-03-22_00:00:00   00          <br>  11   2    0   0       1       0       0       0     LAND     2026-03-22_00:00:00   00          <br>  12   0   19 192       1       0       0       0     MXSALB   2026-03-22_00:00:00   00          <br>  13   0    1  61       1       0       0       0     UNKNOWN  2026-03-22_00:00:00   00          <br>  14   0    2   8     100   15000       0       0     VVEL     2026-03-22_00:00:00   00          <br>  15  10    2   1       1       0       0       0     ICETK    2026-03-22_00:00:00   00          <br>  16   2    0  25     151       0       1       0     UNKNOWN  2026-03-22_00:00:00   00          <br>  17   0    5   3       1       0       0       8     DLWRF    2026-03-22_00:00:00   00  PDT4.8  <br>  18   0    2   3     100   50000       0       0     VGRD     2026-03-22_00:00:00   00          <br>  19   0    4   9       1       0       0       8     UNKNOWN  2026-03-22_00:00:00   00  PDT4.8  <br>  20   0    2   2     100   50000       0       0     UGRD     2026-03-22_00:00:00   00          <br>  21   0    1   1     100   40000       0       0     RH       2026-03-22_00:00:00   00          <br>  22   0    2  12     100   15000       0       0     RELV     2026-03-22_00:00:00   00          <br>  23   0    2  12     100   25000       0       0     RELV     2026-03-22_00:00:00   00          <br>  24   2    0  25     151       1       2       0     UNKNOWN  2026-03-22_00:00:00   00          <br>  25   0    3   5     100   10000       0       0     HGT      2026-03-22_00:00:00   00          <br>  26   0    3   5     100   85000       0       0     HGT      2026-03-22_00:00:00   00          <br>  27   0    5   5       1       0       0       8     UNKNOWN  2026-03-22_00:00:00   00  PDT4.8  <br>  28   2    0  25     151       2       3       0     UNKNOWN  2026-03-22_00:00:00   00          <br>  29   0    5   5       8       0       0       8     UNKNOWN  2026-03-22_00:00:00   00  PDT4.8  <br>  30   0    2  13     100   15000       0       0     RELD     2026-03-22_00:00:00   00          <br>  31   0    2  13     100   25000       0       0     RELD     2026-03-22_00:00:00   00          <br>  32   2    0  25     151       3       4       0     UNKNOWN  2026-03-22_00:00:00   00          <br>  33   0    3   5     100   60000       0       0     HGT      2026-03-22_00:00:00   00          <br>  34   0    0   0     100   85000       0       0     TMP      2026-03-22_00:00:00   00          <br>  35   0    0   0     100   10000       0       0     TMP      2026-03-22_00:00:00   00          <br>  36   0    2  62       1       0       0       8     UNKNOWN  2026-03-22_00:00:00   00  PDT4.8  <br>  37   0    2   3     100   40000       0       0     VGRD     2026-03-22_00:00:00   00          <br>  38   0    2  22     103      10       0       8     GUST     2026-03-22_00:00:00   00  PDT4.8  <br>  39   0    2  63       1       0       0       8     UNKNOWN  2026-03-22_00:00:00   00  PDT4.8  <br>  40   0    1   1     100   25000       0       0     RH       2026-03-22_00:00:00   00          <br>  41   0    2   2     100   40000       0       0     UGRD     2026-03-22_00:00:00   00          <br>  42   0    1   1     100   15000       0       0     RH       2026-03-22_00:00:00   00          <br>  43   0    1   0     100   10000       0       0     SPFH     2026-03-22_00:00:00   00          <br>  44   0    1   0     100   85000       0       0     SPFH     2026-03-22_00:00:00   00          <br>  45   0    0   0     100   60000       0       0     TMP      2026-03-22_00:00:00   00          <br>  46   2    3  18     151       2       3       0     UNKNOWN  2026-03-22_00:00:00   00          <br>  47   0    2   8     100   85000       0       0     VVEL     2026-03-22_00:00:00   00          <br>  48   0    2   8     100   10000       0       0     VVEL     2026-03-22_00:00:00   00          <br>  49   0    1   0     100   60000       0       0     SPFH     2026-03-22_00:00:00   00          <br>  50   2    0 201       1       0       0       8     WILT     2026-03-22_00:00:00   00  PDT4.8  <br>  51   0    2   3     100   25000       0       0     VGRD     2026-03-22_00:00:00   00          <br>  52   0    3   5     100    5000       0       0     HGT      2026-03-22_00:00:00   00          <br>  53   0    2   2     100   15000       0       0     UGRD     2026-03-22_00:00:00   00          <br>  54   0    1 254       1       0       0       0     UNKNOWN  2026-03-22_00:00:00   00          <br>  55   0    2   2     100   25000       0       0     UGRD     2026-03-22_00:00:00   00          <br>  56   0    1 193       1       0       0       8     CFRZR    2026-03-22_00:00:00   00  PDT4.8  <br>  57   0    2   3     100   15000       0       0     VGRD     2026-03-22_00:00:00   00          <br>  58   0    2  12     100   10000       0       0     RELV     2026-03-22_00:00:00   00          <br>  59   0    1 198       1       0       0       8     MINRH    2026-03-22_00:00:00   00  PDT4.8  <br>  60   0    2  12     100   85000       0       0     RELV     2026-03-22_00:00:00   00          <br>  61   0    2   8     100   60000       0       0     VVEL     2026-03-22_00:00:00   00          <br>  62   0    0   0     103       2       0       8     TMP      2026-03-22_00:00:00   00  PDT4.8  <br>  63   0    0   0     100    5000       0       0     TMP      2026-03-22_00:00:00   00          <br>  64   0    3   0     101       0       0       0     PRES     2026-03-22_00:00:00   00          <br>  65   0    0   0     103       2       0       8     TMP      2026-03-22_00:00:00   00  PDT4.8  <br>  66   0    3   5     100   20000       0       0     HGT      2026-03-22_00:00:00   00          <br>  67   0    2  13     100   85000       0       0     RELD     2026-03-22_00:00:00   00          <br>  68   0    3   5     100   30000       0       0     HGT      2026-03-22_00:00:00   00          <br>  69   0    2  13     100   10000       0       0     RELD     2026-03-22_00:00:00   00          <br>  70  10    3  14       1       0       0       0     UNKNOWN  2026-03-22_00:00:00   00          <br>  71   0    1   0     100    5000       0       0     SPFH     2026-03-22_00:00:00   00          <br>  72   0    2  12     100   60000       0       0     RELV     2026-03-22_00:00:00   00          <br>  73  10    3  15       1       0       0       0     UNKNOWN  2026-03-22_00:00:00   00          <br>  74   0    7   6      17       0       0       0     CAPE     2026-03-22_00:00:00   00          <br>  75   0    1   1     100   85000       0       0     RH       2026-03-22_00:00:00   00          <br>  76   0    1   1     100   10000       0       0     RH       2026-03-22_00:00:00   00          <br>  77   0    2   8     100    5000       0       0     VVEL     2026-03-22_00:00:00   00          <br>  78   0    2  13     100   60000       0       0     RELD     2026-03-22_00:00:00   00          <br>  79   0    0   0     100   20000       0       0     TMP      2026-03-22_00:00:00   00          <br>  80   0    0   0     100   30000       0       0     TMP      2026-03-22_00:00:00   00          <br>  81   0    2   2     103     100       0       0     UGRD     2026-03-22_00:00:00   00          <br>  82  10    3   1       1       0       0       0     DSLM     2026-03-22_00:00:00   00          <br>  83   0    2   3     103     100       0       0     VGRD     2026-03-22_00:00:00   00          <br>  84   0    1   0     100   20000       0       0     SPFH     2026-03-22_00:00:00   00          <br>  85   0    1   0     100   30000       0       0     SPFH     2026-03-22_00:00:00   00          <br>  86   0    2  12     100    5000       0       0     RELV     2026-03-22_00:00:00   00          <br>  87   0    1   1     100   60000       0       0     RH       2026-03-22_00:00:00   00          <br>  88   0    3  20       1       0       0       0     UNKNOWN  2026-03-22_00:00:00   00          <br>  89   0    2   3     100   85000       0       0     VGRD     2026-03-22_00:00:00   00          <br>  90   0    2   2     100   10000       0       0     UGRD     2026-03-22_00:00:00   00          <br>  91   0    0  17       1       0       0       0     UNKNOWN  2026-03-22_00:00:00   00          <br>  92   0    2   2     100   85000       0       0     UGRD     2026-03-22_00:00:00   00          <br>  93   0    2   3     100   10000       0       0     VGRD     2026-03-22_00:00:00   00          <br>  94   0    2   8     100   20000       0       0     VVEL     2026-03-22_00:00:00   00          <br>  95   0    2   8     100   30000       0       0     VVEL     2026-03-22_00:00:00   00          <br>  96   0    3  22       1       0       0       0     UNKNOWN  2026-03-22_00:00:00   00          <br>  97   0    2  13     100    5000       0       0     RELD     2026-03-22_00:00:00   00          <br>  98   0    6 192       1       0       0       0     CDLYR    2026-03-22_00:00:00   00          <br>  99   0    2   2     100   60000       0       0     UGRD     2026-03-22_00:00:00   00          <br> 100   0    2   3     100   60000       0       0     VGRD     2026-03-22_00:00:00   00          <br> 101   0    2  12     100   20000       0       0     RELV     2026-03-22_00:00:00   00          <br> 102   0    2  12     100   30000       0       0     RELV     2026-03-22_00:00:00   00          <br> 103   0    3   5     100   92500       0       0     HGT      2026-03-22_00:00:00   00          <br> 104   0    3   5     100  100000       0       0     HGT      2026-03-22_00:00:00   00          <br> 105   0    1   1     100    5000       0       0     RH       2026-03-22_00:00:00   00          <br> 106   0    2   2     103      10       0       0     UGRD     2026-03-22_00:00:00   00          <br> 107   0    2  13     100   20000       0       0     RELD     2026-03-22_00:00:00   00          <br> 108   0    3   5     100   70000       0       0     HGT      2026-03-22_00:00:00   00          <br> 109   0    2   3     103      10       0       0     VGRD     2026-03-22_00:00:00   00          <br> 110   0    0   0     100  100000       0       0     TMP      2026-03-22_00:00:00   00          <br> 111   0    2  13     100   30000       0       0     RELD     2026-03-22_00:00:00   00          <br> 112   0    0   0     100   92500       0       0     TMP      2026-03-22_00:00:00   00          <br> 113   0    2   3     100    5000       0       0     VGRD     2026-03-22_00:00:00   00          <br> 114   0    0   0     103       2       0       0     TMP      2026-03-22_00:00:00   00          <br> 115   0    2   2     100    5000       0       0     UGRD     2026-03-22_00:00:00   00          <br> 116   0    1   1     100   20000       0       0     RH       2026-03-22_00:00:00   00          <br> 117   0    1   0     100  100000       0       0     SPFH     2026-03-22_00:00:00   00          <br> 118   0    1   0     100   92500       0       0     SPFH     2026-03-22_00:00:00   00          <br> 119   0    1   1     100   30000       0       0     RH       2026-03-22_00:00:00   00          <br> 120   0    0   0     100   70000       0       0     TMP      2026-03-22_00:00:00   00          <br> 121   0    1   0     100   70000       0       0     SPFH     2026-03-22_00:00:00   00          <br> 122   0    2   8     100  100000       0       0     VVEL     2026-03-22_00:00:00   00          <br> 123   0    2   8     100   92500       0       0     VVEL     2026-03-22_00:00:00   00          <br> 124   0    3   5     100   50000       0       0     HGT      2026-03-22_00:00:00   00          <br> 125   0    2   2     100   20000       0       0     UGRD     2026-03-22_00:00:00   00          <br> 126   0    2   3     100   20000       0       0     VGRD     2026-03-22_00:00:00   00          <br> 127   0    2   2     100   30000       0       0     UGRD     2026-03-22_00:00:00   00          <br> 128   0    2   8     100   70000       0       0     VVEL     2026-03-22_00:00:00   00          <br> 129   0    2  12     100  100000       0       0     RELV     2026-03-22_00:00:00   00          <br> 130   0    2   3     100   30000       0       0     VGRD     2026-03-22_00:00:00   00          <br> 131   0    2  12     100   92500       0       0     RELV     2026-03-22_00:00:00   00          <br> 132   0    0   0     100   50000       0       0     TMP      2026-03-22_00:00:00   00          <br> 133   0    2  13     100  100000       0       0     RELD     2026-03-22_00:00:00   00          <br> 134   0    2  12     100   70000       0       0     RELV     2026-03-22_00:00:00   00          <br> 135   0    3   5     100   25000       0       0     HGT      2026-03-22_00:00:00   00          <br> 136   0    2  13     100   92500       0       0     RELD     2026-03-22_00:00:00   00          <br> 137   0    3   5     100   40000       0       0     HGT      2026-03-22_00:00:00   00          <br> 138   0    1   0     100   50000       0       0     SPFH     2026-03-22_00:00:00   00          <br> 139   0    1   1     100  100000       0       0     RH       2026-03-22_00:00:00   00          <br> 140   0    2  13     100   70000       0       0     RELD     2026-03-22_00:00:00   00          <br> 141   0    0   0     100   25000       0       0     TMP      2026-03-22_00:00:00   00          <br> 142   0    1   1     100   92500       0       0     RH       2026-03-22_00:00:00   00          <br> 143   0    2   8     100   50000       0       0     VVEL     2026-03-22_00:00:00   00          <br> 144   0    0   0     100   40000       0       0     TMP      2026-03-22_00:00:00   00          <br> 145   0    1   0     100   25000       0       0     SPFH     2026-03-22_00:00:00   00          <br> 146   0    1   1     100   70000       0       0     RH       2026-03-22_00:00:00   00          <br> 147   0    1   0     100   40000       0       0     SPFH     2026-03-22_00:00:00   00          <br> 148   0    2   2     100  100000       0       0     UGRD     2026-03-22_00:00:00   00          <br> 149   0    2  12     100   50000       0       0     RELV     2026-03-22_00:00:00   00          <br> 150   0    2   8     100   25000       0       0     VVEL     2026-03-22_00:00:00   00          <br> 151   0    2   3     100  100000       0       0     VGRD     2026-03-22_00:00:00   00          <br> 152   0    2   2     100   92500       0       0     UGRD     2026-03-22_00:00:00   00          <br> 153   0    2   3     100   92500       0       0     VGRD     2026-03-22_00:00:00   00          <br> 154   0    2   8     100   40000       0       0     VVEL     2026-03-22_00:00:00   00          <br> 155   0    2  13     100   50000       0       0     RELD     2026-03-22_00:00:00   00          <br> 156   0    3   4       1       0       0       0     GP       2026-03-22_00:00:00   00          <br> 157   0    2   3     100   70000       0       0     VGRD     2026-03-22_00:00:00   00          <br> 158   0    3   5     100   15000       0       0     HGT      2026-03-22_00:00:00   00          <br> 159   0    2   2     100   70000       0       0     UGRD     2026-03-22_00:00:00   00          <br> 160   0    2  12     100   40000       0       0     RELV     2026-03-22_00:00:00   00          <br> 161   0    3   0       1       0       0       0     PRES     2026-03-22_00:00:00   00          <br> 162   0    1   1     100   50000       0       0     RH       2026-03-22_00:00:00   00          <br> 163   0    2  13     100   40000       0       0     RELD     2026-03-22_00:00:00   00          <br> 164   0    0   0     100   15000       0       0     TMP      2026-03-22_00:00:00   00          <br>  <br>  <br>   Successful completion of g2print   <br></code></pre></td></tr></table></figure>
+        </div>
+      </div>
+    </div>
+<ul>
+<li><a
+target="_blank" rel="noopener" href="https://forum.mmm.ucar.edu/threads/how-to-build-vtable.11753/"
+class="uri">https://forum.mmm.ucar.edu/threads/how-to-build-vtable.11753/</a></li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br></pre></td><td class="code"><pre><code class="hljs log"> ungrib - grib edition num           2<br> reading from grib file = ifs-grid-shifted.grib2                                                                                                  <br>      ECMWF                           <br>---------------------------------------------------------------------------------------<br> rec Prod Cat Param  Lvl    Lvl      Lvl     Prod    Name            Time          Fcst<br> num Disc     num    code   one      two     Templ                                 hour<br>---------------------------------------------------------------------------------------<br><br>  77   2    0   0       1       0       0       0     LAND     2026-05-19_00:00:00   00<br><br>  22   0    3   5     100   30000       0       0     HGT      2026-05-19_00:00:00   00          <br>  23   0    3   5     100  100000       0       0     HGT      2026-05-19_00:00:00   00          <br>  24   0    3   5     100    5000       0       0     HGT      2026-05-19_00:00:00   00          <br>  25   0    3   5     100   60000       0       0     HGT      2026-05-19_00:00:00   00          <br>  31   0    3   5     100   85000       0       0     HGT      2026-05-19_00:00:00   00          <br>  33   0    3   5     100    1000       0       0     HGT      2026-05-19_00:00:00   00          <br>  35   0    3   5     100   20000       0       0     HGT      2026-05-19_00:00:00   00          <br> 119   0    3   5     100   92500       0       0     HGT      2026-05-19_00:00:00   00          <br> 121   0    3   5     100   10000       0       0     HGT      2026-05-19_00:00:00   00          <br> 125   0    3   5     100   40000       0       0     HGT      2026-05-19_00:00:00   00          <br> 126   0    3   5     100   25000       0       0     HGT      2026-05-19_00:00:00   00          <br> 127   0    3   5     100   15000       0       0     HGT      2026-05-19_00:00:00   00          <br> 129   0    3   5     100   50000       0       0     HGT      2026-05-19_00:00:00   00          <br> 130   0    3   5     100   70000       0       0     HGT      2026-05-19_00:00:00   00 <br><br>   2   0    3   4       1       0       0       0     GP       2026-05-19_00:00:00   00          <br>  18   0    3   4     100   85000       0       0     GP       2026-05-19_00:00:00   00          <br>  19   0    3   4     100    1000       0       0     GP       2026-05-19_00:00:00   00          <br>  20   0    3   4     100   20000       0       0     GP       2026-05-19_00:00:00   00          <br>  29   0    3   4     100   30000       0       0     GP       2026-05-19_00:00:00   00          <br>  30   0    3   4     100  100000       0       0     GP       2026-05-19_00:00:00   00          <br>  32   0    3   4     100    5000       0       0     GP       2026-05-19_00:00:00   00          <br>  34   0    3   4     100   60000       0       0     GP       2026-05-19_00:00:00   00          <br> 116   0    3   4     100   40000       0       0     GP       2026-05-19_00:00:00   00          <br> 117   0    3   4     100   25000       0       0     GP       2026-05-19_00:00:00   00          <br> 118   0    3   4     100   15000       0       0     GP       2026-05-19_00:00:00   00          <br> 120   0    3   4     100   50000       0       0     GP       2026-05-19_00:00:00   00          <br> 122   0    3   4     100   70000       0       0     GP       2026-05-19_00:00:00   00          <br> 123   0    3   4     100   10000       0       0     GP       2026-05-19_00:00:00   00          <br> 124   0    3   4     100   92500       0       0     GP       2026-05-19_00:00:00   00  <br><br>   1   0    2  63       1       0       0       8     UNKNOWN  2026-05-19_00:00:00   00  PDT4.8  <br>   4   2    3  18     151       2       3       0     UNKNOWN  2026-05-19_00:00:00   00          <br>   6  10    3  14       1       0       0       0     UNKNOWN  2026-05-19_00:00:00   00          <br>   8   0    1  51       1       0       0       0     UNKNOWN  2026-05-19_00:00:00   00          <br>  10  10    3  15       1       0       0       0     UNKNOWN  2026-05-19_00:00:00   00          <br>  11   0    1  64       1       0       0       0     UNKNOWN  2026-05-19_00:00:00   00          <br>  14   2    3  18     151       0       1       0     UNKNOWN  2026-05-19_00:00:00   00          <br>  16   0    3  20       1       0       0       0     UNKNOWN  2026-05-19_00:00:00   00          <br>  21   0    3  22       1       0       0       0     UNKNOWN  2026-05-19_00:00:00   00          <br>  37   0    0  17       1       0       0       0     UNKNOWN  2026-05-19_00:00:00   00          <br>  39   2    3  18     151       3       4       0     UNKNOWN  2026-05-19_00:00:00   00          <br>  47   0    1  19       1       0       0       0     UNKNOWN  2026-05-19_00:00:00   00          <br>  56   0    1  52       1       0       0       0     UNKNOWN  2026-05-19_00:00:00   00          <br>  67   0    1  61       1       0       0       0     UNKNOWN  2026-05-19_00:00:00   00          <br>  68   2    3  18     151       1       2       0     UNKNOWN  2026-05-19_00:00:00   00          <br>  71   2    0  25     151       0       1       0     UNKNOWN  2026-05-19_00:00:00   00          <br>  78   2    0  25     151       1       2       0     UNKNOWN  2026-05-19_00:00:00   00          <br>  87   2    0  25     151       2       3       0     UNKNOWN  2026-05-19_00:00:00   00          <br>  92   2    0  25     151       3       4       0     UNKNOWN  2026-05-19_00:00:00   00          <br>  97   0    4   9       1       0       0       8     UNKNOWN  2026-05-19_00:00:00   00  PDT4.8  <br>  99   0    5   5       1       0       0       8     UNKNOWN  2026-05-19_00:00:00   00  PDT4.8  <br> 100   0    5   5       8       0       0       8     UNKNOWN  2026-05-19_00:00:00   00  PDT4.8  <br> 110   0    2  62       1       0       0       8     UNKNOWN  2026-05-19_00:00:00   00  PDT4.8  <br> 128   0    1 254       1       0       0       0     UNKNOWN  2026-05-19_00:00:00   00 <br></code></pre></td></tr></table></figure>
+<h1 id="degree-grib2-gfs-data-sets-for-reference">0.5-degree (GRIB2) GFS
+data sets (For reference)</h1>
+<p>For example, the Vtable.GFS file contains GRIB2 Vtable fields, but is
+used for both 1-degree (GRIB1) GFS and <strong>0.5-degree (GRIB2) GFS
+data sets</strong>.</p>
+<ul>
+<li><a
+target="_blank" rel="noopener" href="https://github.com/wrf-model/WPS/blob/master/ungrib/Variable_Tables/Vtable.GFS"
+class="uri">https://github.com/wrf-model/WPS/blob/master/ungrib/Variable_Tables/Vtable.GFS</a></li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br></pre></td><td class="code"><pre><code class="hljs log">GRIB1| Level| From |  To  | metgrid  | metgrid | metgrid                                 |GRIB2|GRIB2|GRIB2|GRIB2|<br>Param| Type |Level1|Level2| Name     | Units   | Description                             |Discp|Catgy|Param|Level|<br>-----+------+------+------+----------+---------+-----------------------------------------+-----------------------+<br>  11 | 100  |   *  |      | TT       | K       | Temperature                             |  0  |  0  |  0  | 100 |<br>  33 | 100  |   *  |      | UU       | m s-1   | U                                       |  0  |  2  |  2  | 100 |<br>  34 | 100  |   *  |      | VV       | m s-1   | V                                       |  0  |  2  |  3  | 100 |<br>  52 | 100  |   *  |      | RH       | %       | Relative Humidity                       |  0  |  1  |  1  | 100 |<br>   7 | 100  |   *  |      | HGT      | m       | Height                                  |  0  |  3  |  5  | 100 |<br>  11 | 105  |   2  |      | TT       | K       | Temperature       at 2 m                |  0  |  0  |  0  | 103 |<br>  52 | 105  |   2  |      | RH       | %       | Relative Humidity at 2 m                |  0  |  1  |  1  | 103 |<br>  33 | 105  |  10  |      | UU       | m s-1   | U                 at 10 m               |  0  |  2  |  2  | 103 |<br>  34 | 105  |  10  |      | VV       | m s-1   | V                 at 10 m               |  0  |  2  |  3  | 103 |<br>   1 |   1  |   0  |      | PSFC     | Pa      | Surface Pressure                        |  0  |  3  |  0  |   1 |<br> 130 | 102  |   0  |      | PMSL     | Pa      | Sea-level Pressure                      |  0  |  3  | 192 | 101 |<br> 144 | 112  |   0  |  10  | SM000010 | fraction| Soil Moist 0-10 cm below grn layer (Up) |  2  |  0  | 192 | 106 |<br> 144 | 112  |  10  |  40  | SM010040 | fraction| Soil Moist 10-40 cm below grn layer     |  2  |  0  | 192 | 106 |<br> 144 | 112  |  40  | 100  | SM040100 | fraction| Soil Moist 40-100 cm below grn layer    |  2  |  0  | 192 | 106 |<br> 144 | 112  | 100  | 200  | SM100200 | fraction| Soil Moist 100-200 cm below gr layer    |  2  |  0  | 192 | 106 |<br> 144 | 112  |  10  | 200  | SM010200 | fraction| Soil Moist 10-200 cm below gr layer     |  2  |  0  | 192 | 106 |<br>  11 | 112  |   0  |  10  | ST000010 | K       | T 0-10 cm below ground layer (Upper)    |  0  |  0  |  0  | 106 |<br>  11 | 112  |  10  |  40  | ST010040 | K       | T 10-40 cm below ground layer (Upper)   |  0  |  0  |  0  | 106 |<br>  11 | 112  |  40  | 100  | ST040100 | K       | T 40-100 cm below ground layer (Upper)  |  0  |  0  |  0  | 106 |<br>  11 | 112  | 100  | 200  | ST100200 | K       | T 100-200 cm below ground layer (Bottom)|  0  |  0  |  0  | 106 |<br>  85 | 112  |   0  |  10  | ST000010 | K       | T 0-10 cm below ground layer (Upper)    |  2  |  0  |  2  | 106 |<br>  85 | 112  |  10  |  40  | ST010040 | K       | T 10-40 cm below ground layer (Upper)   |  2  |  0  |  2  | 106 |<br>  85 | 112  |  40  | 100  | ST040100 | K       | T 40-100 cm below ground layer (Upper)  |  2  |  0  |  2  | 106 |<br>  85 | 112  | 100  | 200  | ST100200 | K       | T 100-200 cm below ground layer (Bottom)|  2  |  0  |  2  | 106 |<br>  11 | 112  |  10  | 200  | ST010200 | K       | T 10-200 cm below ground layer (Bottom) |  0  |  0  |  0  | 106 |<br>  91 |   1  |   0  |      | SEAICE   | proprtn | Ice flag                                | 10  |  2  |  0  |   1 |<br>  81 |   1  |   0  |      | LANDSEA  | proprtn | Land/Sea flag (1=land, 0 or 2=sea)      |  2  |  0  |  0  |   1 |<br>  81 |   1  |   0  |      | LANDN    | proprtn |                                         |  2  |  0  | 218 |   1 |<br>   7 |   1  |   0  |      | SOILHGT  | m       | Terrain field of source analysis        |  0  |  3  |  5  |   1 |<br>  11 |   1  |   0  |      | SKINTEMP | K       | Skin temperature                        |  0  |  0  |  0  |   1 |<br>  65 |   1  |   0  |      | SNOW     | kg m-2  | Water equivalent snow depth             |  0  |  1  | 13  |   1 |<br>     |   1  |   0  |      | SNOWH    | m       | Physical Snow Depth                     |  0  |  1  |     |   1 |<br>  33 |   6  |   0  |      | UMAXW    | m s-1   | U                 at max wind           |  0  |  2  |  2  |   6 |<br>  34 |   6  |   0  |      | VMAXW    | m s-1   | V                 at max wind           |  0  |  2  |  3  |   6 |<br>   2 |   6  |   0  |      | PMAXW    | Pa      | Pressure of max wind level              |  0  |  3  |  0  |   6 |<br>     |   6  |   0  |      | PMAXWNN  | Pa      | PMAXW, used for nearest neighbor interp |  0  |  3  |  0  |   6 |<br>   2 |   6  |   0  |      | TMAXW    | K       | Temperature at max wind level           |  0  |  0  |  0  |   6 |<br>   7 |   6  |   0  |      | HGTMAXW  | m       | Height of max wind level                |  0  |  3  |  5  |   6 |<br>  33 |   7  |   0  |      | UTROP    | m s-1   | U                 at tropopause         |  0  |  2  |  2  |   7 |<br>  34 |   7  |   0  |      | VTROP    | m s-1   | V                 at tropopause         |  0  |  2  |  3  |   7 |<br>   2 |   7  |   0  |      | PTROP    | Pa      | Pressure of tropopause                  |  0  |  3  |  0  |   7 |<br>     |   7  |   0  |      | PTROPNN  | Pa      | PTROP, used for nearest neighbor interp |  0  |  3  |  0  |   7 |<br>   2 |   7  |   0  |      | TTROP    | K       | Temperature at tropopause               |  0  |  0  |  0  |   7 |<br>   7 |   7  |   0  |      | HGTTROP  | m       | Height of tropopause                    |  0  |  3  |  5  |   7 |<br>-----+------+------+------+----------+---------+-----------------------------------------+-----------------------+<br>#<br>#  Vtable for GFS pressure-level data from the ncep server.<br>#  This version includes fields from the Tropopause and Max Wind levels used by WRF V3.6.1 and later.<br>#  NCEP has used multiple definitions of the soil temperature in their output and the Vtable attempts<br>#  to account for these possibilities. (Definition changed 14 Jan 2015).<br>#<br># As of 22 March 2021:<br>#<br>#  https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/gfs.ccyymmdd/hh/atmos/<br>#  ftp://ftpprd.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/gfs.ccyymmdd/hh/atmos/<br>#<br>#                          approx.    grid    hours      domain  dx       notes<br>#                         file size   no.<br>#<br>#  gfs.t12z.pgrb2.0p25    510000 Kb   193  1-h to 120-h  global  0.25 deg  (41 p-levels plus sfc and trop, 1000 to .01 hPa).<br>#                                          3-h to 384-h<br>#  gfs.t12z.pgrb2.0p50    150000 Kb     4  3-h to 384-h  global  0.5  deg  (41 p-levels plus sfc and trop, 1000 to .01 hPa).<br>#<br>#<br>#  As of mid-2017 the GFS provides two land mask fields in the pressure-level output. WPS uses LANDN if available<br>#  and renames it LANDSEA.<br>#<br>#  As of WPS V4.1 (April 2019) the default PMSL is changed to MSLET. MSLET is an unsmoothed sea level pressure.<br>#  NCEP included MSLET in their GFS files beginning 12z on 10 May 2011 and in their GDAS files at 12z 14 January 2015.<br>#  The smoother PRMSL is in all GFS/GDAS pressure files.<br>#  For GFS files prior to those dates use PRMSL as shown in the following line:<br>#  2 | 102  |   0  |      | PMSL     | Pa      | Sea-level Pressure                      |  0  |  3  |  1  | 101 |<br>#<br>#<br>#   Abbreviated history of GFS changes (all starting at 12 UTC)<br>#<br># 29 November 2022  - Updated GFS to V16.3.0. Improved snow depth prediction. <br>#                   - Assimilate Leo-Geo winds, MetOp-C AVHRR and ASCAT winds. Upgrade CRTM to V2.4.0<br># 22 March 2021     - Upgrade GFS to V16. Update FV3. Add a new gravity wave parameterization, scale-aware <br>#                     TKE-EDMF scheme, update RRTMG. Use LETKF, 4D-IAU, new satellite obs.<br>#  7 November 2019  - Updated to V15.2.0. Assimilate more satellite data. Fix mask issues over water and <br>#                     add LANDN field.<br># 12 June 2019      - Updated to V15.1.0 with FV3 dynamical core. (requires WPS V4.0 or later)<br># 19 July 2017      - Change to land mask and other terrestrial variables (requires WPS V3.9.1.1)<br>#                   - Change missing value, removal of grid 211 (80km conus). Flag value of .468 in soil moisture.<br># 11 May 2016       - Assimilate AMSU-A radiances, AVHRR winds, CRTMv2.2.1, 4d hybrid das.<br>#                   - Add 5 stratospheric levels to ouput. UPP V7.0. Land surface and GWD upates.<br># 14 January 2015   - Add MSLET to GDAS. Change from T574 (27km) to T1534 (13km). Fcst length to 240 h.<br>#                   - semi-lagrangian, uses rtgsst, Z0 dependent on vegetation type, CRTMv2.1.3, 0.25 deg output<br># 10 May 2011       - Add MSLET to output. New thermal roughness length. Elevation of buoys to 10m.<br>#                   - Improved GSI, update CRTM. Recomputed BE.<br># 27 July 2010      - T382 (35km) to T574 (27km). new pbl, gravity wave drag, updated deep convective scheme<br># 13 May 2008       - RRTM radiation, aerosol, cloud overlap, windsat sfc winds, flow dependent bev.<br># 25 September 2007 - Implement UPP.<br># 31 May 2005       - T254L64 to T382L64. Change in soil output to 3 levels.<br># 29 October 2002   - Change from T170L42  to T254L64. Model top changed from 2 hPA to .2 hPa<br>#<br>#  Prior to 12z 22 March 2021:<br>#<br>#  gfs.t12z.pgrb2.0p25    220000 Kb   193  3-h to 240-h  global  0.25 deg  (26 p-levels plus sfc and trop, 1000 to 10 mb).<br>#  gfs.t12z.pgrb2.0p50     68000 Kb     4  3-h to 240-h  global  0.5  deg  (26 p-levels plus sfc and trop, 1000 to 10 mb).<br>#                                          <br>#  Prior to 12z 14 January 2015:<br>#<br>#  gfs.t12z.pgrb2f00       56000 Kb     4  3-h to 192-h  global  0.5  deg  (26 p-levels plus sfc and trop, 1000 to 10 mb).<br>#  gfs.t12z.pgrbf00.grib2  18000 Kb     3  3-h to 384-h  global  1.0  deg  (26 p-levels plus sfc and trop, 1000 to 10 mb).<br></code></pre></td></tr></table></figure>
+<h1 id="variables">Variables</h1>
+<h2 id="hgt-and-geopt"><code>HGT</code> and <code>GEOPT</code></h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://codes.ecmwf.int/grib/param-db/129"
+class="uri">https://codes.ecmwf.int/grib/param-db/129</a></li>
+<li><a target="_blank" rel="noopener" href="https://codes.ecmwf.int/grib/param-db/156"
+class="uri">https://codes.ecmwf.int/grib/param-db/156</a></li>
+</ul>
+<p>In meteorological <code>GRIB</code> files, <code>HGT</code> and
+<code>GEOPT</code> both represent the vertical height of a given
+atmospheric layer, but they are encoded in different mathematical units
+and formats.</p>
+<table>
+
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Name</th>
+<th>Variable Description</th>
+<th>Unit</th>
+<th>Common Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HGT</td>
+<td>Geopotential Height</td>
+<td>The height of a pressure surface above mean sea level.</td>
+<td><span class="math inline">\(\text{gpm}\)</span> (geopotential
+meters) or <span class="math inline">\(\text{m}\)</span></td>
+<td>Synoptic chart plotting (e.g., finding <span
+class="math inline">\(500\text{ hPa}\)</span> troughs/ridges).</td>
+</tr>
+<tr>
+<td>GEOPT</td>
+<td>Geopotential</td>
+<td>The gravitational potential energy per unit mass at a specific
+location.</td>
+<td><span class="math inline">\(\text{m}^2\text{ s}^{-2}\)</span></td>
+<td>Raw model output data; used as surface orography in dynamic
+modeling.</td>
+</tr>
+</tbody>
+</table>
+<p>You can easily convert between the two using the Earth's standard
+gravitational acceleration (<span class="math inline">\(g = 9.80665
+\text{ m s}^{-2}\)</span>):</p>
+<p><span class="math display">\[HGT = \frac{GEOPT}{g}\]</span></p>
+<h3 id="practical-use-in-grib-data">Practical Use in GRIB Data</h3>
+<ul>
+<li>If you are extracting GEOPT (e.g., from an
+<code>ECMWF invariant GRIB file</code>), you will need to divide the
+grid values by <span class="math inline">\(9.80665\)</span> to get the
+physical altitude in meters required by weather models like WRF.</li>
+<li>If you are analyzing <code>HGT</code>, the values are already
+practically identical to geometric meters, making them immediately
+readable for overlaying on weather maps.</li>
+</ul>
+<h2 id="soilgeo-and-soilhgt"><code>SOILGEO</code> and
+<code>SOILHGT</code></h2>
+<p><code>SOILGEO</code> and <code>SOILHGT</code> represent the surface
+orography (the elevation of the ground/terrain) at the bottom boundary
+of weather models, mirroring the exact relationship between
+<code>GEOPT</code> and <code>HGT</code>.</p>
+<ul>
+<li><strong>SOILGEO (Surface Geopotential)</strong>: The gravitational
+potential energy per unit mass at surface terrain level. It is encoded
+in <span class="math inline">\(\text{m}^2\text{ s}^{-2}\)</span>. This
+corresponds to the standard ECMWF variable parameter Z (Geopotential)
+extracted explicitly from an "invariant" surface file.</li>
+<li><strong>SOILHGT (Terrain / Surface Height)</strong>: The physical
+altitude of the ground surface above mean sea level. It is encoded in
+geometric meters (<span class="math inline">\(\text{m}\)</span>).</li>
+<li>Just like free-atmosphere profiles, the two variables are linked
+strictly by the standard gravity of Earth (<span class="math inline">\(g
+= 9.80665 \text{ m s}^{-2}\)</span>): <span
+class="math inline">\(\text{SOILHGT} =
+\frac{\text{SOILGEO}}{9.80665}\)</span></li>
+</ul>
+<h2 id="snow-depth">Snow depth</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://codes.ecmwf.int/grib/param-db/141"
+class="uri">https://codes.ecmwf.int/grib/param-db/141</a></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Name</th>
+<th>Snow depth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">Short name</td>
+<td>sd</td>
+</tr>
+<tr>
+<td style="text-align: right;">Unit</td>
+<td>m of water equivalent</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>grib 2 format</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Key Value</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>localTablesVersion</td>
+<td>1</td>
+</tr>
+<tr>
+<td>discipline</td>
+<td>0</td>
+</tr>
+<tr>
+<td>parameterCategory</td>
+<td>1</td>
+</tr>
+<tr>
+<td>parameterNumber</td>
+<td>254</td>
+</tr>
+</tbody>
+</table>
+<h2 id="seaice">Seaice</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://codes.ecmwf.int/grib/param-db/31"
+class="uri">https://codes.ecmwf.int/grib/param-db/31</a></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Name</th>
+<th>Sea ice area fraction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">Short name</td>
+<td>ci</td>
+</tr>
+<tr>
+<td style="text-align: right;">Unit</td>
+<td>(0 - 1)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>grib 2 format</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Key Value</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>discipline</td>
+<td>10</td>
+</tr>
+<tr>
+<td>parameterCategory</td>
+<td>2</td>
+</tr>
+<tr>
+<td>parameterNumber</td>
+<td>0</td>
+</tr>
+<tr>
+<td>typeOfFirstFixedSurface</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/NWP/" class="category-chain-item">NWP</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/WRF/" class="print-no-link">#WRF</a>
+      
+        <a href="/tags/WPS/" class="print-no-link">#WPS</a>
+      
+        <a href="/tags/MPAS/" class="print-no-link">#MPAS</a>
+      
+        <a href="/tags/ECMWF/" class="print-no-link">#ECMWF</a>
+      
+        <a href="/tags/IFS/" class="print-no-link">#IFS</a>
+      
+        <a href="/tags/IC-LBC/" class="print-no-link">#IC/LBC</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>NWP | IFS | Open data as IC/LBC</div>
+      <div>https://waipangsze.github.io/2026/06/04/NWP-IFS-Open-data-as-IC-LBC/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>Author</div>
+          <div>wpsze</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>Posted on</div>
+          <div>June 4, 2026</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>Updated on</div>
+          <div>June 24, 2026</div>
+        </div>
+      
+      
+        <div class="license-meta-item">
+          <div>Licensed under</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - Attribution">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/06/05/Slurm-Check-status-CPU-load-and-memory-load/" title="Slurm | Check status, CPU load, and memory load">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">Slurm | Check status, CPU load, and memory load</span>
+                        <span class="visible-mobile">Previous</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/05/29/NWP-CMA-CMA-NWP/" title="NWP | CMA | CMA NWP | 中國氣象局數值預報系統">
+                        <span class="hidden-mobile">NWP | CMA | CMA NWP | 中國氣象局數值預報系統</span>
+                        <span class="visible-mobile">Next</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>Table of Contents</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+
+    Fluid.utils.listenDOMLoaded(function() {
+      Fluid.events.registerRefreshCallback(function() {
+        if ('mermaid' in window) {
+          mermaid.init();
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9HL36SZ28R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9HL36SZ28R');
+</script>
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+
+  <span id="sitetime"></span>
+  <script language=javascript>
+    function siteTime(){
+      window.setTimeout("siteTime()", 1000);
+      var seconds = 1000;
+      var minutes = seconds * 60;
+      var hours = minutes * 60;
+      var days = hours * 24;
+      var years = days * 365;
+      var today = new Date();
+      var todayYear = today.getFullYear();
+      var todayMonth = today.getMonth()+1;
+      var todayDate = today.getDate();
+      var todayHour = today.getHours();
+      var todayMinute = today.getMinutes();
+      var todaySecond = today.getSeconds();
+      /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
+      year - 作为date对象的年份，为4位年份值
+      month - 0-11之间的整数，做为date对象的月份
+      day - 1-31之间的整数，做为date对象的天数
+      hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
+      minutes - 0-59之间的整数，做为date对象的分钟数
+      seconds - 0-59之间的整数，做为date对象的秒数
+      microseconds - 0-999之间的整数，做为date对象的毫秒数 */
+      var t1 = Date.UTC(2023,04,23,00,00,00); //北京时间2018-2-13 00:00:00
+      var t2 = Date.UTC(todayYear,todayMonth,todayDate,todayHour,todayMinute,todaySecond);
+      var diff = t2-t1;
+      var diffYears = Math.floor(diff/years);
+      var diffDays = Math.floor((diff/days)-diffYears*365);
+      var diffHours = Math.floor((diff-(diffYears*365+diffDays)*days)/hours);
+      var diffMinutes = Math.floor((diff-(diffYears*365+diffDays)*days-diffHours*hours)/minutes);
+      var diffSeconds = Math.floor((diff-(diffYears*365+diffDays)*days-diffHours*hours-diffMinutes*minutes)/seconds);
+      /*document.getElementById("sitetime").innerHTML=" 已运行"+/*diffYears+" 年 "+*/diffDays+" 天 "+diffHours+" 小时 "+diffMinutes+" 分钟 "+diffSeconds+" 秒";
+      document.getElementById("sitetime").innerHTML=" 已運行"+diffYears+" 年 "+diffDays+" 天 ";
+    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    siteTime();
+  </script>
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+
+        Fluid.events.registerRefreshCallback(function() {
+          if ('MathJax' in window && MathJax.startup.document && typeof MathJax.startup.document.state === 'function') {
+            MathJax.startup.document.state(0);
+            MathJax.texReset();
+            MathJax.typeset();
+            MathJax.typesetPromise();
+          }
+        });
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">Blog works best with JavaScript enabled</div>
+  </noscript>
+</body>
+</html>
