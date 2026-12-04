@@ -22,9 +22,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>HKO</tag>
       
@@ -88,9 +88,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
     </tags>
     
@@ -117,9 +117,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -146,9 +146,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -175,9 +175,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -233,7 +233,7 @@
     <link href="/2026/10/16/CFD-Roughness-Length/"/>
     <url>/2026/10/16/CFD-Roughness-Length/</url>
     
-    <content type="html"><![CDATA[<p>From Gemini</p><hr /><p>While both parameters quantify surface roughness in fluid dynamics and boundary layer meteorology, they are defined in fundamentally different contexts and represent different equivalent scales.</p><table><thead><tr class="header"><th>Metric</th><th>Equivalent Sand-Grain Roughness Length (<span class="math inline">\(k_s\)</span>)</th><th>Aerodynamic Roughness Length (<span class="math inline">\(z_0\)</span>)</th></tr></thead><tbody><tr class="odd"><td><strong>Primary Domain</strong></td><td>Pipe/conduit flow, hydraulics, engineered surfaces (Nikuradse / Moody chart)</td><td>Atmospheric boundary layer, environmental fluid mechanics, meteorology</td></tr><tr class="even"><td><strong>Physical Concept</strong></td><td>Diameter of uniform, tightly packed silica sand grains that yields the same friction loss</td><td>Height above the ground at which logarithmic velocity profile extrapolates to zero</td></tr><tr class="odd"><td><strong>Typical Scale</strong></td><td>Physical grain height (millimeters to centimeters)</td><td>Micro-scale distance parameter (often <span class="math inline">\(z_0 \approx k_s / 30\)</span>)</td></tr><tr class="even"><td><strong>Main Equation</strong></td><td>Used in friction factor <span class="math inline">\(f(Re, k_s/D)\)</span> (e.g., Colebrook-White)</td><td>Used in the log-law velocity profile: <span class="math inline">\(u(z) = \frac{u_*}{\kappa} \ln\left(\frac{z}{z_0}\right)\)</span></td></tr></tbody></table><div class="note note-primary">            <p>Aerodynamic Roughness Length (<span class="math inline">\(z_0\)</span>): Height above the ground at which logarithmic velocity profile extrapolates to zero</p>          </div><hr /><h2 id="key-conceptual-differences">Key Conceptual Differences</h2><h3 id="definition-and-physical-origin">1. Definition and Physical Origin</h3><ul><li><strong>Equivalent Sand-Grain Roughness (<span class="math inline">\(k_s\)</span>):</strong> Introduced by Johann Nikuradse through experiments where uniform grains of sand were glued inside pipes. It maps any arbitrary surface roughness (corrugated walls, commercial steel, concrete) to an equivalent, uniform sand-grain size that produces the exact same hydraulic head loss or friction factor <span class="math inline">\(f\)</span> at high Reynolds numbers.</li><li><strong>Aerodynamic Roughness Length (<span class="math inline">\(z_0\)</span>):</strong> Originates from Prandtl's boundary layer theory and logarithmic velocity distribution over rough boundaries. It is the virtual zero-velocity height (<span class="math inline">\(u(z_0) = 0\)</span>) obtained by extrapolating the mean logarithmic wind profile down toward the wall or ground.</li></ul><h3 id="relationship-between-k_s-and-z_0">2. Relationship Between <span class="math inline">\(k_s\)</span> and <span class="math inline">\(z_0\)</span></h3><p>In fully rough turbulent wall-bounded flows, the logarithmic law of the wall can be written in two equivalent standard forms:</p><p><strong>Pipe / Engineering Form (<span class="math inline">\(k_s\)</span>):</strong></p><p><span class="math display">\[u(z)^+ = \frac{1}{\kappa} \ln\left(\frac{z}{k_s}\right) + B\]</span></p><p><em>(where <span class="math inline">\(\kappa \approx 0.41\)</span> is the von Kármán constant, and <span class="math inline">\(B \approx 8.5\)</span> for fully rough surfaces)</em></p><p><strong>Atmospheric / Boundary Layer Form (<span class="math inline">\(z_0\)</span>):</strong></p><p><span class="math display">\[u(z)^+ = \frac{1}{\kappa} \ln\left(\frac{z}{z_0}\right)\]</span></p><p>Equating the two formulations yields the exact mathematical conversion:</p><p><span class="math display">\[B = -\frac{1}{\kappa} \ln(z_0 / k_s) \implies \frac{z_0}{k_s} = e^{-\kappa B}\]</span></p><p>Substituting standard boundary layer values (<span class="math inline">\(\kappa = 0.40–0.41\)</span> and <span class="math inline">\(B = 8.5\)</span>):</p><p><span class="math display">\[\frac{z_0}{k_s} \approx \frac{1}{30} \quad \left(\text{or } z_0 \approx 0.033 \, k_s\right)\]</span></p><p>This means the aerodynamic roughness length <span class="math inline">\(z_0\)</span> is roughly <strong><span class="math inline">\(1/30^{\text{th}}\)</span></strong> of the physical equivalent sand-grain roughness height <span class="math inline">\(k_s\)</span>.</p><hr /><h2 id="conversion-summary-for-practical-engineering">Conversion Summary for Practical Engineering</h2><ul><li><strong>To find <span class="math inline">\(z_0\)</span> from sand roughness <span class="math inline">\(k_s\)</span>:</strong></li></ul><p><span class="math display">\[z_0 \approx \frac{k_s}{30}\]</span></p><ul><li><strong>To find <span class="math inline">\(k_s\)</span> from aerodynamic roughness <span class="math inline">\(z_0\)</span>:</strong></li></ul><p><span class="math display">\[k_s \approx 30 \cdot z_0\]</span></p><p><img src="https://i.imgur.com/7Me4fSB.png" alt="https://www2.mmm.ucar.edu/wrf/users/tutorial/presentation_pdfs/202101/dudhia_physics_surface.pdf" /> <img src="https://i.imgur.com/tCo9ler.png" alt="Abolafia-Rosenzweig, R., He, C., Burns, S. P., &amp; Chen, F. (2021). Implementation and evaluation of a unified turbulence parameterization throughout the canopy and roughness sublayer in Noah-MP snow simulations. Journal of Advances in Modeling Earth Systems, 13, e2021MS002665. https://doi.org/10.1029/2021MS002665" /></p>]]></content>
+    <content type="html"><![CDATA[<p>From Gemini</p><hr /><p>While both parameters quantify surface roughness in fluid dynamics and boundary layer meteorology, they are defined in fundamentally different contexts and represent different equivalent scales.</p><table><thead><tr class="header"><th>Metric</th><th>Equivalent Sand-Grain Roughness Length (<span class="math inline">\(k_s\)</span>)</th><th>Aerodynamic Roughness Length (<span class="math inline">\(z_0\)</span>)</th></tr></thead><tbody><tr class="odd"><td><strong>Primary Domain</strong></td><td>Pipe/conduit flow, hydraulics, engineered surfaces (Nikuradse / Moody chart)</td><td>Atmospheric boundary layer, environmental fluid mechanics, meteorology</td></tr><tr class="even"><td><strong>Physical Concept</strong></td><td>Diameter of uniform, tightly packed silica sand grains that yields the same friction loss</td><td>Height above the ground at which logarithmic velocity profile extrapolates to zero</td></tr><tr class="odd"><td><strong>Typical Scale</strong></td><td>Physical grain height (millimeters to centimeters)</td><td>Micro-scale distance parameter (often <span class="math inline">\(z_0 \approx k_s / 30\)</span>)</td></tr><tr class="even"><td><strong>Main Equation</strong></td><td>Used in friction factor <span class="math inline">\(f(Re, k_s/D)\)</span> (e.g., Colebrook-White)</td><td>Used in the log-law velocity profile: <span class="math inline">\(u(z) = \frac{u_*}{\kappa} \ln\left(\frac{z}{z_0}\right)\)</span></td></tr></tbody></table><div class="note note-primary">            <p>Aerodynamic Roughness Length (<span class="math inline">\(z_0\)</span>): Height above the ground at which logarithmic velocity profile extrapolates to zero</p>          </div><hr /><h2 id="key-conceptual-differences">Key Conceptual Differences</h2><h3 id="definition-and-physical-origin">1. Definition and Physical Origin</h3><ul><li><strong>Equivalent Sand-Grain Roughness (<span class="math inline">\(k_s\)</span>):</strong> Introduced by Johann Nikuradse through experiments where uniform grains of sand were glued inside pipes. It maps any arbitrary surface roughness (corrugated walls, commercial steel, concrete) to an equivalent, uniform sand-grain size that produces the exact same hydraulic head loss or friction factor <span class="math inline">\(f\)</span> at high Reynolds numbers.</li><li><strong>Aerodynamic Roughness Length (<span class="math inline">\(z_0\)</span>):</strong> Originates from Prandtl's boundary layer theory and logarithmic velocity distribution over rough boundaries. It is the virtual zero-velocity height (<span class="math inline">\(u(z_0) = 0\)</span>) obtained by extrapolating the mean logarithmic wind profile down toward the wall or ground.</li></ul><h3 id="relationship-between-k_s-and-z_0">2. Relationship Between <span class="math inline">\(k_s\)</span> and <span class="math inline">\(z_0\)</span></h3><p>In fully rough turbulent wall-bounded flows, the logarithmic law of the wall can be written in two equivalent standard forms:</p><p><strong>Pipe / Engineering Form (<span class="math inline">\(k_s\)</span>):</strong></p><p><span class="math display">\[u(z)^+ = \frac{1}{\kappa} \ln\left(\frac{z}{k_s}\right) + B\]</span></p><p><em>(where <span class="math inline">\(\kappa \approx 0.41\)</span> is the von Kármán constant, and <span class="math inline">\(B \approx 8.5\)</span> for fully rough surfaces)</em></p><p><strong>Atmospheric / Boundary Layer Form (<span class="math inline">\(z_0\)</span>):</strong></p><p><span class="math display">\[u(z)^+ = \frac{1}{\kappa} \ln\left(\frac{z}{z_0}\right)\]</span></p><p>Equating the two formulations yields the exact mathematical conversion:</p><p><span class="math display">\[B = -\frac{1}{\kappa} \ln(z_0 / k_s) \implies \frac{z_0}{k_s} = e^{-\kappa B}\]</span></p><p>Substituting standard boundary layer values (<span class="math inline">\(\kappa = 0.40–0.41\)</span> and <span class="math inline">\(B = 8.5\)</span>):</p><p><span class="math display">\[\frac{z_0}{k_s} \approx \frac{1}{30} \quad \left(\text{or } z_0 \approx 0.033 \, k_s\right)\]</span></p><p>This means the aerodynamic roughness length <span class="math inline">\(z_0\)</span> is roughly <strong><span class="math inline">\(1/30^{\text{th}}\)</span></strong> of the physical equivalent sand-grain roughness height <span class="math inline">\(k_s\)</span>.</p><hr /><h2 id="conversion-summary-for-practical-engineering">Conversion Summary for Practical Engineering</h2><ul><li><strong>To find <span class="math inline">\(z_0\)</span> from sand roughness <span class="math inline">\(k_s\)</span>:</strong></li></ul><p><span class="math display">\[z_0 \approx \frac{k_s}{30}\]</span></p><ul><li><strong>To find <span class="math inline">\(k_s\)</span> from aerodynamic roughness <span class="math inline">\(z_0\)</span>:</strong></li></ul><p><span class="math display">\[k_s \approx 30 \cdot z_0\]</span></p><p><img src="https://i.imgur.com/7Me4fSB.png" alt="https://www2.mmm.ucar.edu/wrf/users/tutorial/presentation_pdfs/202101/dudhia_physics_surface.pdf" /> <img src="https://i.imgur.com/tCo9ler.png" alt="Abolafia-Rosenzweig, R., He, C., Burns, S. P., &amp; Chen, F. (2021). Implementation and evaluation of a unified turbulence parameterization throughout the canopy and roughness sublayer in Noah-MP snow simulations. Journal of Advances in Modeling Earth Systems, 13, e2021MS002665. https://doi.org/10.1029/2021MS002665" /></p><h1 id="aij-建築-cfd-指的是日本建築學會architectural-institute-of-japan-aij">AIJ 建築 CFD 指的是日本建築學會（Architectural Institute of Japan, AIJ）</h1><p>AIJ 建築 CFD 指的是日本建築學會（Architectural Institute of Japan, AIJ）針對建築周圍與都市行人風環境所制定的計算流體力學（CFD）模擬指引與驗證基準。它提供了一套標準化的建模規範與風洞/實測對照案例，用來確保風場模擬的可信度。你也可以直接參考<a href="https://www.aij.or.jp/%20jpn/publish/cfdguide/index_e.htm">日本建築學會都市風環境 CFD 預測指南</a> 取得官方基準資料。</p><h2 id="核心建模與設定重點以高雷諾數-rans-實務為例">核心建模與設定重點（以高雷諾數 RANS 實務為例）</h2><ul><li>計算域大小：阻塞率（Blockage ratio）通常控制在 &lt; 3%。單體建築的入口、側向與上方邊界建議 ≥ 5H（H 為建築高度），出口則建議 ≥ 15H。</li><li>周圍環境與評估區：周邊建築與街區建模範圍通常涵蓋水平距離 ≥ 5H，而重點評估區域（如行人高度風場）多集中在目標建築 1H 半徑內加密處理。</li><li>網格設定：建築各邊至少約 10 個網格，網格拉伸比（stretching ratio）建議 ≤ 1.3，近壁面需配置邊界層網格，且不建議使用一階迎風差分（first-order upwind）以避免數值擴散過大。</li><li>邊界與紊流模型：常見搭配冪次律（Power law）或對數律入口風剖面與地面粗糙度設定。標準 k-ε 模型在迎風撞擊區容易高估紊流動能 k，修正版 k-ε 或 DSM 等模型可改善地面風速預測，但背風區 k 可能偏低。</li></ul><h2 id="地面粗糙度設定與剖面衰減陷阱">地面粗糙度設定與「剖面衰減」陷阱</h2><p>在商業軟體（如 ANSYS Fluent、Star-CCM+、OpenFOAM）中使用標準壁面函數（Standard Wall Function）時，地面粗糙度通常透過等效沙粒粗糙度高度（<span class="math inline">\(k_{s}\)</span>）與粗糙度常數（<span class="math inline">\(C_{s}\)</span>）來控制：</p><ul><li><span class="math inline">\(k_{s}\)</span> 與 z₀ 的換算關係（Blocken 等人提出，也是 AIJ/COST 實務標準）：</li></ul><p><span class="math display">\[k_{s}=\frac{9.793\,z_{0}}{C_{s}}\]</span></p><ul><li>若軟體預設 <span class="math inline">\(C_s = 0.5\)</span>，則 <span class="math inline">\(k_s \approx 19.59 \, z_0\)</span>（在 Fluent 中若限制 <span class="math inline">\(k_{s}\)</span> 不能大於第一層網格中心高度 <span class="math inline">\(y_{p}\)</span>，則需調大 <span class="math inline">\(C_{s}\)</span> 來降低所需的 <span class="math inline">\(k_{s}\)</span>）。</li><li>常見地貌的 z₀ 參考值：<ul><li>開闊平坦地／草地：z₀ ≈ 0.01–0.03 m</li><li>郊區／低密度住宅：z₀ ≈ 0.1–0.3 m</li><li>都市建築群：z₀ ≈ 0.5–2.0 m</li></ul></li></ul><h3 id="實務操作建議">實務操作建議</h3><div class="note note-primary">            <p>避免在已建立的實體建築群內重複疊加高粗糙度：</p><ul><li>如果你的幾何模型已經把周邊建築一棟棟建出來了，建築群區域內的地面只需設為一般都市路面粗糙度（例如 z₀ ≈ 0.01–0.05 m），</li><li>在已經把周邊建築物一棟棟建出來的核心區域內，建築物本身已經提供了主要的形狀阻力（Form drag），地面只需反映「柏油路、人行道、低矮花圃」的微小摩擦</li><li><strong>高粗糙度只用在沒有建立實體建築的遠場空地緩衝區</strong>。</li><li>建築物外牆與屋頂的風場分離主要取決於建築的幾何銳角，表面材質摩擦的影響相對次要</li></ul>          </div><div class="note note-primary">            <p>先跑空流場（Empty Domain Test）：正式放入建築物前，先用相同的網格與邊界條件跑一次空計算域，</p><ul><li><strong>檢查入口剖面與目標建築位置的剖面是否一致</strong>；</li><li>若誤差過大，需調整 <span class="math inline">\(k_{s}\)</span>、<span class="math inline">\(C_{s}\)</span> 或第一層網格高度。</li></ul>          </div><ol type="1"><li>避免在已建立的實體建築群內重複疊加高粗糙度：如果你的幾何模型已經把周邊建築一棟棟建出來了，建築群區域內的地面只需設為一般都市路面粗糙度（例如 z₀ ≈ 0.01–0.05 m），高粗糙度只用在沒有建立實體建築的遠場空地緩衝區。</li><li>先跑空流場（Empty Domain Test）：正式放入建築物前，先用相同的網格與邊界條件跑一次空計算域，檢查入口剖面與目標建築位置的剖面是否一致；若誤差過大，需調整 <span class="math inline">\(k_{s}\)</span>、<span class="math inline">\(C_{s}\)</span> 或第一層網格高度。</li></ol><h4 id="檢查入口剖面與目標建築位置的剖面是否一致">檢查「入口剖面」與「目標建築位置的剖面」是否一致</h4><p>檢查「入口剖面」與「目標建築位置的剖面」是否一致，是為了確認風吹過空地時沒有提前變形或減速（即「非預期邊界層發展」，Unintended Streamwise Gradients）。 <span style="color: blue;">如果兩者不一致，代表你的數值邊界條件和地面粗糙度設定在物理上互相打架，會直接污染後續建築周圍的模擬結果</span>：</p><ol type="1"><li>為什麼風剖面會在半路變形？</li></ol><ul><li>數學設定與壁面公式不匹配：入口給的風速剖面（例如冪次律）與地面粗糙度壁面函數（基於對數律）若沒有完美對應，氣流一進入計算域，地面摩擦力就會強行重新塑造風速分佈。</li><li>網格尺度衝突（<span class="math inline">\(k_s &gt; y_p\)</span> 問題）：在多數 CFD 軟體中，如果地面粗糙度高度（<span class="math inline">\(k_{s}\)</span>）大於第一層網格中心高度（<span class="math inline">\(y_{p}\)</span>），壁面函數會強行把 <span class="math inline">\(k_{s}\)</span> 截斷成 <span class="math inline">\(y_{p}\)</span>，導致地面阻力比預期小，近地面的風速反而會異常加速。</li></ul><ol start="2" type="1"><li>不一致會帶來什麼嚴重後果？</li></ol><ul><li>你給的入口風速不是建築實際吹到的風速：假設你設定目標建築高度處的風速是 10 m/s，但如果風剖面在抵達建築前就已經加速到 12 m/s 或減速到 8 m/s，你算出來的所有風壓、風力與行人風速都會跟著失真。</li><li>無法區分「建築效應」與「數值誤差」：行人風環境評估看的是「蓋了建築之後，風速改變了多少（風速比 <span class="math inline">\(U/U_0\)</span>）」。如果空流場本身的風速就在沿途變化，你就不知道目標區域的風速變化究竟是建築物引起的，還是網格與邊界設定造成的假象。</li></ul><ol start="3" type="1"><li>實務上怎麼判斷「夠一致」？</li></ol><ul><li>在空計算域中，分別提取入口處（Inlet）與未來建築物中心位置（Incident Profile）的垂直風速 <span class="math inline">\(U(z)\)</span> 與紊流動能 <span class="math inline">\(k(z)\)</span> 曲線並疊圖比較。</li><li>標準做法：在建築物高度範圍內（尤其是行人高度 1.5–2 m 到屋頂高度 H），兩條曲線的誤差通常要控制在 5% 以內（越接近重合越好）。</li></ul><h4 id="無滑移壁面no-slip-wall">無滑移壁面（No-slip wall）</h4><p>在 AIJ 與都市風環境 CFD 模擬中，無論是遠場空地還是實體建築群，所有的實體表面都必須設定為 無滑移壁面（No-slip wall），並在幾乎所有高雷諾數大氣模擬中統一選用標準壁面函數（Standard Wall Function, SWF）。 以下是各區域的邊界條件與壁面函數選擇細節：</p><ol type="1"><li>速度邊界條件：一律 No-slip（無滑移）</li></ol><ul><li>遠場空地地面：No-slip wall（搭配高粗糙度參數 <span class="math inline">\(k_s, C_s\)</span> 產生大氣邊界層阻力）。</li><li>實體建築群內的地面：No-slip wall（搭配低粗糙度路面參數）。</li><li>實體建築表面（牆面與屋頂）：No-slip wall（設為光滑壁面 <span class="math inline">\(k_s = 0\)</span>）。</li><li>注意：在整個計算域中，只有計算域的頂部（Top）與左右兩側（Sides）會設為 Slip wall（滑移壁面） 或 Symmetry（對稱邊界），目的是避免遠場邊界產生多餘的剪應力干擾氣流。</li></ul><h5 id="實務設定對照總表">實務設定對照總表</h5><ol type="1"><li>遠場緩衝區地面（Far-field Ground）<ol type="1"><li>邊界類型：Wall (No-slip)</li><li>粗糙度設定：Rough Wall（輸入高 <span class="math inline">\(k_{s}\)</span> 與調整後的 <span class="math inline">\(C_{s}\)</span>，維持大氣風剖面）</li></ol></li><li>核心街區地面（Urban Ground）<ol type="1"><li>邊界類型：Wall (No-slip)</li><li>粗糙度設定：Rough Wall（輸入低 <span class="math inline">\(k_s \approx 0.1\text{–}0.2\text{ m}\)</span>，<span class="math inline">\(C_s = 0.5\text{–}1.0\)</span>，代表柏油路面）</li></ol></li><li>建築物外牆與屋頂（Buildings）<ol type="1"><li>邊界類型：Wall (No-slip)</li><li>粗糙度設定：Smooth Wall（<span class="math inline">\(k_s = 0\text{ m}\)</span>）</li></ol></li><li>計算域頂面與側面（Top &amp; Lateral Boundaries）<ol type="1"><li>邊界類型：Symmetry 或 Specified Shear = 0（Slip Wall）</li></ol></li></ol><h4 id="網格-y-的配合檢查">網格 y⁺ 的配合檢查</h4><ul><li>使用 Standard Wall Function 時，確保大部分壁面的無因次距離 y⁺ &gt; 30（通常在 30 到 300 之間，<span style="color: blue;"><strong>大尺度都市模擬有時會到數千</strong></span>）。</li><li>只要第一層網格高度控制在 0.1 m – 0.5 m 左右，通常都能自然落在這個安全區間內。</li></ul><h5 id="為何-cfd-壁面網格可直接設-delta-y_1-0.1text0.5text-m-而不嚴格要求-30-y-100">為何 CFD 壁面網格可直接設 <span class="math inline">\(\Delta y_1 = 0.1\text{–}0.5\text{ m}\)</span> 而不嚴格要求 <span class="math inline">\(30 &lt; y^+ &lt; 100\)</span></h5><p>在計算流體力學（CFD）的壁面網格劃分中，之所以可以直接設定第一層網格厚度（<span class="math inline">\(\Delta y_1\)</span>）為 <span class="math inline">\(0.1\text{ m}\)</span> 或最大 <span class="math inline">\(0.5\text{ m}\)</span>，而不嚴格要求無因次壁面距離落在 <span class="math inline">\(30 &lt; y^+ &lt; 100\)</span> 的對數律層（Log-law region），主要是基於模擬目的、幾何尺度與壁面函數（Wall Function）的適用彈性。具體原因如下：</p><h6 id="巨觀流場模擬對邊界層細節要求較低">1. 巨觀流場模擬對邊界層細節要求較低</h6><ul><li><strong>研究重點不同</strong>：當模擬對象是大型幾何空間（例如建築風環境、大氣邊界層、大型工業廠房通風或大型水庫）時，分析重點通常在於整體流場分佈、主要渦流結構或遠場風速，而非壁面附近的表面摩擦力（Wall Shear Stress）或熱傳遞精確值。</li><li><strong>壁面影響佔比小</strong>：在此類大尺度模型中，黏性底層與緩衝層相對於整個計算域極為薄弱，簡化近壁面解析度對整體宏觀流場的結果影響有限。</li></ul><h6 id="高雷諾數與大尺度下的-y-實際表現">2. 高雷諾數與大尺度下的 <span class="math inline">\(y^+\)</span> 實際表現</h6><ul><li><strong>網格數量的物理限制</strong>：在尺度達數十至數百公尺的模擬中，若強制要求 <span class="math inline">\(30 &lt; y^+ &lt; 100\)</span>，第一層網格往往需要縮小至毫米（mm）級別，這會導致總網格數量呈指數級暴增，使計算資源與時間成本無法負荷。</li><li><strong>標準壁面函數的高 <span class="math inline">\(y^+\)</span> 容忍度</strong>：在工業界常用的高雷諾數湍流模型（如標準 <span class="math inline">\(k\)</span>-<span class="math inline">\(\epsilon\)</span> 模型）搭配標準壁面函數（Standard Wall Functions）時，對數律層在理論上的有效上限可延伸至 <span class="math inline">\(y^+ \approx 300\)</span> 甚至更高（視雷諾數而定）。只要 <span class="math inline">\(y^+\)</span> 仍處於對數律層的廣義範圍內，壁面函數依然能提供足夠準確的速度剖面估算。</li></ul><h6 id="可擴展壁面函數scalable-wall-functions的應用">3. 可擴展壁面函數（Scalable Wall Functions）的應用</h6><ul><li><strong>避免網格過密或過疏的誤差</strong>：現代 CFD 軟體普遍採用可擴展壁面函數或全 <span class="math inline">\(y^+\)</span> 處理方式（All-<span class="math inline">\(y^+\)</span> Wall Treatment）。這類演算法能透過數學修正，自動處理較粗的近壁面網格，避免因 <span class="math inline">\(y^+\)</span> 偏高而導致邊界層計算崩潰或嚴重失真。</li></ul><h6 id="總結什麼時候可以這樣設定">總結：什麼時候可以這樣設定？</h6><table><thead><tr class="header"><th style="text-align: left;">模擬情境</th><th style="text-align: left;">是否適合直接設為 <span class="math inline">\(0.1\text{ m} \sim 0.5\text{ m}\)</span></th><th style="text-align: left;">原因說明</th></tr></thead><tbody><tr class="odd"><td style="text-align: left;">建築風場 / 城市微氣候 / 大型通風</td><td style="text-align: left;"><strong>適合</strong></td><td style="text-align: left;">幾何尺度大，關注宏觀流線與風壓分佈，節省龐大網格成本。</td></tr><tr class="even"><td style="text-align: left;">阻力係數（<span class="math inline">\(C_d\)</span>）/ 壁面熱傳 / 邊界層分離</td><td style="text-align: left;"><strong>不適合</strong></td><td style="text-align: left;">必須精確解析黏性底層（<span class="math inline">\(y^+ \approx 1\)</span>）或嚴格控制對數律層（<span class="math inline">\(30 &lt; y^+ &lt; 100\)</span>），否則阻力與熱傳誤差極大。</td></tr></tbody></table>]]></content>
     
     
     <categories>
@@ -245,15 +245,15 @@
     
     <tags>
       
-      <tag>NWP</tag>
+      <tag>HPC</tag>
       
-      <tag>MPAS</tag>
+      <tag>NWP</tag>
       
       <tag>WRF</tag>
       
-      <tag>OpenFOAM</tag>
+      <tag>MPAS</tag>
       
-      <tag>HPC</tag>
+      <tag>OpenFOAM</tag>
       
       <tag>CFD</tag>
       
@@ -288,9 +288,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -354,9 +354,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>CMA</tag>
       
@@ -408,9 +408,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -435,9 +435,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
       <tag>Rhie-Chow</tag>
       
@@ -579,9 +579,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>DA</tag>
       
@@ -612,9 +612,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -641,9 +641,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Microphysics</tag>
       
@@ -672,9 +672,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>NaN</tag>
       
@@ -705,9 +705,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -732,11 +732,11 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
       
       <tag>Urban</tag>
+      
+      <tag>OpenFOAM</tag>
       
       <tag>CFD</tag>
       
@@ -806,9 +806,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>TKE</tag>
       
@@ -845,13 +845,13 @@
     
     <tags>
       
-      <tag>NWP</tag>
-      
-      <tag>WRF</tag>
+      <tag>slurm</tag>
       
       <tag>HPC</tag>
       
-      <tag>slurm</tag>
+      <tag>NWP</tag>
+      
+      <tag>WRF</tag>
       
       <tag>sinfo</tag>
       
@@ -878,11 +878,11 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>ECMWF</tag>
       
@@ -915,9 +915,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>CMA</tag>
       
@@ -952,9 +952,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -997,9 +997,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -1040,9 +1040,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -1147,9 +1147,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -1273,9 +1273,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -1312,9 +1312,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -1382,9 +1382,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
       <tag>Gmsh</tag>
       
@@ -1448,9 +1448,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -1487,9 +1487,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
       <tag>LES</tag>
       
@@ -1528,9 +1528,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -1590,9 +1590,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>SMIOL</tag>
       
@@ -1621,9 +1621,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Tangential Velocity</tag>
       
@@ -1652,9 +1652,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>HKO</tag>
       
@@ -1689,9 +1689,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
       <tag>LES</tag>
       
@@ -1728,9 +1728,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Water Vapor Budget Equation</tag>
       
@@ -1763,9 +1763,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>HKO</tag>
       
@@ -1833,9 +1833,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>ERA5</tag>
       
@@ -1866,9 +1866,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -1917,9 +1917,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -2055,9 +2055,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
       <tag>MPI</tag>
       
@@ -2090,9 +2090,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
       <tag>turbulence model</tag>
       
@@ -2123,9 +2123,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>ECMWF</tag>
       
@@ -2158,9 +2158,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
       <tag>Blasius Solution</tag>
       
@@ -2189,9 +2189,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -2226,9 +2226,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -2335,9 +2335,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -2413,9 +2413,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -2458,9 +2458,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Boussinesq</tag>
       
@@ -2619,9 +2619,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -2664,11 +2664,11 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -2707,9 +2707,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -2746,9 +2746,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -2785,9 +2785,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>MMM</tag>
       
@@ -2816,9 +2816,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>diffusion</tag>
       
@@ -2847,9 +2847,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>HKO</tag>
       
@@ -2882,9 +2882,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>HKO</tag>
       
@@ -2954,11 +2954,11 @@
     
     <tags>
       
+      <tag>HPC</tag>
+      
       <tag>NWP</tag>
       
       <tag>WRF</tag>
-      
-      <tag>HPC</tag>
       
       <tag>domain</tag>
       
@@ -3049,15 +3049,15 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
-      <tag>PGW</tag>
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
       <tag>ERA5</tag>
+      
+      <tag>PGW</tag>
       
       <tag>GRIB</tag>
       
@@ -3094,9 +3094,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Urban</tag>
       
@@ -3131,9 +3131,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>FDDA</tag>
       
@@ -3164,9 +3164,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>partition</tag>
       
@@ -3203,11 +3203,11 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
       <tag>Installation</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Urban</tag>
       
@@ -3240,9 +3240,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Climate</tag>
       
@@ -3298,13 +3298,13 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
       <tag>WPS</tag>
       
       <tag>Installation</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Intel OneAPI</tag>
       
@@ -3337,9 +3337,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>partition</tag>
       
@@ -3376,9 +3376,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -3413,9 +3413,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -3446,9 +3446,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>DA</tag>
       
@@ -3491,9 +3491,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>PBL</tag>
       
@@ -3551,9 +3551,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>cloud fraction</tag>
       
@@ -3642,9 +3642,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -3671,9 +3671,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -3700,9 +3700,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -3729,9 +3729,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Meteorology</tag>
       
@@ -3764,9 +3764,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -3826,9 +3826,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>CCPP</tag>
       
@@ -3857,9 +3857,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>TKE</tag>
       
@@ -3892,9 +3892,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -3921,9 +3921,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>ecFlow</tag>
       
@@ -3954,9 +3954,9 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Micromamba</tag>
       
@@ -3989,9 +3989,9 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Micromamba</tag>
       
@@ -4059,9 +4059,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>mesh generation</tag>
       
@@ -4098,9 +4098,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>mesh generation</tag>
       
@@ -4137,9 +4137,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Meteorology</tag>
       
@@ -4176,9 +4176,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>HKO</tag>
       
@@ -4209,9 +4209,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -4236,15 +4236,15 @@
     
     <tags>
       
-      <tag>NWP</tag>
+      <tag>HPC</tag>
       
-      <tag>MPAS</tag>
+      <tag>NWP</tag>
       
       <tag>WRF</tag>
       
-      <tag>PGW</tag>
+      <tag>MPAS</tag>
       
-      <tag>HPC</tag>
+      <tag>PGW</tag>
       
     </tags>
     
@@ -4269,13 +4269,13 @@
     
     <tags>
       
-      <tag>NWP</tag>
+      <tag>HPC</tag>
       
-      <tag>MPAS</tag>
+      <tag>NWP</tag>
       
       <tag>WRF</tag>
       
-      <tag>HPC</tag>
+      <tag>MPAS</tag>
       
       <tag>Linux</tag>
       
@@ -4304,13 +4304,13 @@
     
     <tags>
       
-      <tag>NWP</tag>
+      <tag>HPC</tag>
       
-      <tag>MPAS</tag>
+      <tag>NWP</tag>
       
       <tag>WRF</tag>
       
-      <tag>HPC</tag>
+      <tag>MPAS</tag>
       
       <tag>Noah surface scheme</tag>
       
@@ -4366,13 +4366,13 @@
     
     <tags>
       
-      <tag>NWP</tag>
+      <tag>HPC</tag>
       
-      <tag>MPAS</tag>
+      <tag>NWP</tag>
       
       <tag>WRF</tag>
       
-      <tag>HPC</tag>
+      <tag>MPAS</tag>
       
       <tag>mesh generation</tag>
       
@@ -4403,13 +4403,13 @@
     
     <tags>
       
-      <tag>NWP</tag>
+      <tag>HPC</tag>
       
-      <tag>MPAS</tag>
+      <tag>NWP</tag>
       
       <tag>WRF</tag>
       
-      <tag>HPC</tag>
+      <tag>MPAS</tag>
       
       <tag>UCM</tag>
       
@@ -4438,11 +4438,11 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -4483,9 +4483,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>HKO</tag>
       
@@ -4520,9 +4520,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>CMA</tag>
       
@@ -4555,9 +4555,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>DA</tag>
       
@@ -4592,9 +4592,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>DA</tag>
       
@@ -4629,9 +4629,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>DA</tag>
       
@@ -4695,9 +4695,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Precipitation</tag>
       
@@ -4759,9 +4759,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC</tag>
       
@@ -4792,9 +4792,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>FDDA</tag>
       
@@ -4821,9 +4821,9 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Urban</tag>
       
@@ -4858,9 +4858,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -4895,9 +4895,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -4932,9 +4932,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>DA</tag>
       
@@ -4965,9 +4965,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -4994,9 +4994,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -5029,9 +5029,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -5066,9 +5066,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -5099,9 +5099,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>PINN</tag>
       
@@ -5136,9 +5136,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -5171,9 +5171,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -5202,13 +5202,13 @@
     
     <tags>
       
-      <tag>NWP</tag>
+      <tag>HPC</tag>
       
-      <tag>MPAS</tag>
+      <tag>NWP</tag>
       
       <tag>WRF</tag>
       
-      <tag>HPC</tag>
+      <tag>MPAS</tag>
       
       <tag>HKO</tag>
       
@@ -5243,9 +5243,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>mesh generation</tag>
       
@@ -5276,15 +5276,15 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
-      <tag>PGW</tag>
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
       <tag>ERA5</tag>
+      
+      <tag>PGW</tag>
       
       <tag>GRIB</tag>
       
@@ -5317,9 +5317,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -5350,9 +5350,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -5383,15 +5383,15 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
-      <tag>PGW</tag>
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
       <tag>ERA5</tag>
+      
+      <tag>PGW</tag>
       
       <tag>GRIB</tag>
       
@@ -5420,15 +5420,15 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
-      <tag>PGW</tag>
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
       <tag>ERA5</tag>
+      
+      <tag>PGW</tag>
       
       <tag>GRIB</tag>
       
@@ -5461,15 +5461,15 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
-      <tag>PGW</tag>
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
       <tag>ERA5</tag>
+      
+      <tag>PGW</tag>
       
       <tag>NetCDF</tag>
       
@@ -5504,15 +5504,15 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
-      <tag>PGW</tag>
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
       <tag>ERA5</tag>
+      
+      <tag>PGW</tag>
       
       <tag>NetCDF</tag>
       
@@ -5549,15 +5549,15 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
-      <tag>PGW</tag>
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
       <tag>ERA5</tag>
+      
+      <tag>PGW</tag>
       
       <tag>GRIB</tag>
       
@@ -5621,15 +5621,15 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
-      <tag>PGW</tag>
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
       <tag>ERA5</tag>
+      
+      <tag>PGW</tag>
       
       <tag>GRIB</tag>
       
@@ -5848,13 +5848,13 @@
     
     <tags>
       
-      <tag>NWP</tag>
+      <tag>HPC</tag>
       
-      <tag>MPAS</tag>
+      <tag>NWP</tag>
       
       <tag>WRF</tag>
       
-      <tag>HPC</tag>
+      <tag>MPAS</tag>
       
       <tag>UCM</tag>
       
@@ -5881,13 +5881,13 @@
     
     <tags>
       
-      <tag>NWP</tag>
+      <tag>HPC</tag>
       
-      <tag>MPAS</tag>
+      <tag>NWP</tag>
       
       <tag>WRF</tag>
       
-      <tag>HPC</tag>
+      <tag>MPAS</tag>
       
       <tag>UCM</tag>
       
@@ -6015,13 +6015,13 @@
     
     <tags>
       
-      <tag>NWP</tag>
+      <tag>HPC</tag>
       
-      <tag>MPAS</tag>
+      <tag>NWP</tag>
       
       <tag>WRF</tag>
       
-      <tag>HPC</tag>
+      <tag>MPAS</tag>
       
       <tag>MPI</tag>
       
@@ -6083,9 +6083,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>DA</tag>
       
@@ -6139,9 +6139,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
       <tag>fluent</tag>
       
@@ -6393,9 +6393,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
     </tags>
     
@@ -6517,9 +6517,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
     </tags>
     
@@ -6573,9 +6573,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
     </tags>
     
@@ -6600,9 +6600,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
     </tags>
     
@@ -6788,13 +6788,13 @@
     
     <tags>
       
-      <tag>NWP</tag>
+      <tag>HPC</tag>
       
-      <tag>MPAS</tag>
+      <tag>NWP</tag>
       
       <tag>WRF</tag>
       
-      <tag>HPC</tag>
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -6819,13 +6819,13 @@
     
     <tags>
       
-      <tag>NWP</tag>
+      <tag>HPC</tag>
       
-      <tag>MPAS</tag>
+      <tag>NWP</tag>
       
       <tag>WRF</tag>
       
-      <tag>HPC</tag>
+      <tag>MPAS</tag>
       
       <tag>MPI</tag>
       
@@ -6856,13 +6856,13 @@
     
     <tags>
       
-      <tag>NWP</tag>
+      <tag>HPC</tag>
       
-      <tag>MPAS</tag>
+      <tag>NWP</tag>
       
       <tag>WRF</tag>
       
-      <tag>HPC</tag>
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -6887,9 +6887,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
     </tags>
     
@@ -6943,9 +6943,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
     </tags>
     
@@ -6970,9 +6970,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
     </tags>
     
@@ -7043,9 +7043,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
     </tags>
     
@@ -7095,9 +7095,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
     </tags>
     
@@ -7122,11 +7122,11 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -7153,9 +7153,9 @@
     
     <tags>
       
-      <tag>OpenFOAM</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>OpenFOAM</tag>
       
     </tags>
     
@@ -7180,9 +7180,9 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>ECMWF</tag>
       
@@ -7213,9 +7213,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -7345,11 +7345,11 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -7376,11 +7376,11 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -7413,9 +7413,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -7440,11 +7440,11 @@
     
     <tags>
       
+      <tag>HPC</tag>
+      
       <tag>NWP</tag>
       
       <tag>WRF</tag>
-      
-      <tag>HPC</tag>
       
       <tag>WPS</tag>
       
@@ -7471,13 +7471,13 @@
     
     <tags>
       
-      <tag>NWP</tag>
+      <tag>HPC</tag>
       
-      <tag>MPAS</tag>
+      <tag>NWP</tag>
       
       <tag>WRF</tag>
       
-      <tag>HPC</tag>
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -7502,11 +7502,11 @@
     
     <tags>
       
+      <tag>HPC</tag>
+      
       <tag>NWP</tag>
       
       <tag>WRF</tag>
-      
-      <tag>HPC</tag>
       
     </tags>
     
@@ -7772,9 +7772,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>ECMWF</tag>
       
@@ -7845,9 +7845,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -7907,9 +7907,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -7988,9 +7988,9 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Urban</tag>
       
@@ -8082,9 +8082,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Google</tag>
       
@@ -8113,9 +8113,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -8142,9 +8142,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>PGW</tag>
       
@@ -8173,9 +8173,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>PGW</tag>
       
@@ -8204,9 +8204,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>PGW</tag>
       
@@ -8235,9 +8235,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>DA</tag>
       
@@ -8289,9 +8289,9 @@
     
     <tags>
       
-      <tag>NWP</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>NWP</tag>
       
     </tags>
     
@@ -8316,9 +8316,9 @@
     
     <tags>
       
-      <tag>NWP</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>NWP</tag>
       
     </tags>
     
@@ -8360,7 +8360,7 @@
     <link href="/2024/09/13/Hexo/"/>
     <url>/2024/09/13/Hexo/</url>
     
-    <content type="html"><![CDATA[<h1 id="hexo">Hexo</h1><p><a href="https://hexo.io/zh-cn/docs/#%E4%BB%80%E4%B9%88%E6%98%AF-Hexo%EF%BC%9F">Hexo</a> 是一个快速、简洁且高效的博客框架。 Hexo 使用 Markdown（或其他标记语言）解析文章，在几秒内，即可利用靓丽的主题生成静态网页。</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs sh">micromamba <span class="hljs-built_in">env</span> create -n hexo<br>micromamba activate hexo<br>micromamba install conda-forge::nodejs<br></code></pre></td></tr></table></figure><ul><li>nodejs 22.8.0</li><li>git is installed</li></ul><p>底下是官方寫的 Quick Start，只需要短短五行指令就可以讓部落格跑起來。</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs sh">npm install hexo-cli -g<br>hexo init blog<br><span class="hljs-built_in">cd</span> blog<br>npm install<br>hexo server<br></code></pre></td></tr></table></figure><p>display <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">INFO  Hexo is running at http://localhost:4000/ . Press Ctrl+C to stop.<br></code></pre></td></tr></table></figure></p><ul><li>如果你已經有部落格資料夾，那麼你可以跳過“hexo init blog”</li></ul><h2 id="useful-commands">Useful commands</h2><ul><li>清理 hexo ,类似于清理编译结果，例如 执行命令 <strong>hexo clean</strong></li><li>生成静态页面, 执行命令 <strong>hexo g</strong></li><li>启动服务，执行命令 <strong>hexo s</strong> ,默认在 4000 端口启动，访问本地4000端口即可查看本地网站</li></ul><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs sh">hexo new <span class="hljs-string">&#x27;post name&#x27;</span><br>hexo clean<br>hexo generate    <span class="hljs-comment"># hexo g</span><br>hexo server      <span class="hljs-comment"># hexo s</span><br>hexo deploy      <span class="hljs-comment"># hexo d</span><br></code></pre></td></tr></table></figure><h2 id="theme-fluid">Theme: Fluid</h2><p>一款 Material Design 风格的主题</p><p><a href="https://github.com/fluid-dev/hexo-theme-fluid">An elegant Material-Design theme for Hexo</a></p><h3 id="step-1">Step 1</h3><p>下载 <a href="https://github.com/fluid-dev/hexo-theme-fluid/releases">最新 release 版本</a> 解压到 themes 目录，并将解压出的文件夹重命名为 fluid。</p><h3 id="step-2">Step 2</h3><figure class="highlight txt"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs txt">如下修改 Hexo 博客目录中的 **_config.yml**：<br><br>theme: fluid  # 指定主题<br><br>language: zh-CN  # 指定语言，会影响主题显示的语言，按需修改<br></code></pre></td></tr></table></figure><h3 id="step-3">Step 3</h3><p>首次使用主题的「关于页」需要手动创建：</p><figure class="highlight actionscript"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs actionscript">hexo <span class="hljs-keyword">new</span> page about<br></code></pre></td></tr></table></figure><p>创建成功后，编辑博客目录下 /source/about/index.md，添加 layout 属性。</p><p>修改后的文件示例如下：</p><figure class="highlight md"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs md">---<br>title: about<br><span class="hljs-section">layout: about</span><br><span class="hljs-section">---</span><br><br>这里写关于页的正文，支持 Markdown, HTML<br></code></pre></td></tr></table></figure><h2 id="filename">Filename</h2><p><a href="https://hexo.io/docs/writing" class="uri">https://hexo.io/docs/writing</a></p><p>By default, Hexo uses the post title as its filename. You can edit the new_post_name setting in _config.yml to change the default filename. For example, <strong>:year-:month-:day-:title.md</strong> will prefix filenames with the post creation date. You can use the following placeholders:</p><figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs yml"><span class="hljs-comment"># Writing</span><br><span class="hljs-comment">## new_post_name: :title.md # File name of new posts</span><br><span class="hljs-attr">new_post_name:</span> <span class="hljs-string">:year-:month-:day-:title.md</span><br></code></pre></td></tr></table></figure><p>in **_config.yml** under themes/fluid.</p><h2 id="math">math</h2><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs sh">$ micromamba install conda-forge::pandoc<br>$ npm uninstall hexo-renderer-marked --save<br>$ npm install hexo-renderer-pandoc --save<br></code></pre></td></tr></table></figure><p>and, <figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs yml"><span class="hljs-attr">math:</span><br>  <span class="hljs-attr">enable:</span> <span class="hljs-literal">true</span><br>  <span class="hljs-attr">specific:</span> <span class="hljs-literal">false</span><br>  <span class="hljs-attr">engine:</span> <span class="hljs-string">mathjax</span><br></code></pre></td></tr></table></figure></p><h2 id="mermaid">mermaid</h2><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">$ npm install hexo-filter-mermaid-diagrams<br></code></pre></td></tr></table></figure><h1 id="deploy-to-github">Deploy to github</h1><p>设置部署类型和 github 仓库位置和主分支，到网站配置文件 _config.yml 中修改如下：</p><p>表示部署类型为 git；</p><p>仓库为 git@github.com:username/github.io.git ，替换成你的仓库即可；</p><p>分支为 master 主分支；</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs text">deploy:<br>  type: git<br>  repo: git@github.com:waipangsze/waipangsze.github.io.git<br>  branch: main<br></code></pre></td></tr></table></figure><p>安装 git 扩展模块 hexo-deployer-git，到 blog 目录中执行命令：</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">$ npm install hexo-deployer-git --save<br></code></pre></td></tr></table></figure><p>执行命令</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">$ hexo d <br></code></pre></td></tr></table></figure><p>部署到上面创建的 github 仓库中。</p><p>这一步就是向 github 仓库的master 分支提交文件，所以本地要有权限向你的 github 仓库提交。需要 <strong>sshkey</strong>,至于怎么添加 sshkey，如果不清楚，查一下就知道了。</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs sh">To github.com:waipangsze/waipangsze.github.io.git<br> + 4aa63c5...24ec1e5 HEAD -&gt; main (forced update)<br>Branch <span class="hljs-string">&#x27;master&#x27;</span> <span class="hljs-built_in">set</span> up to track remote branch <span class="hljs-string">&#x27;main&#x27;</span> from <span class="hljs-string">&#x27;git@github.com:waipangsze/waipangsze.github.io.git&#x27;</span>.<br>INFO  Deploy <span class="hljs-keyword">done</span>: git<br></code></pre></td></tr></table></figure><h1 id="hexo-blog-多設備同步">hexo blog 多設備同步</h1><p>From <a href="https://xuexuan.site/2021/02/04/hexo%E5%8D%9A%E5%AE%A2%E5%A4%9A%E8%AE%BE%E5%A4%87%E5%90%8C%E6%AD%A5/">hexo博客多设备同步</a></p><div class="note note-primary">            <p>github上的repo创建了两个分支，master保存静态页面，hexo用于保存网站的全部文件。</p>          </div><ul><li>将旧环境中的文件上传到github的hexo分支：</li><li>github上切换到hexo分支，git clone仓库到本地。</li><li>此时本地会多出一个username.github.io文件夹，命令行cd进去，删除除.git文件夹（如果你看不到这个文件夹，说明是隐藏了。windows下需要右击文件夹内空白处，点选’显示/隐藏 异常文件’，Mac下我就不知道了）外的其他文件夹。</li><li>命令行git add -A把工作区的变化（包括已删除的文件）提交到暂存区（ps:git add .提交的变化不包括已删除的文件）。</li><li>命令行git commint -m "some description"提交。</li><li>命令行git push origin hexo推送到远程hexo分支。此时刷下github，如果正常操作，hexo分支应该已经被清空了。</li><li>复制本地username.github.io文件夹中的.git文件夹到hexo项目根目录下。此时，hexo项目已经变成了和远程hexo分支关联的本地仓库了。而username.github.io文件夹的使命到此为止，你可以把它删掉，因为我们只是把它作为一个“中转站”的角色。以后每次发布新文章或修改网站样式文件时，git add . &amp; git commit -m "some description" &amp; git push origin hexo即可把环境文件推送到hexo分支。然后再hexo g -d发布网站并推送静态文件到master分支。</li></ul><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs sh">git <span class="hljs-built_in">clone</span> git@github.com:waipangsze/waipangsze.github.io.git<br>waipangsze.github.io/<br>git switch hexo <br>git <span class="hljs-built_in">log</span> <br><span class="hljs-built_in">cp</span> -r .git ../../blog/ <span class="hljs-comment"># delete all files except .git</span><br><span class="hljs-built_in">cd</span> ../../blog/<br><span class="hljs-built_in">cat</span> .gitignore <br>git status<br>git add .<br>git commit -a <span class="hljs-comment"># git commit -m &quot;xxxx&quot;</span><br>git push origin hexo<br></code></pre></td></tr></table></figure><p>新环境</p><p>这部分应该要简单一点，如果你已经搭建过一个hexo博客的话。</p><ul><li>新电脑上安装node.js和git。</li><li>安装hexo：npm install -g hexo-cli。</li><li>clone远程仓库到本地 git clone git@github.com:username/username.github.io.git。</li><li>根据packge.json安装依赖npm install。</li><li>本地生成网站并开启博客服务器：hexo g &amp; hexo s。如果一切正常，此时打开浏览器输入<a href="http://localhost:4000/" class="uri">http://localhost:4000/</a> 已经可以看到博客正常运行了。</li></ul><p>在两台电脑上的同步操作</p><p>至此，迁移工作已完成，在两台电脑之间的同步操作如下：</p><ul><li>git pull从远程hexo分支拉取最新的环境文件到本地，可以理解为svn的更新操作。比如在公司写了博客，回家在电脑上也要写需要先执行这一步操作。</li><li>文章写完，要发布时，需要先提交环境文件，再发布文章。按以下顺序执行命令：git add .、git commit -m "some descrption"、git push origin hexo、hexo g -d。</li></ul><h1 id="upload-to-github">Upload to github</h1><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs sh">git pull --rebase <span class="hljs-comment"># do this at the beginning</span><br>git status<br>git add . <span class="hljs-comment"># add all files</span><br>git commit --amend<br><span class="hljs-comment"># git push (-f)</span><br>git push -u origin hexo<br></code></pre></td></tr></table></figure><h1 id="相關連結-icon">相關連結 icon</h1><p>官方的 icon 圖示，均引用自目前做網站最多人使用的免費 icon 圖庫 <a href="https://fontawesome.com/">Font Awesome</a>，Font Awesome 是一個基於CSS和LESS的字體和圖示工具套件。它由Dave Gandy製作，用於Twitter Bootstrap，後來被整合到BootstrapCDN 中。Font Awesome在使用第三方Font Scripts的網站中佔有20％的市場份額，排在Google字體之後的第二位。</p><h1 id="便签">便签</h1><p>可选便签：</p><ul><li>primary</li><li>secondary</li><li>success</li><li>danger</li><li>warning</li><li>info</li><li>light</li></ul><div class="note note-primary">            <p>primary: 文字 或者 <code>markdown</code> 均可</p>          </div><div class="note note-secondary">            <p>secondary: 文字 或者 <code>markdown</code> 均可</p>          </div><div class="note note-success">            <p>success: 文字 或者 <code>markdown</code> 均可</p>          </div><div class="note note-danger">            <p>danger: 文字 或者 <code>markdown</code> 均可</p>          </div><div class="note note-warning">            <p>warning: 文字 或者 <code>markdown</code> 均可</p>          </div><div class="note note-info">            <p>info: 文字 或者 <code>markdown</code> 均可</p>          </div><div class="note note-light">            <p>light: 文字 或者 <code>markdown</code> 均可</p>          </div><figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs markdown">&#123;% note primary %&#125;<br>primary: 文字 或者 <span class="hljs-code">`markdown`</span> 均可<br>&#123;% endnote %&#125;<br></code></pre></td></tr></table></figure><h1 id="折叠块">折叠块</h1><p>使用折叠块，可以折叠代码、图片、文字等任何内容，你可以在 markdown 中按如下格式：</p>    <div class="fold">      <div class="fold-title fold-info collapsed" data-toggle="collapse" href="#collapse-b5714680" role="button" aria-expanded="false" aria-controls="collapse-b5714680">        <div class="fold-arrow">▶</div>title      </div>      <div class="fold-collapse collapse" id="collapse-b5714680">        <div class="fold-content">          <p>需要折叠的一段内容，支持 markdown</p>        </div>      </div>    </div><figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs markdown">&#123;% fold info @title %&#125;<br>需要折叠的一段内容，支持 markdown<br>&#123;% endfold %&#125;<br></code></pre></td></tr></table></figure><h1 id="多张图片按一定布局组合显示">多张图片按一定布局组合显示</h1><figure class="highlight less"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs less">&#123;% <span class="hljs-selector-tag">gi</span> <span class="hljs-number">5</span> <span class="hljs-number">3</span><span class="hljs-selector-tag">-2</span> %&#125;<br>!<span class="hljs-selector-attr">[]</span>(<span class="hljs-attribute">https</span>:<span class="hljs-comment">//i.imgur.com/RwpxULg.png)</span><br>![](<span class="hljs-attribute">https</span>:<span class="hljs-comment">//i.imgur.com/RwpxULg.png)</span><br>![](<span class="hljs-attribute">https</span>:<span class="hljs-comment">//i.imgur.com/RwpxULg.png)</span><br>![](<span class="hljs-attribute">https</span>:<span class="hljs-comment">//i.imgur.com/RwpxULg.png)</span><br>![](<span class="hljs-attribute">https</span>:<span class="hljs-comment">//i.imgur.com/RwpxULg.png)</span><br>&#123;% endgi %&#125;<br></code></pre></td></tr></table></figure><div class="group-image-container"><div class="group-image-row"><div class="group-image-wrap"><img src="https://i.imgur.com/RwpxULg.png" alt="1" /></div><div class="group-image-wrap"><img src="https://i.imgur.com/RwpxULg.png" alt="2" /></div><div class="group-image-wrap"><img src="https://i.imgur.com/RwpxULg.png" alt="3" /></div></div><div class="group-image-row"><div class="group-image-wrap"><img src="https://i.imgur.com/RwpxULg.png" alt="4" /></div><div class="group-image-wrap"><img src="https://i.imgur.com/RwpxULg.png" alt="5" /></div></div></div><h1 id="展示pdf">展示PDF</h1><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">npm install --save hexo-pdf<br></code></pre></td></tr></table></figure><p>and</p><figure class="highlight django"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs django"><span class="hljs-template-tag">&#123;% <span class="hljs-name">pdf</span> ../pdf/xxx.pdf %&#125;</span><br></code></pre></td></tr></table></figure><h1 id="統計網站的造訪地區和ip">統計網站的造訪地區和IP</h1><ol type="1"><li><a href="http://www.waylon.one/website/statistics-visitor-traffic/">通过 clustermaps 统计 Hexo 网站的访问地区和 IP</a></li></ol><p><a href="https://clustrmaps.com/">clustrmaps.com</a> 是美國的資料網站。</p><p>網址提供了產生訪客地址分佈圖的程式碼，可以嵌入到網站或部落格中，來顯示來自世界各地訪客的即時地圖，有助於發展您隱藏的興趣社群。最重要的是，這個功能是免費的，能夠滿足個人網站的需求。</p><ul><li>配置 clustrmaps<ul><li>網站註冊後，請造訪 Enter your website address 新增自己的網站地址，選擇免費的服務。</li><li>選擇自己喜歡的外掛格式，現在 Hexo 的 Next 兩個主題都是支援的，比較喜歡 Map widget 的主題。</li><li>點選選擇後，拷貝網站出現的腳本 javascript 程式碼，貼到主題下某個位置。</li><li>我把它放在 about.ejs or index.md 的最後。<ul><li><script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=-FD52b9oydXY9a4RbTCAxGTeHgh-1YTFnwSX0jxQlA0&cl=ffffff&w=a"></script></li></ul></li><li>重新部署網站，您就可以在首頁看到即時訪客來源圖，如我的網站首頁所示。另外，點擊地圖，可以看到更詳細的信息，包括訪客的地圖、瀏覽設備以及 IP。</li></ul></li></ul><h1 id="導入影片">導入影片</h1><p>The easiest way to get the correct link is to right-click on the YouTube video and select copy embed code.</p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs html"><span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;560&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;315&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;xxx&quot;</span> <span class="hljs-attr">......</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">iframe</span>&gt;</span><br></code></pre></td></tr></table></figure><iframe width="560" height="315" src="https://www.youtube.com/embed/XGPLHwARPSY?si=yd2MGyNa0GhkBkCs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><h1 id="支持二级菜单下拉菜单">支持二级菜单（下拉菜单）</h1><figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs yml"><span class="hljs-comment"># 导航栏菜单，可自行增减，key 用来关联 languages/*.yml，如不存在关联则显示 key 本身的值；icon 是 css class，可以省略；增加 name 可以强制显示指定名称</span><br><span class="hljs-comment"># Navigation bar menu. `key` is used to associate languages/*.yml. If there is no association, the value of `key` itself will be displayed; if `icon` is a css class, it can be omitted; adding `name` can force the display of the specified name</span><br><span class="hljs-attr">menu:</span><br>  <span class="hljs-bullet">-</span> &#123; <span class="hljs-attr">key:</span> <span class="hljs-string">&quot;home&quot;</span>, <span class="hljs-attr">link:</span> <span class="hljs-string">&quot;/&quot;</span>, <span class="hljs-attr">icon:</span> <span class="hljs-string">&quot;iconfont icon-home-fill&quot;</span> &#125;<br>  <span class="hljs-bullet">-</span> &#123; <span class="hljs-attr">key:</span> <span class="hljs-string">&quot;archive&quot;</span>, <span class="hljs-attr">link:</span> <span class="hljs-string">&quot;/archives/&quot;</span>, <span class="hljs-attr">icon:</span> <span class="hljs-string">&quot;iconfont icon-archive-fill&quot;</span> &#125;<br>  <span class="hljs-bullet">-</span> &#123; <span class="hljs-attr">key:</span> <span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-attr">link:</span> <span class="hljs-string">&quot;/categories/&quot;</span>, <span class="hljs-attr">icon:</span> <span class="hljs-string">&quot;iconfont icon-category-fill&quot;</span> &#125;<br>  <span class="hljs-bullet">-</span> &#123; <span class="hljs-attr">key:</span> <span class="hljs-string">&quot;tag&quot;</span>, <span class="hljs-attr">link:</span> <span class="hljs-string">&quot;/tags/&quot;</span>, <span class="hljs-attr">icon:</span> <span class="hljs-string">&quot;iconfont icon-tags-fill&quot;</span> &#125;<br>  <span class="hljs-bullet">-</span> &#123; <span class="hljs-attr">key:</span> <span class="hljs-string">&quot;links&quot;</span>, <span class="hljs-attr">link:</span> <span class="hljs-string">&quot;/links/&quot;</span>, <span class="hljs-attr">icon:</span> <span class="hljs-string">&quot;iconfont icon-link-fill&quot;</span> &#125;<br>  <span class="hljs-bullet">-</span> &#123; <span class="hljs-attr">key:</span> <span class="hljs-string">&quot;Bookmarks&quot;</span>, <span class="hljs-attr">link:</span> <span class="hljs-string">&quot;/bookmark/&quot;</span>, <span class="hljs-attr">icon:</span> <span class="hljs-string">&quot;iconfont icon-bookmark&quot;</span>&#125;<br>  <span class="hljs-bullet">-</span> &#123; <span class="hljs-attr">key:</span> <span class="hljs-string">&quot;about&quot;</span>, <span class="hljs-attr">link:</span> <span class="hljs-string">&quot;/about/&quot;</span>, <span class="hljs-attr">icon:</span> <span class="hljs-string">&quot;iconfont icon-user-fill&quot;</span>, <span class="hljs-attr">name:</span> <span class="hljs-string">&#x27;About Me&#x27;</span>&#125;<br>  <span class="hljs-bullet">-</span> &#123;<br>  <span class="hljs-attr">key:</span> <span class="hljs-string">&#x27;Docs&#x27;</span>,<br>  <span class="hljs-attr">icon:</span> <span class="hljs-string">&#x27;iconfont icon-books&#x27;</span>,<br>  <span class="hljs-attr">submenu:</span> [<br>    <span class="hljs-comment">#&#123; key: &#x27;Physics&#x27;, link: &#x27;/archives/&#x27; &#125;,</span><br>    <span class="hljs-comment">#&#123; key: &#x27;Mathematics&#x27;, link: &#x27;/tags/&#x27; &#125;,</span><br>    &#123; <span class="hljs-attr">key:</span> <span class="hljs-string">&#x27;Meteorology&#x27;</span>, <span class="hljs-attr">link:</span> <span class="hljs-string">&#x27;/categories/Meteorology/&#x27;</span>, <span class="hljs-attr">icon:</span> <span class="hljs-string">&quot;iconfont icon-plan&quot;</span> &#125;<br>  ]<br>  &#125;<br></code></pre></td></tr></table></figure><p>這裡我們使用/categories/Meteorology/中的鏈接，但它只是標題，沒有<strong>封面圖片</strong>。如何顯示<strong>封面圖片</strong>？</p><h2 id="on-category.ejs">On category.ejs</h2><p>這裡我們使用/categories/Meteorology/中的鏈接，但它只是標題，沒有<strong>封面圖片</strong>。如何顯示<strong>封面圖片</strong>？</p><p>它調用了程式碼,</p><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs js">&lt;%- <span class="hljs-title function_">partial</span>(<span class="hljs-string">&#x27;_partials/archive-list.ejs&#x27;</span>, &#123; <span class="hljs-attr">params</span>: &#123; <span class="hljs-attr">key</span>: page.<span class="hljs-property">layout</span>, <span class="hljs-attr">postTotal</span>: cat ? cat.<span class="hljs-property">posts</span>.<span class="hljs-property">length</span> : <span class="hljs-number">0</span> &#125; &#125;) %&gt;<br></code></pre></td></tr></table></figure><p>建立一個 my-list.ejs 並使用它的程式碼，</p><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs js">&lt;%- <span class="hljs-title function_">partial</span>(<span class="hljs-string">&#x27;_partials/my-list.ejs&#x27;</span>, &#123; <span class="hljs-attr">params</span>: &#123; <span class="hljs-attr">key</span>: page.<span class="hljs-property">layout</span>, <span class="hljs-attr">postTotal</span>: cat ? cat.<span class="hljs-property">posts</span>.<span class="hljs-property">length</span> : <span class="hljs-number">0</span> &#125; &#125;) %&gt;<br></code></pre></td></tr></table></figure><p>my-list.ejs 是什麼？ （複製自index.ejs，其中一部分）</p><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br></pre></td><td class="code"><pre><code class="hljs js">&lt;div <span class="hljs-keyword">class</span>=<span class="hljs-string">&quot;list-group&quot;</span>&gt;<br>  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h4&quot;</span>&gt;</span>&lt;%= __(params.key + &#x27;.post_total&#x27;, params.postTotal) %&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span><br>  &lt;hr&gt;<br>  &lt;% <span class="hljs-keyword">var</span> dateCursor %&gt;<br>  &lt;% page.<span class="hljs-property">posts</span>.<span class="hljs-title function_">each</span>(<span class="hljs-keyword">function</span> (<span class="hljs-params">post</span>) &#123; %&gt;<br>    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row mx-auto index-card&quot;</span>&gt;</span></span><br><span class="language-xml">      &lt;% var post_url = url_for(post.path), index_img = post.index_img || theme.post.default_index_img %&gt;</span><br><span class="language-xml">      &lt;% if (index_img) &#123; %&gt;</span><br><span class="language-xml">        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-12 col-md-4 m-auto index-img&quot;</span>&gt;</span></span><br><span class="language-xml">          <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;&lt;%= post_url %&gt;&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;&lt;%- theme.index.post_url_target %&gt;&quot;</span>&gt;</span></span><br><span class="language-xml">            <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;&lt;%= url_for(index_img) %&gt;&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;&lt;%= post.title %&gt;&quot;</span>&gt;</span></span><br><span class="language-xml">          <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span></span><br><span class="language-xml">        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span><br><span class="language-xml">      &lt;% &#125; %&gt;</span><br><span class="language-xml">      <span class="hljs-tag">&lt;<span class="hljs-name">article</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-12 col-md-&lt;%= index_img ? &#x27;8&#x27; : &#x27;12&#x27; %&gt; mx-auto index-info&quot;</span>&gt;</span></span><br><span class="language-xml">        <span class="hljs-tag">&lt;<span class="hljs-name">h2</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;index-header&quot;</span>&gt;</span></span><br><span class="language-xml">          &lt;% if (theme.index.post_sticky &amp;&amp; theme.index.post_sticky.enable &amp;&amp; post.sticky &gt; 0) &#123; %&gt;</span><br><span class="language-xml">            <span class="hljs-tag">&lt;<span class="hljs-name">i</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;index-pin &lt;%= theme.index.post_sticky &amp;&amp; theme.index.post_sticky.icon %&gt;&quot;</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Pin on top&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span></span><br><span class="language-xml">          &lt;% &#125; %&gt;</span><br><span class="language-xml">          <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;&lt;%= post_url %&gt;&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;&lt;%- theme.index.post_url_target %&gt;&quot;</span>&gt;</span></span><br><span class="language-xml">            &lt;%= post.title %&gt;</span><br><span class="language-xml">          <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span></span><br><span class="language-xml">        <span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span></span><br><span class="language-xml">  </span><br><span class="language-xml">        &lt;% var excerpt = post.description || post.excerpt || (theme.index.auto_excerpt.enable &amp;&amp; !post.encrypt &amp;&amp; post.content) %&gt;</span><br><span class="language-xml">        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;index-excerpt &lt;%= index_img ? &#x27;&#x27; : &#x27;index-excerpt__noimg&#x27; %&gt;&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;&lt;%= post_url %&gt;&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;&lt;%- theme.index.post_url_target %&gt;&quot;</span>&gt;</span></span><br><span class="language-xml">          <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span></span><br><span class="language-xml">            &lt;%- strip_html(excerpt).substring(0, 200).trim().replace(/\n/g, &#x27; &#x27;) %&gt;</span><br><span class="language-xml">          <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span><br><span class="language-xml">        <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span></span><br><span class="language-xml">  </span><br><span class="language-xml">        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;index-btm post-metas&quot;</span>&gt;</span></span><br><span class="language-xml">          &lt;% if (theme.index.post_meta.date) &#123; %&gt;</span><br><span class="language-xml">            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;post-meta mr-3&quot;</span>&gt;</span></span><br><span class="language-xml">              <span class="hljs-tag">&lt;<span class="hljs-name">i</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;iconfont icon-date&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span></span><br><span class="language-xml">              <span class="hljs-tag">&lt;<span class="hljs-name">time</span> <span class="hljs-attr">datetime</span>=<span class="hljs-string">&quot;&lt;%= full_date(post.date, &#x27;YYYY-MM-DD HH:mm&#x27;) %&gt;&quot;</span> <span class="hljs-attr">pubdate</span>&gt;</span></span><br><span class="language-xml">                &lt;%- date(post.date, config.date_format) %&gt;</span><br><span class="language-xml">              <span class="hljs-tag">&lt;/<span class="hljs-name">time</span>&gt;</span></span><br><span class="language-xml">            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span><br><span class="language-xml">          &lt;% &#125; %&gt;</span><br><span class="language-xml">          &lt;% if (theme.index.post_meta.category &amp;&amp; post.categories.length &gt; 0) &#123; %&gt;</span><br><span class="language-xml">            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;post-meta mr-3 d-flex align-items-center&quot;</span>&gt;</span></span><br><span class="language-xml">              <span class="hljs-tag">&lt;<span class="hljs-name">i</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;iconfont icon-category&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span></span><br><span class="language-xml">              &lt;%- partial(&#x27;_partials/category-chains&#x27;, &#123; categories: post.categories, limit: 1 &#125;) %&gt;</span><br><span class="language-xml">            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span><br><span class="language-xml">          &lt;% &#125; %&gt;</span><br><span class="language-xml">          &lt;% if (theme.index.post_meta.tag &amp;&amp; post.tags.length &gt; 0) &#123; %&gt;</span><br><span class="language-xml">            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;post-meta&quot;</span>&gt;</span></span><br><span class="language-xml">              <span class="hljs-tag">&lt;<span class="hljs-name">i</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;iconfont icon-tags&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span></span><br><span class="language-xml">              &lt;% post.tags.each(function(tag)&#123; %&gt;</span><br><span class="language-xml">                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;&lt;%= url_for(tag.path) %&gt;&quot;</span>&gt;</span>#&lt;%- tag.name %&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span></span><br><span class="language-xml">              &lt;% &#125;) %&gt;</span><br><span class="language-xml">            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span><br><span class="language-xml">          &lt;% &#125; %&gt;</span><br><span class="language-xml">        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span><br><span class="language-xml">      <span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span></span><br><span class="language-xml">    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span><br><span class="language-xml">  &lt;% &#125;) %&gt;</span><br><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span><br><br>&lt;%- <span class="hljs-title function_">partial</span>(<span class="hljs-string">&#x27;_partials/paginator&#x27;</span>) %&gt;<br></code></pre></td></tr></table></figure><h1 id="範例網站">範例網站</h1><ol type="1"><li><a href="https://zkqiang.cn/">zkqiang's blog</a></li><li><a href="https://fantasyhh.github.io/archives/page/5/#board">秉烛夜读</a><ol type="1"><li><a href="https://github.com/fantasyhh/fantasyhh.github.io" class="uri">https://github.com/fantasyhh/fantasyhh.github.io</a></li></ol></li><li><a href="https://s81679.github.io/2020/02/25/hexo-theme-fluid/">來點鳥 blog</a></li><li><a href="https://www.eatrice.cn/post/%E4%BB%8E0%E5%BC%80%E5%A7%8B%E6%90%AD%E5%BB%BA%E4%B8%80%E4%B8%AAhexo%E5%8D%9A%E5%AE%A2/">吃白饭的休伯利安号</a></li><li><a href="https://yuzhang.pages.dev/about/">Yu's Space</a></li><li><a href="https://blog.justlovesmile.top/about/">Justlovesmile</a></li><li><a href="https://zsyyblog.com/about/">zsyyblog.com</a></li><li><a href="https://yangyy.top/about/">Yangyy's Life</a></li><li><a href="https://blognas.hwb0307.com/me">Bensz’s blog</a></li><li><a href="https://neutrino7.top/about/#comment">七号中微子</a></li><li><a href="https://blog.zsd.name/posts/63716.html#%E8%87%AA%E5%AE%9A%E5%88%B6%E4%BF%AE%E6%94%B9">张赛东</a></li><li><a href="https://www.yousazoe.top/archives/e5b4d2d6.html">Fl0w3r | Hexo-Fluid 博客建站記錄</a></li><li><a href="https://www.tabirstrees.top/about/">南科大地空系空间物理研究生</a></li></ol><h1 id="references">References:</h1><ol type="1"><li><a href="https://fluid-dev.github.io/hexo-fluid-docs/en/guide/">Hexo Fluid Docs</a></li><li><a href="https://async-docs.imalun.com/">一个简单而轻量级的 Hexo 主题</a></li><li><a href="https://linyencheng.github.io/2022/09/14/relationships-between-frontend-and-backend/tool-hexo-blog/">用 Hexo 和 Github Pages 建立部落格吧</a></li><li><a href="https://mp.weixin.qq.com/s/Iy-ZXHHHRwHBCwozF5wtyg">用 GitHub + Hexo 免费搭建博客，保姆级教程</a></li><li><a href="https://wangxiaoyu-go.github.io/2018/11/23/hexo-filter-mermaid-diagrams/">Hexo中插入mermaid diagrams</a></li><li><a href="https://xuexuan.site/2021/02/04/hexo%E5%8D%9A%E5%AE%A2%E5%A4%9A%E8%AE%BE%E5%A4%87%E5%90%8C%E6%AD%A5/">hexo博客多设备同步</a></li><li><a href="https://blog.csdn.net/qq_30105599/article/details/118302086">多台电脑同步更新Hexo博客</a></li></ol>]]></content>
+    <content type="html"><![CDATA[<h1 id="hexo">Hexo</h1><p><a href="https://hexo.io/zh-cn/docs/#%E4%BB%80%E4%B9%88%E6%98%AF-Hexo%EF%BC%9F">Hexo</a> 是一个快速、简洁且高效的博客框架。 Hexo 使用 Markdown（或其他标记语言）解析文章，在几秒内，即可利用靓丽的主题生成静态网页。</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs sh">micromamba <span class="hljs-built_in">env</span> create -n hexo<br>micromamba activate hexo<br>micromamba install conda-forge::nodejs<br></code></pre></td></tr></table></figure><ul><li>nodejs 22.8.0</li><li>git is installed</li></ul><p>底下是官方寫的 Quick Start，只需要短短五行指令就可以讓部落格跑起來。</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs sh">npm install hexo-cli -g<br>hexo init blog<br><span class="hljs-built_in">cd</span> blog<br>npm install<br>hexo server<br></code></pre></td></tr></table></figure><p>display <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">INFO  Hexo is running at http://localhost:4000/ . Press Ctrl+C to stop.<br></code></pre></td></tr></table></figure></p><ul><li>如果你已經有部落格資料夾，那麼你可以跳過“hexo init blog”</li></ul><h2 id="useful-commands">Useful commands</h2><ul><li>清理 hexo ,类似于清理编译结果，例如 执行命令 <strong>hexo clean</strong></li><li>生成静态页面, 执行命令 <strong>hexo g</strong></li><li>启动服务，执行命令 <strong>hexo s</strong> ,默认在 4000 端口启动，访问本地4000端口即可查看本地网站</li></ul><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs sh">hexo new <span class="hljs-string">&#x27;post name&#x27;</span><br>hexo clean<br>hexo generate    <span class="hljs-comment"># hexo g</span><br>hexo server      <span class="hljs-comment"># hexo s</span><br>hexo deploy      <span class="hljs-comment"># hexo d</span><br></code></pre></td></tr></table></figure><h2 id="theme-fluid">Theme: Fluid</h2><p>一款 Material Design 风格的主题</p><p><a href="https://github.com/fluid-dev/hexo-theme-fluid">An elegant Material-Design theme for Hexo</a></p><h3 id="step-1">Step 1</h3><p>下载 <a href="https://github.com/fluid-dev/hexo-theme-fluid/releases">最新 release 版本</a> 解压到 themes 目录，并将解压出的文件夹重命名为 fluid。</p><h3 id="step-2">Step 2</h3><figure class="highlight txt"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs txt">如下修改 Hexo 博客目录中的 **_config.yml**：<br><br>theme: fluid  # 指定主题<br><br>language: zh-CN  # 指定语言，会影响主题显示的语言，按需修改<br></code></pre></td></tr></table></figure><h3 id="step-3">Step 3</h3><p>首次使用主题的「关于页」需要手动创建：</p><figure class="highlight actionscript"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs actionscript">hexo <span class="hljs-keyword">new</span> page about<br></code></pre></td></tr></table></figure><p>创建成功后，编辑博客目录下 /source/about/index.md，添加 layout 属性。</p><p>修改后的文件示例如下：</p><figure class="highlight md"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs md">---<br>title: about<br><span class="hljs-section">layout: about</span><br><span class="hljs-section">---</span><br><br>这里写关于页的正文，支持 Markdown, HTML<br></code></pre></td></tr></table></figure><h2 id="filename">Filename</h2><p><a href="https://hexo.io/docs/writing" class="uri">https://hexo.io/docs/writing</a></p><p>By default, Hexo uses the post title as its filename. You can edit the new_post_name setting in _config.yml to change the default filename. For example, <strong>:year-:month-:day-:title.md</strong> will prefix filenames with the post creation date. You can use the following placeholders:</p><figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs yml"><span class="hljs-comment"># Writing</span><br><span class="hljs-comment">## new_post_name: :title.md # File name of new posts</span><br><span class="hljs-attr">new_post_name:</span> <span class="hljs-string">:year-:month-:day-:title.md</span><br></code></pre></td></tr></table></figure><p>in **_config.yml** under themes/fluid.</p><h2 id="math">math</h2><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs sh">$ micromamba install conda-forge::pandoc<br>$ npm uninstall hexo-renderer-marked --save<br>$ npm install hexo-renderer-pandoc --save<br></code></pre></td></tr></table></figure><p>and, <figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs yml"><span class="hljs-attr">math:</span><br>  <span class="hljs-attr">enable:</span> <span class="hljs-literal">true</span><br>  <span class="hljs-attr">specific:</span> <span class="hljs-literal">false</span><br>  <span class="hljs-attr">engine:</span> <span class="hljs-string">mathjax</span><br></code></pre></td></tr></table></figure></p><h2 id="mermaid">mermaid</h2><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">$ npm install hexo-filter-mermaid-diagrams<br></code></pre></td></tr></table></figure><h1 id="deploy-to-github">Deploy to github</h1><p>设置部署类型和 github 仓库位置和主分支，到网站配置文件 _config.yml 中修改如下：</p><p>表示部署类型为 git；</p><p>仓库为 git@github.com:username/github.io.git ，替换成你的仓库即可；</p><p>分支为 master 主分支；</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs text">deploy:<br>  type: git<br>  repo: git@github.com:waipangsze/waipangsze.github.io.git<br>  branch: main<br></code></pre></td></tr></table></figure><p>安装 git 扩展模块 hexo-deployer-git，到 blog 目录中执行命令：</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">$ npm install hexo-deployer-git --save<br></code></pre></td></tr></table></figure><p>执行命令</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">$ hexo d <br></code></pre></td></tr></table></figure><p>部署到上面创建的 github 仓库中。</p><p>这一步就是向 github 仓库的master 分支提交文件，所以本地要有权限向你的 github 仓库提交。需要 <strong>sshkey</strong>,至于怎么添加 sshkey，如果不清楚，查一下就知道了。</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs sh">To github.com:waipangsze/waipangsze.github.io.git<br> + 4aa63c5...24ec1e5 HEAD -&gt; main (forced update)<br>Branch <span class="hljs-string">&#x27;master&#x27;</span> <span class="hljs-built_in">set</span> up to track remote branch <span class="hljs-string">&#x27;main&#x27;</span> from <span class="hljs-string">&#x27;git@github.com:waipangsze/waipangsze.github.io.git&#x27;</span>.<br>INFO  Deploy <span class="hljs-keyword">done</span>: git<br></code></pre></td></tr></table></figure><h1 id="hexo-blog-多設備同步">hexo blog 多設備同步</h1><p>From <a href="https://xuexuan.site/2021/02/04/hexo%E5%8D%9A%E5%AE%A2%E5%A4%9A%E8%AE%BE%E5%A4%87%E5%90%8C%E6%AD%A5/">hexo博客多设备同步</a></p><div class="note note-primary">            <p>github上的repo创建了两个分支，master保存静态页面，hexo用于保存网站的全部文件。</p>          </div><ul><li>将旧环境中的文件上传到github的hexo分支：</li><li>github上切换到hexo分支，git clone仓库到本地。</li><li>此时本地会多出一个username.github.io文件夹，命令行cd进去，删除除.git文件夹（如果你看不到这个文件夹，说明是隐藏了。windows下需要右击文件夹内空白处，点选’显示/隐藏 异常文件’，Mac下我就不知道了）外的其他文件夹。</li><li>命令行git add -A把工作区的变化（包括已删除的文件）提交到暂存区（ps:git add .提交的变化不包括已删除的文件）。</li><li>命令行git commint -m "some description"提交。</li><li>命令行git push origin hexo推送到远程hexo分支。此时刷下github，如果正常操作，hexo分支应该已经被清空了。</li><li>复制本地username.github.io文件夹中的.git文件夹到hexo项目根目录下。此时，hexo项目已经变成了和远程hexo分支关联的本地仓库了。而username.github.io文件夹的使命到此为止，你可以把它删掉，因为我们只是把它作为一个“中转站”的角色。以后每次发布新文章或修改网站样式文件时，git add . &amp; git commit -m "some description" &amp; git push origin hexo即可把环境文件推送到hexo分支。然后再hexo g -d发布网站并推送静态文件到master分支。</li></ul><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs sh">git <span class="hljs-built_in">clone</span> git@github.com:waipangsze/waipangsze.github.io.git<br>waipangsze.github.io/<br>git switch hexo <br>git <span class="hljs-built_in">log</span> <br><span class="hljs-built_in">cp</span> -r .git ../../blog/ <span class="hljs-comment"># delete all files except .git</span><br><span class="hljs-built_in">cd</span> ../../blog/<br><span class="hljs-built_in">cat</span> .gitignore <br>git status<br>git add .<br>git commit -a <span class="hljs-comment"># git commit -m &quot;xxxx&quot;</span><br>git push origin hexo<br></code></pre></td></tr></table></figure><p>新环境</p><p>这部分应该要简单一点，如果你已经搭建过一个hexo博客的话。</p><ul><li>新电脑上安装node.js和git。</li><li>安装hexo：npm install -g hexo-cli。</li><li>clone远程仓库到本地 git clone git@github.com:username/username.github.io.git。</li><li>根据packge.json安装依赖npm install。</li><li>本地生成网站并开启博客服务器：hexo g &amp; hexo s。如果一切正常，此时打开浏览器输入<a href="http://localhost:4000/" class="uri">http://localhost:4000/</a> 已经可以看到博客正常运行了。</li></ul><p>在两台电脑上的同步操作</p><p>至此，迁移工作已完成，在两台电脑之间的同步操作如下：</p><ul><li>git pull从远程hexo分支拉取最新的环境文件到本地，可以理解为svn的更新操作。比如在公司写了博客，回家在电脑上也要写需要先执行这一步操作。</li><li>文章写完，要发布时，需要先提交环境文件，再发布文章。按以下顺序执行命令：git add .、git commit -m "some descrption"、git push origin hexo、hexo g -d。</li></ul><h1 id="upload-to-github">Upload to github</h1><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs sh">git pull --rebase <span class="hljs-comment"># do this at the beginning</span><br>git status<br>git add . <span class="hljs-comment"># add all files</span><br>git commit --amend<br><span class="hljs-comment"># git push (-f)</span><br>git push -u origin hexo<br></code></pre></td></tr></table></figure><h1 id="相關連結-icon">相關連結 icon</h1><p>官方的 icon 圖示，均引用自目前做網站最多人使用的免費 icon 圖庫 <a href="https://fontawesome.com/">Font Awesome</a>，Font Awesome 是一個基於CSS和LESS的字體和圖示工具套件。它由Dave Gandy製作，用於Twitter Bootstrap，後來被整合到BootstrapCDN 中。Font Awesome在使用第三方Font Scripts的網站中佔有20％的市場份額，排在Google字體之後的第二位。</p><h1 id="便签">便签</h1><p>可选便签：</p><ul><li>primary</li><li>secondary</li><li>success</li><li>danger</li><li>warning</li><li>info</li><li>light</li></ul><div class="note note-primary">            <p>primary: 文字 或者 <code>markdown</code> 均可</p>          </div><div class="note note-secondary">            <p>secondary: 文字 或者 <code>markdown</code> 均可</p>          </div><div class="note note-success">            <p>success: 文字 或者 <code>markdown</code> 均可</p>          </div><div class="note note-danger">            <p>danger: 文字 或者 <code>markdown</code> 均可</p>          </div><div class="note note-warning">            <p>warning: 文字 或者 <code>markdown</code> 均可</p>          </div><div class="note note-info">            <p>info: 文字 或者 <code>markdown</code> 均可</p>          </div><div class="note note-light">            <p>light: 文字 或者 <code>markdown</code> 均可</p>          </div><figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs markdown">&#123;% note primary %&#125;<br>primary: 文字 或者 <span class="hljs-code">`markdown`</span> 均可<br>&#123;% endnote %&#125;<br></code></pre></td></tr></table></figure><p><span style="color: red;">red text</span></p><h1 id="折叠块">折叠块</h1><p>使用折叠块，可以折叠代码、图片、文字等任何内容，你可以在 markdown 中按如下格式：</p>    <div class="fold">      <div class="fold-title fold-info collapsed" data-toggle="collapse" href="#collapse-b5714680" role="button" aria-expanded="false" aria-controls="collapse-b5714680">        <div class="fold-arrow">▶</div>title      </div>      <div class="fold-collapse collapse" id="collapse-b5714680">        <div class="fold-content">          <p>需要折叠的一段内容，支持 markdown</p>        </div>      </div>    </div><figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs markdown">&#123;% fold info @title %&#125;<br>需要折叠的一段内容，支持 markdown<br>&#123;% endfold %&#125;<br></code></pre></td></tr></table></figure><h1 id="多张图片按一定布局组合显示">多张图片按一定布局组合显示</h1><figure class="highlight less"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs less">&#123;% <span class="hljs-selector-tag">gi</span> <span class="hljs-number">5</span> <span class="hljs-number">3</span><span class="hljs-selector-tag">-2</span> %&#125;<br>!<span class="hljs-selector-attr">[]</span>(<span class="hljs-attribute">https</span>:<span class="hljs-comment">//i.imgur.com/RwpxULg.png)</span><br>![](<span class="hljs-attribute">https</span>:<span class="hljs-comment">//i.imgur.com/RwpxULg.png)</span><br>![](<span class="hljs-attribute">https</span>:<span class="hljs-comment">//i.imgur.com/RwpxULg.png)</span><br>![](<span class="hljs-attribute">https</span>:<span class="hljs-comment">//i.imgur.com/RwpxULg.png)</span><br>![](<span class="hljs-attribute">https</span>:<span class="hljs-comment">//i.imgur.com/RwpxULg.png)</span><br>&#123;% endgi %&#125;<br></code></pre></td></tr></table></figure><div class="group-image-container"><div class="group-image-row"><div class="group-image-wrap"><img src="https://i.imgur.com/RwpxULg.png" alt="1" /></div><div class="group-image-wrap"><img src="https://i.imgur.com/RwpxULg.png" alt="2" /></div><div class="group-image-wrap"><img src="https://i.imgur.com/RwpxULg.png" alt="3" /></div></div><div class="group-image-row"><div class="group-image-wrap"><img src="https://i.imgur.com/RwpxULg.png" alt="4" /></div><div class="group-image-wrap"><img src="https://i.imgur.com/RwpxULg.png" alt="5" /></div></div></div><h1 id="展示pdf">展示PDF</h1><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">npm install --save hexo-pdf<br></code></pre></td></tr></table></figure><p>and</p><figure class="highlight django"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs django"><span class="hljs-template-tag">&#123;% <span class="hljs-name">pdf</span> ../pdf/xxx.pdf %&#125;</span><br></code></pre></td></tr></table></figure><h1 id="統計網站的造訪地區和ip">統計網站的造訪地區和IP</h1><ol type="1"><li><a href="http://www.waylon.one/website/statistics-visitor-traffic/">通过 clustermaps 统计 Hexo 网站的访问地区和 IP</a></li></ol><p><a href="https://clustrmaps.com/">clustrmaps.com</a> 是美國的資料網站。</p><p>網址提供了產生訪客地址分佈圖的程式碼，可以嵌入到網站或部落格中，來顯示來自世界各地訪客的即時地圖，有助於發展您隱藏的興趣社群。最重要的是，這個功能是免費的，能夠滿足個人網站的需求。</p><ul><li>配置 clustrmaps<ul><li>網站註冊後，請造訪 Enter your website address 新增自己的網站地址，選擇免費的服務。</li><li>選擇自己喜歡的外掛格式，現在 Hexo 的 Next 兩個主題都是支援的，比較喜歡 Map widget 的主題。</li><li>點選選擇後，拷貝網站出現的腳本 javascript 程式碼，貼到主題下某個位置。</li><li>我把它放在 about.ejs or index.md 的最後。<ul><li><script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=-FD52b9oydXY9a4RbTCAxGTeHgh-1YTFnwSX0jxQlA0&cl=ffffff&w=a"></script></li></ul></li><li>重新部署網站，您就可以在首頁看到即時訪客來源圖，如我的網站首頁所示。另外，點擊地圖，可以看到更詳細的信息，包括訪客的地圖、瀏覽設備以及 IP。</li></ul></li></ul><h1 id="導入影片">導入影片</h1><p>The easiest way to get the correct link is to right-click on the YouTube video and select copy embed code.</p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs html"><span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;560&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;315&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;xxx&quot;</span> <span class="hljs-attr">......</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">iframe</span>&gt;</span><br></code></pre></td></tr></table></figure><iframe width="560" height="315" src="https://www.youtube.com/embed/XGPLHwARPSY?si=yd2MGyNa0GhkBkCs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><h1 id="支持二级菜单下拉菜单">支持二级菜单（下拉菜单）</h1><figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs yml"><span class="hljs-comment"># 导航栏菜单，可自行增减，key 用来关联 languages/*.yml，如不存在关联则显示 key 本身的值；icon 是 css class，可以省略；增加 name 可以强制显示指定名称</span><br><span class="hljs-comment"># Navigation bar menu. `key` is used to associate languages/*.yml. If there is no association, the value of `key` itself will be displayed; if `icon` is a css class, it can be omitted; adding `name` can force the display of the specified name</span><br><span class="hljs-attr">menu:</span><br>  <span class="hljs-bullet">-</span> &#123; <span class="hljs-attr">key:</span> <span class="hljs-string">&quot;home&quot;</span>, <span class="hljs-attr">link:</span> <span class="hljs-string">&quot;/&quot;</span>, <span class="hljs-attr">icon:</span> <span class="hljs-string">&quot;iconfont icon-home-fill&quot;</span> &#125;<br>  <span class="hljs-bullet">-</span> &#123; <span class="hljs-attr">key:</span> <span class="hljs-string">&quot;archive&quot;</span>, <span class="hljs-attr">link:</span> <span class="hljs-string">&quot;/archives/&quot;</span>, <span class="hljs-attr">icon:</span> <span class="hljs-string">&quot;iconfont icon-archive-fill&quot;</span> &#125;<br>  <span class="hljs-bullet">-</span> &#123; <span class="hljs-attr">key:</span> <span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-attr">link:</span> <span class="hljs-string">&quot;/categories/&quot;</span>, <span class="hljs-attr">icon:</span> <span class="hljs-string">&quot;iconfont icon-category-fill&quot;</span> &#125;<br>  <span class="hljs-bullet">-</span> &#123; <span class="hljs-attr">key:</span> <span class="hljs-string">&quot;tag&quot;</span>, <span class="hljs-attr">link:</span> <span class="hljs-string">&quot;/tags/&quot;</span>, <span class="hljs-attr">icon:</span> <span class="hljs-string">&quot;iconfont icon-tags-fill&quot;</span> &#125;<br>  <span class="hljs-bullet">-</span> &#123; <span class="hljs-attr">key:</span> <span class="hljs-string">&quot;links&quot;</span>, <span class="hljs-attr">link:</span> <span class="hljs-string">&quot;/links/&quot;</span>, <span class="hljs-attr">icon:</span> <span class="hljs-string">&quot;iconfont icon-link-fill&quot;</span> &#125;<br>  <span class="hljs-bullet">-</span> &#123; <span class="hljs-attr">key:</span> <span class="hljs-string">&quot;Bookmarks&quot;</span>, <span class="hljs-attr">link:</span> <span class="hljs-string">&quot;/bookmark/&quot;</span>, <span class="hljs-attr">icon:</span> <span class="hljs-string">&quot;iconfont icon-bookmark&quot;</span>&#125;<br>  <span class="hljs-bullet">-</span> &#123; <span class="hljs-attr">key:</span> <span class="hljs-string">&quot;about&quot;</span>, <span class="hljs-attr">link:</span> <span class="hljs-string">&quot;/about/&quot;</span>, <span class="hljs-attr">icon:</span> <span class="hljs-string">&quot;iconfont icon-user-fill&quot;</span>, <span class="hljs-attr">name:</span> <span class="hljs-string">&#x27;About Me&#x27;</span>&#125;<br>  <span class="hljs-bullet">-</span> &#123;<br>  <span class="hljs-attr">key:</span> <span class="hljs-string">&#x27;Docs&#x27;</span>,<br>  <span class="hljs-attr">icon:</span> <span class="hljs-string">&#x27;iconfont icon-books&#x27;</span>,<br>  <span class="hljs-attr">submenu:</span> [<br>    <span class="hljs-comment">#&#123; key: &#x27;Physics&#x27;, link: &#x27;/archives/&#x27; &#125;,</span><br>    <span class="hljs-comment">#&#123; key: &#x27;Mathematics&#x27;, link: &#x27;/tags/&#x27; &#125;,</span><br>    &#123; <span class="hljs-attr">key:</span> <span class="hljs-string">&#x27;Meteorology&#x27;</span>, <span class="hljs-attr">link:</span> <span class="hljs-string">&#x27;/categories/Meteorology/&#x27;</span>, <span class="hljs-attr">icon:</span> <span class="hljs-string">&quot;iconfont icon-plan&quot;</span> &#125;<br>  ]<br>  &#125;<br></code></pre></td></tr></table></figure><p>這裡我們使用/categories/Meteorology/中的鏈接，但它只是標題，沒有<strong>封面圖片</strong>。如何顯示<strong>封面圖片</strong>？</p><h2 id="on-category.ejs">On category.ejs</h2><p>這裡我們使用/categories/Meteorology/中的鏈接，但它只是標題，沒有<strong>封面圖片</strong>。如何顯示<strong>封面圖片</strong>？</p><p>它調用了程式碼,</p><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs js">&lt;%- <span class="hljs-title function_">partial</span>(<span class="hljs-string">&#x27;_partials/archive-list.ejs&#x27;</span>, &#123; <span class="hljs-attr">params</span>: &#123; <span class="hljs-attr">key</span>: page.<span class="hljs-property">layout</span>, <span class="hljs-attr">postTotal</span>: cat ? cat.<span class="hljs-property">posts</span>.<span class="hljs-property">length</span> : <span class="hljs-number">0</span> &#125; &#125;) %&gt;<br></code></pre></td></tr></table></figure><p>建立一個 my-list.ejs 並使用它的程式碼，</p><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs js">&lt;%- <span class="hljs-title function_">partial</span>(<span class="hljs-string">&#x27;_partials/my-list.ejs&#x27;</span>, &#123; <span class="hljs-attr">params</span>: &#123; <span class="hljs-attr">key</span>: page.<span class="hljs-property">layout</span>, <span class="hljs-attr">postTotal</span>: cat ? cat.<span class="hljs-property">posts</span>.<span class="hljs-property">length</span> : <span class="hljs-number">0</span> &#125; &#125;) %&gt;<br></code></pre></td></tr></table></figure><p>my-list.ejs 是什麼？ （複製自index.ejs，其中一部分）</p><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br></pre></td><td class="code"><pre><code class="hljs js">&lt;div <span class="hljs-keyword">class</span>=<span class="hljs-string">&quot;list-group&quot;</span>&gt;<br>  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h4&quot;</span>&gt;</span>&lt;%= __(params.key + &#x27;.post_total&#x27;, params.postTotal) %&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span><br>  &lt;hr&gt;<br>  &lt;% <span class="hljs-keyword">var</span> dateCursor %&gt;<br>  &lt;% page.<span class="hljs-property">posts</span>.<span class="hljs-title function_">each</span>(<span class="hljs-keyword">function</span> (<span class="hljs-params">post</span>) &#123; %&gt;<br>    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row mx-auto index-card&quot;</span>&gt;</span></span><br><span class="language-xml">      &lt;% var post_url = url_for(post.path), index_img = post.index_img || theme.post.default_index_img %&gt;</span><br><span class="language-xml">      &lt;% if (index_img) &#123; %&gt;</span><br><span class="language-xml">        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-12 col-md-4 m-auto index-img&quot;</span>&gt;</span></span><br><span class="language-xml">          <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;&lt;%= post_url %&gt;&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;&lt;%- theme.index.post_url_target %&gt;&quot;</span>&gt;</span></span><br><span class="language-xml">            <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;&lt;%= url_for(index_img) %&gt;&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;&lt;%= post.title %&gt;&quot;</span>&gt;</span></span><br><span class="language-xml">          <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span></span><br><span class="language-xml">        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span><br><span class="language-xml">      &lt;% &#125; %&gt;</span><br><span class="language-xml">      <span class="hljs-tag">&lt;<span class="hljs-name">article</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-12 col-md-&lt;%= index_img ? &#x27;8&#x27; : &#x27;12&#x27; %&gt; mx-auto index-info&quot;</span>&gt;</span></span><br><span class="language-xml">        <span class="hljs-tag">&lt;<span class="hljs-name">h2</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;index-header&quot;</span>&gt;</span></span><br><span class="language-xml">          &lt;% if (theme.index.post_sticky &amp;&amp; theme.index.post_sticky.enable &amp;&amp; post.sticky &gt; 0) &#123; %&gt;</span><br><span class="language-xml">            <span class="hljs-tag">&lt;<span class="hljs-name">i</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;index-pin &lt;%= theme.index.post_sticky &amp;&amp; theme.index.post_sticky.icon %&gt;&quot;</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Pin on top&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span></span><br><span class="language-xml">          &lt;% &#125; %&gt;</span><br><span class="language-xml">          <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;&lt;%= post_url %&gt;&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;&lt;%- theme.index.post_url_target %&gt;&quot;</span>&gt;</span></span><br><span class="language-xml">            &lt;%= post.title %&gt;</span><br><span class="language-xml">          <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span></span><br><span class="language-xml">        <span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span></span><br><span class="language-xml">  </span><br><span class="language-xml">        &lt;% var excerpt = post.description || post.excerpt || (theme.index.auto_excerpt.enable &amp;&amp; !post.encrypt &amp;&amp; post.content) %&gt;</span><br><span class="language-xml">        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;index-excerpt &lt;%= index_img ? &#x27;&#x27; : &#x27;index-excerpt__noimg&#x27; %&gt;&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;&lt;%= post_url %&gt;&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;&lt;%- theme.index.post_url_target %&gt;&quot;</span>&gt;</span></span><br><span class="language-xml">          <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span></span><br><span class="language-xml">            &lt;%- strip_html(excerpt).substring(0, 200).trim().replace(/\n/g, &#x27; &#x27;) %&gt;</span><br><span class="language-xml">          <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span><br><span class="language-xml">        <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span></span><br><span class="language-xml">  </span><br><span class="language-xml">        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;index-btm post-metas&quot;</span>&gt;</span></span><br><span class="language-xml">          &lt;% if (theme.index.post_meta.date) &#123; %&gt;</span><br><span class="language-xml">            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;post-meta mr-3&quot;</span>&gt;</span></span><br><span class="language-xml">              <span class="hljs-tag">&lt;<span class="hljs-name">i</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;iconfont icon-date&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span></span><br><span class="language-xml">              <span class="hljs-tag">&lt;<span class="hljs-name">time</span> <span class="hljs-attr">datetime</span>=<span class="hljs-string">&quot;&lt;%= full_date(post.date, &#x27;YYYY-MM-DD HH:mm&#x27;) %&gt;&quot;</span> <span class="hljs-attr">pubdate</span>&gt;</span></span><br><span class="language-xml">                &lt;%- date(post.date, config.date_format) %&gt;</span><br><span class="language-xml">              <span class="hljs-tag">&lt;/<span class="hljs-name">time</span>&gt;</span></span><br><span class="language-xml">            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span><br><span class="language-xml">          &lt;% &#125; %&gt;</span><br><span class="language-xml">          &lt;% if (theme.index.post_meta.category &amp;&amp; post.categories.length &gt; 0) &#123; %&gt;</span><br><span class="language-xml">            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;post-meta mr-3 d-flex align-items-center&quot;</span>&gt;</span></span><br><span class="language-xml">              <span class="hljs-tag">&lt;<span class="hljs-name">i</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;iconfont icon-category&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span></span><br><span class="language-xml">              &lt;%- partial(&#x27;_partials/category-chains&#x27;, &#123; categories: post.categories, limit: 1 &#125;) %&gt;</span><br><span class="language-xml">            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span><br><span class="language-xml">          &lt;% &#125; %&gt;</span><br><span class="language-xml">          &lt;% if (theme.index.post_meta.tag &amp;&amp; post.tags.length &gt; 0) &#123; %&gt;</span><br><span class="language-xml">            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;post-meta&quot;</span>&gt;</span></span><br><span class="language-xml">              <span class="hljs-tag">&lt;<span class="hljs-name">i</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;iconfont icon-tags&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span></span><br><span class="language-xml">              &lt;% post.tags.each(function(tag)&#123; %&gt;</span><br><span class="language-xml">                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;&lt;%= url_for(tag.path) %&gt;&quot;</span>&gt;</span>#&lt;%- tag.name %&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span></span><br><span class="language-xml">              &lt;% &#125;) %&gt;</span><br><span class="language-xml">            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span><br><span class="language-xml">          &lt;% &#125; %&gt;</span><br><span class="language-xml">        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span><br><span class="language-xml">      <span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span></span><br><span class="language-xml">    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span><br><span class="language-xml">  &lt;% &#125;) %&gt;</span><br><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span><br><br>&lt;%- <span class="hljs-title function_">partial</span>(<span class="hljs-string">&#x27;_partials/paginator&#x27;</span>) %&gt;<br></code></pre></td></tr></table></figure><h1 id="範例網站">範例網站</h1><ol type="1"><li><a href="https://zkqiang.cn/">zkqiang's blog</a></li><li><a href="https://fantasyhh.github.io/archives/page/5/#board">秉烛夜读</a><ol type="1"><li><a href="https://github.com/fantasyhh/fantasyhh.github.io" class="uri">https://github.com/fantasyhh/fantasyhh.github.io</a></li></ol></li><li><a href="https://s81679.github.io/2020/02/25/hexo-theme-fluid/">來點鳥 blog</a></li><li><a href="https://www.eatrice.cn/post/%E4%BB%8E0%E5%BC%80%E5%A7%8B%E6%90%AD%E5%BB%BA%E4%B8%80%E4%B8%AAhexo%E5%8D%9A%E5%AE%A2/">吃白饭的休伯利安号</a></li><li><a href="https://yuzhang.pages.dev/about/">Yu's Space</a></li><li><a href="https://blog.justlovesmile.top/about/">Justlovesmile</a></li><li><a href="https://zsyyblog.com/about/">zsyyblog.com</a></li><li><a href="https://yangyy.top/about/">Yangyy's Life</a></li><li><a href="https://blognas.hwb0307.com/me">Bensz’s blog</a></li><li><a href="https://neutrino7.top/about/#comment">七号中微子</a></li><li><a href="https://blog.zsd.name/posts/63716.html#%E8%87%AA%E5%AE%9A%E5%88%B6%E4%BF%AE%E6%94%B9">张赛东</a></li><li><a href="https://www.yousazoe.top/archives/e5b4d2d6.html">Fl0w3r | Hexo-Fluid 博客建站記錄</a></li><li><a href="https://www.tabirstrees.top/about/">南科大地空系空间物理研究生</a></li></ol><h1 id="references">References:</h1><ol type="1"><li><a href="https://fluid-dev.github.io/hexo-fluid-docs/en/guide/">Hexo Fluid Docs</a></li><li><a href="https://async-docs.imalun.com/">一个简单而轻量级的 Hexo 主题</a></li><li><a href="https://linyencheng.github.io/2022/09/14/relationships-between-frontend-and-backend/tool-hexo-blog/">用 Hexo 和 Github Pages 建立部落格吧</a></li><li><a href="https://mp.weixin.qq.com/s/Iy-ZXHHHRwHBCwozF5wtyg">用 GitHub + Hexo 免费搭建博客，保姆级教程</a></li><li><a href="https://wangxiaoyu-go.github.io/2018/11/23/hexo-filter-mermaid-diagrams/">Hexo中插入mermaid diagrams</a></li><li><a href="https://xuexuan.site/2021/02/04/hexo%E5%8D%9A%E5%AE%A2%E5%A4%9A%E8%AE%BE%E5%A4%87%E5%90%8C%E6%AD%A5/">hexo博客多设备同步</a></li><li><a href="https://blog.csdn.net/qq_30105599/article/details/118302086">多台电脑同步更新Hexo博客</a></li></ol>]]></content>
     
     
     <categories>
@@ -8403,9 +8403,9 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>DA</tag>
       
@@ -8432,11 +8432,11 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -8471,11 +8471,11 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -8508,13 +8508,13 @@
       
       <tag>NWP</tag>
       
-      <tag>MPAS</tag>
+      <tag>gnu</tag>
       
       <tag>WRF</tag>
       
-      <tag>gnu</tag>
-      
       <tag>Installation</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>DA</tag>
       
@@ -8761,11 +8761,11 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
       <tag>Installation</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Micromamba</tag>
       
@@ -8954,9 +8954,9 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>Installation</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Spack</tag>
       
@@ -9226,9 +9226,9 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>Installation</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -9444,9 +9444,9 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>HKO</tag>
       
@@ -9527,11 +9527,11 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>tile files</tag>
       
@@ -9585,9 +9585,9 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>netcdf</tag>
       
@@ -9618,9 +9618,9 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -9645,9 +9645,9 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>netcdf</tag>
       
@@ -9751,11 +9751,11 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -9811,11 +9811,11 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -9900,9 +9900,9 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>WRF</tag>
       
     </tags>
     
@@ -9927,13 +9927,13 @@
     
     <tags>
       
-      <tag>MPAS</tag>
+      <tag>HPC</tag>
       
       <tag>WRF</tag>
       
-      <tag>HPC</tag>
-      
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -10078,11 +10078,11 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -10252,11 +10252,11 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>WRF</tag>
       
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -10372,9 +10372,9 @@
     
     <tags>
       
-      <tag>NWP</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>NWP</tag>
       
       <tag>gnu</tag>
       
@@ -10405,11 +10405,11 @@
       
       <tag>NWP</tag>
       
-      <tag>WRF</tag>
-      
       <tag>gnu</tag>
       
       <tag>gcc</tag>
+      
+      <tag>WRF</tag>
       
       <tag>WPS</tag>
       
@@ -10438,11 +10438,11 @@
     
     <tags>
       
-      <tag>NWP</tag>
+      <tag>slurm</tag>
       
       <tag>HPC</tag>
       
-      <tag>slurm</tag>
+      <tag>NWP</tag>
       
     </tags>
     
