@@ -19,20 +19,22 @@
   <meta name="author" content="wpsze">
   <meta name="keywords" content="">
   
-    <meta name="description" content="config_extrap_airtemp     Field Value     Name A.5 interpolation_control config_extrap_airtemp   Type character   Units —   Description Method of extrapolation of air temperature above&#x2F;below first-gu">
+    <meta name="description" content="ECMWF-IFS error-extrap    config_extrap_airtemp     Field Value     Name A.5 interpolation_control config_extrap_airtemp   Type character   Units —   Description Method of extrapolation of air temper">
 <meta property="og:type" content="article">
 <meta property="og:title" content="MPAS | config_extrap_airtemp">
 <meta property="og:url" content="https://waipangsze.github.io/2026/12/10/MPAS-config_extrap_airtemp/index.html">
 <meta property="og:site_name" content="wpsze">
-<meta property="og:description" content="config_extrap_airtemp     Field Value     Name A.5 interpolation_control config_extrap_airtemp   Type character   Units —   Description Method of extrapolation of air temperature above&#x2F;below first-gu">
+<meta property="og:description" content="ECMWF-IFS error-extrap    config_extrap_airtemp     Field Value     Name A.5 interpolation_control config_extrap_airtemp   Type character   Units —   Description Method of extrapolation of air temper">
 <meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://i.imgur.com/3YVpwei.jpeg">
 <meta property="article:published_time" content="2026-12-09T22:01:00.000Z">
-<meta property="article:modified_time" content="2026-12-10T03:28:55.536Z">
+<meta property="article:modified_time" content="2026-12-10T04:08:36.050Z">
 <meta property="article:author" content="wpsze">
-<meta property="article:tag" content="NWP">
 <meta property="article:tag" content="WRF">
 <meta property="article:tag" content="MPAS">
+<meta property="article:tag" content="NWP">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i.imgur.com/3YVpwei.jpeg">
   
   
     <meta name="referrer" content="no-referrer-when-downgrade">
@@ -335,7 +337,7 @@
   
 
 <div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+     style="background: url('https://i.imgur.com/3YVpwei.jpeg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
@@ -364,7 +366,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          914 words
+          1.1k words
         
       </span>
     
@@ -375,7 +377,7 @@
         
         
         
-          8 mins
+          10 mins
         
       </span>
     
@@ -426,7 +428,11 @@
             
               <div class="markdown-body">
                 
-                <hr />
+                <ul>
+<li><a href="https://waipangsze.github.io/2024/11/12/ECMWF-IFS/#error-error-extrap_type-2-not-implemented-for-target_z-zf1nz"><strong>ECMWF-IFS error-extrap</strong></a></li>
+</ul>
+<hr />
+<p><img src="https://i.imgur.com/3YVpwei.jpeg" srcset="/img/loading.gif" lazyload /></p>
 <h1 id="config_extrap_airtemp">config_extrap_airtemp</h1>
 <table>
 
@@ -478,7 +484,7 @@
 <p><span class="math display">\[T(z) = T_1 + \Gamma_{\text{std}} \cdot (z - z_1)\]</span></p>
 <ul>
 <li><strong>Downward below lowest input level (<span class="math inline">\(z &lt; z_1\)</span>):</strong> Since <span class="math inline">\(\Gamma_{\text{std}} &lt; 0\)</span> and <span class="math inline">\((z - z_1) &lt; 0\)</span>, the product <span class="math inline">\(\Gamma_{\text{std}} \cdot (z - z_1)\)</span> is <strong>positive</strong>, so temperature increases smoothly downward toward warmer lower-elevation air—even if a local inversion sits between <code>1000</code> hPa and <code>925</code> hPa.</li>
-<li><strong>Upward above highest input level (<span class="math inline">\(z \ge z_{nz}\)</span>):</strong> Not implemented in <code>vertical_interp</code>, which <span style="color: red;">logs <code>extrap_type == 2 not implemented for target_z &gt;= zf(1,nz)</code> and flags an error/span&gt;.</li>
+<li><strong>Upward above highest input level (<span class="math inline">\(z \ge z_{nz}\)</span>):</strong> Not implemented in <code>vertical_interp</code>, which <span style="color: red;">logs <code>extrap_type == 2 not implemented for target_z &gt;= zf(1,nz)</code> and flags an error <span>.</li>
 </ul>
 <hr />
 <h2 id="constant-extrapolation-extrap_type-0">3. <code>'constant'</code> Extrapolation (<code>extrap_type == 0</code>)</h2>
@@ -542,7 +548,72 @@
 </tr>
 </tbody>
 </table>
-<h2 id="case-strong-high-pressure-system">Case: Strong high-pressure system</h2>
+<h2 id="for-case-of-ifs-as-ic">For case of IFS as IC</h2>
+<p>First, a quick clarification on the <code>10 hPa</code> limit: <strong><code>'lapse-rate'</code> is only blocked when <code>target_z &gt;= zf(1,nz)**</code> (i.e., when your MPAS model levels reach higher than the <code>10 hPa</code> geopotential height, around ~30–31 km). If you keep <code>config_ztop</code> around </strong><code>26000.0</code>–<code>27000.0</code> m** (26–27 km), your model top stays <strong>below</strong> the <code>10 hPa</code> level, meaning you can still use <code>'lapse-rate'</code> without hitting that error.</p>
+<p>However, <strong>if you keep <code>config_ztop</code> at <code>30000.0</code> m (30 km) or higher</strong>—forcing upward extrapolation past <code>10 hPa</code>—you cannot use <code>'lapse-rate'</code> and must choose between <strong><code>'constant'</code></strong> and <strong><code>'linear'</code></strong>. Between those two, <strong><code>'constant'</code> is generally the safer choice</strong> for upward extrapolation near <code>10 hPa</code>.</p>
+<hr />
+<h3 id="why-constant-is-usually-better-than-linear-above-10-hpa">Why <code>'constant'</code> Is Usually Better Than <code>'linear'</code> Above <code>10 hPa</code></h3>
+<ul>
+<li><strong>Avoids stratospheric slope runaway (<code>'linear'</code>):</strong> Above <code>10 hPa</code> (~30–31 km), temperature gradients in the upper stratosphere / stratopause region can shift sharply between input levels (<code>50 hPa</code>, <code>10 hPa</code>). Linearly projecting a steep gradient upward to <code>30+ km</code> can push temperatures into unphysical extremes, distorting potential temperature (<span class="math inline">\(\theta\)</span>), air density (<span class="math inline">\(\rho\)</span>), and hydrostatic pressure near the model top.</li>
+<li><strong>Caps the perturbation (<code>'constant'</code>):</strong> Holding temperature constant at the <code>10 hPa</code> boundary value (<code>T_10hPa</code>) keeps the upper boundary bounded and predictable, even if it creates a kink in <span class="math inline">\(\partial T / \partial z\)</span> right at the <code>10 hPa</code> level.</li>
+</ul>
+<hr />
+<h3 id="quick-comparison-constant-vs.-linear-when-ztop-reaches-10-hpa">Quick Comparison: <code>'constant'</code> vs. <code>'linear'</code> When <code>ztop</code> Reaches <code>10 hPa</code></h3>
+<table>
+
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th><code>'constant'</code> (<code>extrap_type == 0</code>)</th>
+<th><code>'linear'</code> (<code>extrap_type == 1</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Upward above <code>10 hPa</code> (e.g., <code>ztop = 30 km</code>)</strong></td>
+<td><strong>Safer</strong> — holds <span class="math inline">\(T_{10\text{hPa}}\)</span> steady; less risk of extreme stratospheric temperatures</td>
+<td><strong>Riskier</strong> — extrapolates upper-level slope; can overshoot at model top</td>
+</tr>
+<tr class="even">
+<td><strong>Downward below <code>1000 hPa</code> (e.g., <code>1040 hPa</code> / valleys)</strong></td>
+<td>Flat profile (<span class="math inline">\(0^\circ\text{C}\)</span> change); can under-warm valleys</td>
+<td>Can over-cool in strong inversions; sensitive to <code>1000–925 hPa</code> gradient</td>
+</tr>
+<tr class="odd">
+<td><strong>Vertical gradient (<span class="math inline">\(\partial T / \partial z\)</span>) at boundary</strong></td>
+<td>Step/kink at boundary, zero slope beyond</td>
+<td>Continuous slope across boundary, may diverge away from boundary</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="practical-recommendation">Practical Recommendation</h3>
+<ol type="1">
+<li><strong>Best overall setup:</strong> Lower <code>config_ztop</code> to <strong><code>26000.0</code>–<code>27000.0**</code> (26–27 km) and use </strong><code>config_extrap_airtemp = 'lapse-rate'</code>**—this avoids upward extrapolation past <code>10 hPa</code> altogether while keeping downward extrapolation realistic.</li>
+<li><strong>If you must keep <code>config_ztop = 30000.0</code> (30 km):</strong> Choose <strong><code>config_extrap_airtemp = 'constant'</code></strong> over <code>'linear'</code> to prevent upward slope runaway near the model top, and pair it with damping/sponge-layer settings in <code>namelist.atmosphere</code> if you see top-of-model wave reflection.</li>
+</ol>
+<h3 id="ifs-pressure-levels">IFS pressure levels</h3>
+<p>When <code>config_ztop = 30000.0</code> (30 km) with IFS pressure levels up to <code>10 hPa</code> (~30–31 km), <code>'lapse-rate'</code> can hit the <code>target_z &gt;= zf(1,nz)</code> error where model levels extend above the top input level. That leaves <strong><code>'constant'</code></strong> vs. <strong><code>'linear'</code></strong> for <code>config_extrap_airtemp</code>.</p>
+<h3 id="choose-linear-near-the-ground-when">1. Choose <code>'linear'</code> Near the Ground When:</h3>
+<ul>
+<li><strong>The lower atmosphere (<code>1000</code>–<code>925 hPa</code>) is roughly well-mixed or follows a normal decrease of temperature with height</strong> (no strong surface inversion or cold pool).</li>
+<li><strong>Surface pressure is near standard (~1000 hPa)</strong> and terrain is moderate, so downward extrapolation below <code>1000 hPa</code> only spans a small height interval.</li>
+<li>In those conditions, <code>'linear'</code> preserves the local vertical temperature slope from the lowest two pressure levels rather than abruptly flattening the profile at <code>1000 hPa</code>.</li>
+</ul>
+<h3 id="choose-constant-near-the-ground-when">2. Choose <code>'constant'</code> Near the Ground When:</h3>
+<ul>
+<li><strong>You have high surface pressure (e.g., <code>1040 hPa</code>), deep valleys/basins, or strong near-surface inversions</strong> where <code>1000 hPa</code> sits noticeably above the ground and the <code>1000</code>–<code>925 hPa</code> layer has a strong inversion or steep gradient.</li>
+<li>As we saw earlier, if <code>1000 hPa</code> is colder than <code>925 hPa</code> (an inversion), <code>'linear'</code> extrapolates downward with a negative temperature change that can over-cool and over-densify the near-ground column, whereas <code>'constant'</code> holds <span class="math inline">\(T\)</span> at the <code>1000 hPa</code> value without amplifying an inversion slope into extra cooling.</li>
+<li><code>'constant'</code> is also safer <strong>at the top (<code>30 km</code>)</strong> when <code>10 hPa</code> is near or slightly above <code>30 km</code>.</li>
+</ul>
+<hr />
+<h3 id="practical-rule-of-thumb-for-your-setup-100010-hpa-ztop-30-km">Practical Rule of Thumb for Your Setup (<code>1000–10 hPa</code> + <code>ztop = 30 km</code>)</h3>
+<ul>
+<li>Because you have to pick <strong>one</strong> <code>config_extrap_airtemp</code> value for both bottom and top in MPAS-A:</li>
+<li><strong><code>'constant'</code></strong> is generally the <strong>more conservative choice</strong> when <code>ztop = 30 km</code> and high-pressure / inversion / valley cases are part of your run, because it prevents both stratospheric slope runaway near <code>30 km</code> and runaway cooling from a strong <code>1000–925 hPa</code> inversion near the ground.</li>
+<li><strong><code>'linear'</code></strong> is only preferable near the ground if your cases lack strong low-level inversions / high-pressure downward offsets and you specifically want the <code>1000–925 hPa</code> vertical gradient carried downward.</li>
+</ul>
+<h2 id="case-strong-high-pressure-system-e.g.-use-ifs-as-ic">Case: Strong high-pressure system (e.g. use IFS as IC)</h2>
 <p>For a strong high-pressure system with <strong>surface pressure <span class="math inline">\(p_{\text{sfc}} = 1040\text{ hPa}\)</span></strong> over low/coastal terrain (<span class="math inline">\(z_{\text{sfc}} \approx 0\text{ m}\)</span>), the <code>1000 hPa</code> input level sits noticeably higher above the ground than usual—typically around <strong><span class="math inline">\(320\text{–}330\text{ m}\)</span></strong> above sea level.</p>
 <p>Because <code>1000 hPa</code> is elevated by roughly <strong><span class="math inline">\(325\text{ m}\)</span></strong> above a sea-level grid point, downward temperature extrapolation to the ground spans <strong><span class="math inline">\(\Delta z \approx -325\text{ m}\)</span></strong> (taking <span class="math inline">\(z_1\)</span> as the <code>1000 hPa</code> height and <span class="math inline">\(z = 0\text{ m}\)</span> as the target height).</p>
 <hr />
@@ -609,7 +680,6 @@
 </table>
 <h3 id="key-takeaway-for-1040text-hpa">Key Takeaway for <span class="math inline">\(1040\text{ hPa}\)</span></h3>
 <p>Under a strong inversion in a <span class="math inline">\(1040\text{ hPa}\)</span> high-pressure system, <strong><code>'linear'</code></strong> can pull the extrapolated near-surface temperature <strong><span class="math inline">\(\sim 5\text{–}6^\circ\text{C}\)</span> colder</strong> than <strong><code>'lapse-rate'</code></strong> (<span class="math inline">\(\approx -3.5^\circ\text{C}\)</span> vs. <span class="math inline">\(+2.1^\circ\text{C}\)</span> change from <code>1000 hPa</code>), whereas <strong><code>'constant'</code></strong> stays fixed at <span class="math inline">\(0^\circ\text{C}\)</span> change.</p>
-<p>Would you like to check how this <span class="math inline">\(\sim 3.5\text{–}5.6^\circ\text{C}\)</span> temperature difference translates into near-surface air density (<span class="math inline">\(\rho\)</span>) and hydrostatic pressure change over a <span class="math inline">\(\sim 325\text{ m}\)</span> column?</p>
 
                 
               </div>
@@ -643,11 +713,11 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/NWP/" class="print-no-link">#NWP</a>
-      
         <a href="/tags/WRF/" class="print-no-link">#WRF</a>
       
         <a href="/tags/MPAS/" class="print-no-link">#MPAS</a>
+      
+        <a href="/tags/NWP/" class="print-no-link">#NWP</a>
       
     </div>
   
