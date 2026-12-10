@@ -28,7 +28,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://www.ecmwf.int/sites/default/files/flags-council-chamber-650px.jpg">
 <meta property="article:published_time" content="2024-11-12T02:00:00.000Z">
-<meta property="article:modified_time" content="2026-08-10T02:23:19.500Z">
+<meta property="article:modified_time" content="2026-12-10T03:10:07.497Z">
 <meta property="article:author" content="wpsze">
 <meta property="article:tag" content="WRF">
 <meta property="article:tag" content="WPS">
@@ -369,7 +369,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          3.5k words
+          4.2k words
         
       </span>
     
@@ -380,7 +380,7 @@
         
         
         
-          29 mins
+          35 mins
         
       </span>
     
@@ -748,7 +748,7 @@
 </table>
 <h2 id="pressure-level---forecast">Pressure level - forecast</h2>
 <ul>
-<li>All parameters are available at levels 1000, 925, 850, 700, 600, 500, 400, 300, 250, 200, 150, 100, 50 hPa</li>
+<li>All parameters are available at levels 1000, 925, 850, 700, 600, 500, 400, 300, 250, 200, 150, 100, 50, <span style="color: red;">10 (added in IFS Cycle 50r1 on May 13, 2026)</span> hPa</li>
 </ul>
 <table>
 <thead>
@@ -1344,15 +1344,219 @@
 <li><a target="_blank" rel="noopener" href="https://www.ecmwf.int/sites/default/files/elibrary/2023/81353-migration-grib1-grib2-preparing-ecmwf-model-output-future.pdf" class="uri">https://www.ecmwf.int/sites/default/files/elibrary/2023/81353-migration-grib1-grib2-preparing-ecmwf-model-output-future.pdf</a></li>
 </ul>
 <h3 id="init_atmosphere_model">init_atmosphere_model</h3>
-<h4 id="error">Error</h4>
+<h4 id="error-error-extrap_type-2-not-implemented-for-target_z-zf1nz"><span style="color: red;">Error: ERROR: extrap_type == 2 not implemented for target_z &gt;= zf(1,nz)</span></h4>
 <ul>
 <li>MPASv7.3 init_atmosphere_model</li>
 </ul>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs log">ERROR: extrap_type == 2 not implemented for target_z &gt;= zf(1,nz)<br>ERROR: *****************************************************************<br>ERROR: Error in interpolation of t(k,iCell) for k=  46, iCell=         1<br>CRITICAL ERROR: ********************************************************<br></code></pre></td></tr></table></figure>
+<h5 id="why-init_atmosphere-crashed-ifs-top-pressure-level-10-hpa">Why <code>init_atmosphere</code> Crashed (IFS Top Pressure Level = 10 hPa)</h5>
 <ul>
-<li>set 'linear',</li>
+<li>The error occurs because the top of your MPAS-A model grid (<code>target_z</code> at vertical level <code>k=55</code>) extends <strong>higher in altitude</strong> than the highest pressure level available in your ECMWF IFS input data (<code>zf(1,nz)</code>), and MPAS-A's vertical interpolation code does not support upward extrapolation (<code>extrap_type == 2</code> is only implemented for downward extrapolation below the lowest input level).</li>
+<li>ECMWF IFS 0.25° open data only provides pressure levels up to <strong>50 hPa</strong> (~20.5 km) (or occasionally <strong>10 hPa</strong> (~31 km) depending on the exact product/date), which corresponds to roughly <strong>20 km – 31 km</strong> in altitude. Meanwhile, standard MPAS-A configurations default to a model top (<code>config_ztop</code>) of <strong>30 km</strong> (<code>30000.0</code> meters) with 55 vertical levels.</li>
+<li>When <code>init_atmosphere_model</code> tries to interpolate temperature <code>t(k,iCell)</code> at the top MPAS level (<code>k=55</code>, near <code>ztop</code>), <code>target_z</code> exceeds the height of your top IFS pressure level, triggering the fatal abort.</li>
+</ul>
+<p>Look at the bottom row of ungrib log file:</p>
+<ul>
+<li><strong><code>1000</code> Pa = 10 hPa</strong> (your highest pressure level, sitting around <strong>30.5–31 km</strong> altitude).</li>
+<li>If your <code>config_ztop</code> in <code>namelist.init_atmosphere</code> is set to <strong><code>30000.0</code></strong> (30 km) or higher, the top MPAS model level (<code>k = 55</code>) sits right around 30 km. Over regions with low stratospheric thickness (such as winter polar latitudes), the geopotential height of the 10 hPa (<code>1000</code> Pa) surface dips <strong>below 30 km</strong> (e.g., ~29.2 km).</li>
+<li>When <code>target_z</code> (30 km) exceeds <code>zf</code> (~29.2 km) at <code>iCell = 28</code>, MPAS triggers <code>ERROR: extrap_type == 2 not implemented for target_z &gt;= zf(1,nz)</code>.</li>
+</ul>
+<p><strong>Fix for <code>ztop</code>:</strong> Lower <code>config_ztop</code> to <strong><code>26000.0</code></strong> or <strong><code>27000.0</code></strong> (26–27 km) so it stays safely below the 10 hPa height everywhere on the globe.</p>
+<ul>
+<li>You can verify the exact top level of your intermediate file using the <code>rd_intermediate.exe</code> utility in MPAS-Tools (or <code>grib_ls</code> on your raw IFS GRIB2 file) to see the minimum pressure level (e.g., <code>5000</code> Pa = 50 hPa) and ensure <code>config_ztop</code> is at least 1.5–2 km below that level's typical geopotential height.</li>
+</ul>
+<h5 id="how-to-fix-it">How to Fix It</h5>
+<table>
+
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Name</td>
+<td>A.5 interpolation_control <code>config_extrap_airtemp</code></td>
+</tr>
+<tr class="even">
+<td>Type</td>
+<td>character</td>
+</tr>
+<tr class="odd">
+<td>Units</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Description</td>
+<td>Method of extrapolation of air temperature above/below first-guess levels.</td>
+</tr>
+<tr class="odd">
+<td>Possible Values</td>
+<td><code>constant</code> (last valid value), <code>linear</code> (linear extrapolation based on last two values), <code>lapse-rate</code> (0.0065 K/m from last valid value)</td>
+</tr>
+<tr class="even">
+<td>Default</td>
+<td><code>lapse-rate</code></td>
+</tr>
+</tbody>
+</table>
+<p>In MPAS-Atmosphere's vertical interpolation (<code>vertical_interp</code> in <code>mpas_init_atm_vinterp.F</code>), both <code>'linear'</code> (<code>extrap_type == 1</code>) and <code>'lapse-rate'</code> (<code>extrap_type == 2</code>) extrapolate temperature vertically from a reference input height <span class="math inline">\(z_{\text{ref}}\)</span> and temperature <span class="math inline">\(T_{\text{ref}}\)</span> to a target height <span class="math inline">\(z\)</span> outside the input column.</p>
+<h6 id="linear-extrapolation-extrap_type-1">1. <code>'linear'</code> Extrapolation (<code>extrap_type == 1</code>)</h6>
+<p>Uses the <strong>actual vertical temperature gradient between the two nearest boundary input levels</strong> (for downward extrapolation below the lowest level, index <code>1</code> and <code>2</code>; for upward extrapolation above the top level, indices <code>nz</code> and <code>nz-1</code>):</p>
+<p><span class="math display">\[\Gamma_{\text{lin}} = \frac{T_2 - T_1}{z_2 - z_1}\]</span></p>
+<p><span class="math display">\[T(z) = T_1 + \Gamma_{\text{lin}} \cdot (z - z_1)\]</span></p>
+<ul>
+<li><strong>Downward below lowest input level (<span class="math inline">\(z &lt; z_1\)</span>):</strong> <code>1</code> is the lowest pressure level (e.g., <code>1000</code> hPa at height <span class="math inline">\(z_1\)</span> and temperature <span class="math inline">\(T_1\)</span>) and <code>2</code> is the next level up (<code>925</code> hPa at height <span class="math inline">\(z_2\)</span> and temperature <span class="math inline">\(T_2\)</span>). Because <span class="math inline">\(z &lt; z_1\)</span>, <span class="math inline">\((z - z_1)\)</span> is negative: if <span class="math inline">\(\Gamma_{\text{lin}} &gt; 0\)</span> (an inversion where <span class="math inline">\(T_2 &gt; T_1\)</span>), <span class="math inline">\(T(z)\)</span> becomes cooler than <span class="math inline">\(T_1\)</span>.</li>
+<li><strong>Upward above highest input level (<span class="math inline">\(z \ge z_{nz}\)</span>):</strong> Uses the gradient between the top two input levels (<code>nz</code> and <code>nz-1</code>), projecting linearly from <span class="math inline">\((z_{nz}, T_{nz})\)</span>.</li>
+</ul>
+<hr />
+<h6 id="lapse-rate-extrapolation-extrap_type-2">2. <code>'lapse-rate'</code> Extrapolation (<code>extrap_type == 2</code>)</h6>
+<p>Replaces the data-derived slope with a <strong>fixed standard lapse rate</strong> <span class="math inline">\(\Gamma_{\text{std}} \approx -6.5 \times 10^{-3}\text{ K/m}\)</span> (<span class="math inline">\(-6.5\text{ K/km}\)</span>) for downward extrapolation below the lowest input level:</p>
+<p><span class="math display">\[T(z) = T_1 + \Gamma_{\text{std}} \cdot (z - z_1)\]</span></p>
+<ul>
+<li><strong>Downward below lowest input level (<span class="math inline">\(z &lt; z_1\)</span>):</strong> Since <span class="math inline">\(\Gamma_{\text{std}} &lt; 0\)</span> and <span class="math inline">\((z - z_1) &lt; 0\)</span>, the product <span class="math inline">\(\Gamma_{\text{std}} \cdot (z - z_1)\)</span> is <strong>positive</strong>, so temperature increases smoothly downward toward warmer lower-elevation air—even if a local inversion sits between <code>1000</code> hPa and <code>925</code> hPa.</li>
+<li><strong>Upward above highest input level (<span class="math inline">\(z \ge z_{nz}\)</span>):</strong> Not implemented in <code>vertical_interp</code>, which <span style="color: red;">logs <code>extrap_type == 2 not implemented for target_z &gt;= zf(1,nz)</code> and flags an error/span&gt;.</li>
+</ul>
+<hr />
+<h6 id="constant-extrapolation-extrap_type-0">3. <code>'constant'</code> Extrapolation (<code>extrap_type == 0</code>)</h6>
+<p>The extrapolated value equals the value at the nearest boundary input level (index <code>1</code> at the bottom, index <code>nz</code> at the top):</p>
+<p><span class="math display">\[T(z) = T_{\text{boundary}}\]</span></p>
+<ul>
+<li><strong>Downward below lowest input level (<span class="math inline">\(z &lt; z_1\)</span>):</strong> Holds the temperature at the lowest input level (<code>1000</code> hPa, height <span class="math inline">\(z_1\)</span>):</li>
+</ul>
+<p><span class="math display">\[T(z) = T_1\]</span></p>
+<ul>
+<li><strong>Upward above highest input level (<span class="math inline">\(z \ge z_{nz}\)</span>):</strong> Holds the temperature at the highest input level (<code>10</code> hPa, height <span class="math inline">\(z_{nz}\)</span>):</li>
+</ul>
+<p><span class="math display">\[T(z) = T_{nz}\]</span></p>
+<ul>
+<li><strong>No slope / zero vertical temperature gradient in extrapolated layers:</strong> Because <span class="math inline">\(T(z)\)</span> does not change with height outside the input range, it avoids runaway cooling from an inverted <code>1000–925</code> hPa gradient (<code>'linear'</code>) and avoids forcing a fixed tropospheric lapse rate into regions where it doesn't apply.</li>
+<li><strong>Works both above and below input levels:</strong> Unlike <code>'lapse-rate'</code> (which errors out when <code>target_z &gt;= zf(1,nz)</code>), <code>'constant'</code> is implemented in both directions.</li>
+<li><strong>Trade-off:</strong> Holding temperature constant over a thick layer creates a sharp jump in vertical temperature gradient (<span class="math inline">\(\partial T / \partial z\)</span> drops to zero in the extrapolated zone) right at the boundary level (<span class="math inline">\(z_1\)</span> or <span class="math inline">\(z_{nz}\)</span>). For example, holding <code>10</code> hPa temperature constant up to <code>30 km</code> ignores real stratospheric temperature structure above <code>10</code> hPa, and holding <code>1000</code> hPa temperature constant down into a deep valley ignores adiabatic warming with increasing pressure.</li>
+</ul>
+<hr />
+<h6 id="side-by-side-comparison">Side-by-Side Comparison</h6>
+<table>
+
+<thead>
+<tr class="header">
+<th>Aspect</th>
+<th><code>'constant'</code></th>
+<th><code>'linear'</code></th>
+<th><code>'lapse-rate'</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Method (<code>config_extrap_airtemp</code>)</td>
+<td><code>extrap_type == 0</code></td>
+<td><code>extrap_type == 1</code></td>
+<td><code>extrap_type == 2</code></td>
+</tr>
+<tr class="even">
+<td><strong>Slope / Lapse Rate</strong></td>
+<td>---</td>
+<td>Local data gradient <span class="math inline">\(\frac{T_2 - T_1}{z_2 - z_1}\)</span></td>
+<td>Fixed standard lapse rate (<span class="math inline">\(\approx -0.0065\text{ K/m}\)</span>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Below Lowest Level (<span class="math inline">\(z &lt; z_1\)</span>)</strong></td>
+<td><span class="math inline">\(T(z) = T_1\)</span> (below <span class="math inline">\(z_1\)</span>)</td>
+<td><span class="math inline">\(T_1 + \frac{T_2 - T_1}{z_2 - z_1}(z - z_1)\)</span></td>
+<td><span class="math inline">\(T_1 - 0.0065\,(z - z_1)\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>Above Top Level (<span class="math inline">\(z \ge z_{nz}\)</span>)</strong></td>
+<td><span class="math inline">\(T(z) = T_{nz}\)</span></td>
+<td><span class="math inline">\(T_{nz} + \frac{T_{nz} - T_{nz-1}}{z_{nz} - z_{nz-1}}(z - z_{nz})\)</span></td>
+<td>Not implemented (triggers error)</td>
+</tr>
+<tr class="odd">
+<td><strong>Sensitivity to Inversions</strong></td>
+<td>Flat profile; avoids slope runaway, creates kink at boundary</td>
+<td>High — extrapolates inversions or sharp gradients</td>
+<td>Low — smooths via fixed lapse rate</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>set 'linear'? No.</li>
 </ul>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs namelist">&amp;interpolation_control<br>    config_extrap_airtemp = &#x27;linear&#x27;<br>/<br></code></pre></td></tr></table></figure>
+<p>In MPAS-Atmosphere (<code>mpas_init_atm_vinterp.F</code>), <code>'linear'</code> extrapolation (<code>extrap_type == 1</code>) computes the vertical gradient between the <strong>last two valid input levels</strong> and projects along that straight line:</p>
+<p><span class="math display">\[\text{slope} = \frac{T_2 - T_1}{z_2 - z_1}, \qquad T(z) = T_1 + \text{slope} \cdot (z - z_1)\]</span></p>
+<p>For downward extrapolation below the lowest pressure level (<code>1000</code> hPa, where <code>target_z &lt; zf(1,1)</code>), <code>z_1</code> is the height of the <code>1000</code> hPa level (<code>100000</code> Pa in your <code>ungrib.log</code>), <code>z_2</code> is the height of the <code>925</code> hPa level (<code>92500</code> Pa), and <code>T_1</code>, <code>T_2</code> are the temperatures at those two levels.</p>
+<h6 id="when-downward-extrapolation-happens">When Downward Extrapolation Happens</h6>
+<p>Even when <code>1000</code> hPa is your lowest pressure level, MPAS extrapolates downward whenever a model level <code>z</code> sits <strong>below</strong> the <code>1000</code> hPa geopotential height:</p>
+<ul>
+<li><strong>Deep valleys, basins, or coastal lowlands</strong> where terrain elevation is near or below sea level (<code>0</code> m) while surface pressure is high (e.g., <code>1020–1040</code> hPa).</li>
+<li><strong>Strong surface anticyclones (high-pressure systems)</strong>, where high sea-level/surface pressure pushes the <code>1000</code> hPa surface noticeably higher above the ground than usual.</li>
+<li><strong>Cold air pools</strong>, where dense cold air sits near the surface.</li>
+</ul>
+<h6 id="why-linear-between-1000-hpa-and-925-hpa-can-be-risky">Why <code>'linear'</code> Between 1000 hPa and 925 hPa Can Be Risky</h6>
+<p>Because the <code>1000</code> hPa to <code>925</code> hPa layer spans roughly <strong>600–800 m</strong> right inside the planetary boundary layer, the slope between those two levels reflects whatever local boundary-layer structure happens to exist there—not a steady free-atmosphere lapse rate:</p>
+<ol type="1">
+<li><strong>Surface / Low-Level Temperature Inversions (Cold Bias or Runaway Cooling):</strong></li>
+</ol>
+<ul>
+<li>Suppose radiational cooling or a marine/valley inversion makes <code>1000</code> hPa <em>colder</em> than <code>925</code> hPa (<span class="math inline">\(T_1 &lt; T_2\)</span> with <span class="math inline">\(z_1 &lt; z_2\)</span>).</li>
+<li>The slope <span class="math inline">\((T_2 - T_1)/(z_2 - z_1)\)</span> is <strong>positive</strong> (temperature increases with height).</li>
+<li>Extrapolating downward (<span class="math inline">\(z &lt; z_1\)</span>, so <span class="math inline">\(z - z_1 &lt; 0\)</span>) <em>decreases</em> temperature even further below <span class="math inline">\(T_1\)</span>. In deep valleys or strong inversions, this can produce overly cold extrapolated temperatures and overly dense air (<span class="math inline">\(\rho\)</span>) near the bottom of the column.</li>
+</ul>
+<ol start="2" type="1">
+<li><strong>Super-Adiabatic or Shallow Boundary Layers (Warm / Unstable Bias):</strong></li>
+</ol>
+<ul>
+<li>Conversely, if daytime heating or strong vertical mixing makes the gradient between <code>1000</code> hPa and <code>925</code> hPa steeper than the standard <span class="math inline">\(6.5\text{ K/km}\)</span> lapse rate, linear projection extrapolates that steep gradient straight down to the lowest model levels, increasing vertical temperature/density gradients near the surface.</li>
+</ul>
+<ol start="3" type="1">
+<li><strong>Why MPAS Switched Back to <code>'lapse-rate'</code>:</strong></li>
+</ol>
+<ul>
+<li>MPAS-A later changed the default of <code>config_extrap_airtemp</code> from <code>'linear'</code> back to <code>'lapse-rate'</code> (<span class="math inline">\(\approx -0.0065\text{ K/m}\)</span>, <code>extrap_type == 2</code>) for lower extrapolation because a fixed lapse rate avoids projecting noisy or inversion-driven 1000–925 hPa gradients into extrapolated layers.</li>
+</ul>
+<ol start="4" type="1">
+<li><strong>Or apply <code>constant</code></strong></li>
+</ol>
+<h5 id="moreover-for-surface_pressure">Moreover, for <code>surface_pressure</code></h5>
+<p><strong>No — <code>config_extrap_airtemp</code> does not alter <code>surface_pressure</code> (<code>PSFC</code>)</strong>, because surface pressure in MPAS-A is interpolated <strong>horizontally</strong> directly from the input dataset's surface pressure field (<code>PSFC</code> / <code>sp</code>), not derived from vertical temperature extrapolation.</p>
+<p>However, <code>config_extrap_airtemp = 'linear'</code> <strong>does affect the hydrostatic balance near the ground</strong> in high-terrain areas where MPAS terrain sits <em>below</em> the lowest input pressure level (1000 hPa).</p>
+<h6 id="how-mpas-handles-surface-pressure-vs.-temperature-extrapolation">How MPAS Handles Surface Pressure vs. Temperature Extrapolation</h6>
+<table>
+
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>How <code>init_atmosphere</code> Computes It</th>
+<th>Affected by <code>config_extrap_airtemp</code>?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong><code>surface_pressure</code></strong></td>
+<td>Horizontally interpolated directly from the input <code>PSFC</code> field (with minor terrain height adjustment if <code>PSFC</code> is missing, though your <code>ungrib.log</code> shows <code>PSFC</code> is present at level <code>200100</code>).</td>
+<td><strong>No.</strong></td>
+</tr>
+<tr class="even">
+<td><strong><code>theta</code> / <code>t</code> (Temperature)</strong></td>
+<td>Vertically interpolated from input pressure levels (<code>1000</code> hPa up to <code>10</code> hPa). Extrapolated only when an MPAS model level <code>z</code> lies <em>below</em> the 1000 hPa geopotential height (<code>zf(1,1)</code>) or <em>above</em> the 10 hPa height (<code>zf(1,nz)</code>).</td>
+<td><strong>Yes.</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>3D <code>pressure</code> / <code>rho</code></strong></td>
+<td>Recomputed hydrostatically upward from <code>surface_pressure</code> using the interpolated/extrapolated virtual temperature (<code>theta_m</code>) profile.</td>
+<td><strong>Indirectly (near the ground in deep valleys/lowlands).</strong></td>
+</tr>
+</tbody>
+</table>
+<h6 id="what-linear-vs.-lapse-rate-actually-does">What <code>'linear'</code> vs. <code>'lapse-rate'</code> Actually Does</h6>
+<ul>
+<li><strong>Downward extrapolation (below 1000 hPa, e.g., deep valleys or strong high-pressure systems where surface pressure &gt; 1000 hPa):</strong></li>
+<li><code>'lapse-rate'</code> (default) extrapolates temperature downward using the standard environmental lapse rate (<span class="math inline">\(\approx 6.5\text{ K/km}\)</span>), which keeps near-surface density and hydrostatic pressure smooth.</li>
+<li><code>'linear'</code> extrapolates using the temperature gradient between the lowest two input levels (<code>1000</code> hPa and <code>925</code> hPa (too high) in IFS opendata, <code>975</code>hPa in GFS/ERA5). If there is a strong low-level temperature inversion between 1000 and 925 hPa, <code>'linear'</code> will extrapolate that inversion downward, creating unrealistically cold temperatures and slightly higher hydrostatic air density (<code>rho</code>) in the lowest few hundred meters.</li>
+</ul>
+<h4 id="error-critical-error-error-in-interpolation-of-st_fg-to-mpas-grid-num_st">Error: CRITICAL ERROR: Error in interpolation of st_fg to MPAS grid: num_st =</h4>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs log">CRITICAL ERROR: Error in interpolation of st_fg to MPAS grid: num_st = 27244<br></code></pre></td></tr></table></figure>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://forum.mmm.ucar.edu/threads/error-creating-initial-conditions-with-ncep-fnl-ds083-2.17113/">Error creating initial conditions with NCEP FNL ds083.2 | May 8, 2024</a>
@@ -1519,7 +1723,7 @@
       
         <div class="license-meta-item license-meta-date">
           <div>Updated on</div>
-          <div>August 10, 2026</div>
+          <div>December 10, 2026</div>
         </div>
       
       
