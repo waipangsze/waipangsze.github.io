@@ -4,11 +4,40 @@
   
   
   <entry>
+    <title>WRF | Hong Kong dx=200m</title>
+    <link href="/2026/12/11/WRF-Hong-Kong-dx-200m/"/>
+    <url>/2026/12/11/WRF-Hong-Kong-dx-200m/</url>
+    
+    <content type="html"><![CDATA[<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs namelist.wps">export MAX_DOM=&quot;4&quot;<br><br>export set_parent_grid_ratio=&quot;1, 5, 5, 5&quot;<br>export set_i_parent_start=&quot;1, 161, 127, 144&quot;<br>export set_j_parent_start=&quot;1, 79, 133, 137&quot;<br>export set_e_we=&quot;346, 416, 421, 481&quot;<br>export set_e_sn=&quot;272, 371, 411, 381&quot;<br><br>export dxy1=&quot;25000&quot;<br># # better setting is be 180s/120s/90s/<br>export timestep=&quot;90&quot; # 324s is 6x but in drder to match timing of fdda then set it as 180<br></code></pre></td></tr></table></figure><p><img src="https://i.imgur.com/i3St0e1.png" /></p><div class="group-image-container"><div class="group-image-row"><div class="group-image-wrap"><img src="https://i.imgur.com/xtyIMCs.png" /></div><div class="group-image-wrap"><img src="https://i.imgur.com/1xNHi9Z.png" /></div></div><div class="group-image-row"><div class="group-image-wrap"><img src="https://i.imgur.com/VN7B3v2.png" /></div><div class="group-image-wrap"><img src="https://i.imgur.com/w5tPsFI.png" /></div></div></div><div class="group-image-container"><div class="group-image-row"><div class="group-image-wrap"><img src="https://i.imgur.com/Hb9GM6P.gif" /></div><div class="group-image-wrap"><img src="https://i.imgur.com/tAc40XP.gif" /></div></div><div class="group-image-row"><div class="group-image-wrap"><img src="https://i.imgur.com/ypYnN4k.gif" /></div><div class="group-image-wrap"><img src="https://i.imgur.com/ZEwjXh7.gif" /></div></div></div><h1 id="zoom-in-hkia-dx200m">Zoom in HKIA (dx=200m)</h1><div class="group-image-container"><div class="group-image-row"><div class="group-image-wrap"><img src="https://i.imgur.com/VJcWfIe.gif" /></div><div class="group-image-wrap"><img src="https://i.imgur.com/92VbPkJ.png" /></div></div><div class="group-image-row"></div></div>]]></content>
+    
+    
+    <categories>
+      
+      <category>WRF</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>NWP</tag>
+      
+      <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
     <title>MPAS | config_extrap_airtemp</title>
     <link href="/2026/12/10/MPAS-config_extrap_airtemp/"/>
     <url>/2026/12/10/MPAS-config_extrap_airtemp/</url>
     
-    <content type="html"><![CDATA[<ul><li><a href="https://waipangsze.github.io/2024/11/12/ECMWF-IFS/#error-error-extrap_type-2-not-implemented-for-target_z-zf1nz"><strong>ECMWF-IFS error-extrap</strong></a></li></ul><hr /><p><img src="https://i.imgur.com/3YVpwei.jpeg" /></p><h1 id="config_extrap_airtemp">config_extrap_airtemp</h1><table><thead><tr class="header"><th>Field</th><th>Value</th></tr></thead><tbody><tr class="odd"><td>Name</td><td>A.5 interpolation_control <code>config_extrap_airtemp</code></td></tr><tr class="even"><td>Type</td><td>character</td></tr><tr class="odd"><td>Units</td><td>—</td></tr><tr class="even"><td>Description</td><td>Method of extrapolation of air temperature above/below first-guess levels.</td></tr><tr class="odd"><td>Possible Values</td><td><code>constant</code> (last valid value), <code>linear</code> (linear extrapolation based on last two values), <code>lapse-rate</code> (0.0065 K/m from last valid value)</td></tr><tr class="even"><td>Default</td><td><code>lapse-rate</code></td></tr></tbody></table><p>In MPAS-Atmosphere's vertical interpolation (<code>vertical_interp</code> in <code>mpas_init_atm_vinterp.F</code>), both <code>'linear'</code> (<code>extrap_type == 1</code>) and <code>'lapse-rate'</code> (<code>extrap_type == 2</code>) extrapolate temperature vertically from a reference input height <span class="math inline">\(z_{\text{ref}}\)</span> and temperature <span class="math inline">\(T_{\text{ref}}\)</span> to a target height <span class="math inline">\(z\)</span> outside the input column.</p><h2 id="linear-extrapolation-extrap_type-1">1. <code>'linear'</code> Extrapolation (<code>extrap_type == 1</code>)</h2><p>Uses the <strong>actual vertical temperature gradient between the two nearest boundary input levels</strong> (for downward extrapolation below the lowest level, index <code>1</code> and <code>2</code>; for upward extrapolation above the top level, indices <code>nz</code> and <code>nz-1</code>):</p><p><span class="math display">\[\Gamma_{\text{lin}} = \frac{T_2 - T_1}{z_2 - z_1}\]</span></p><p><span class="math display">\[T(z) = T_1 + \Gamma_{\text{lin}} \cdot (z - z_1)\]</span></p><ul><li><strong>Downward below lowest input level (<span class="math inline">\(z &lt; z_1\)</span>):</strong> <code>1</code> is the lowest pressure level (e.g., <code>1000</code> hPa at height <span class="math inline">\(z_1\)</span> and temperature <span class="math inline">\(T_1\)</span>) and <code>2</code> is the next level up (<code>925</code> hPa at height <span class="math inline">\(z_2\)</span> and temperature <span class="math inline">\(T_2\)</span>). Because <span class="math inline">\(z &lt; z_1\)</span>, <span class="math inline">\((z - z_1)\)</span> is negative: if <span class="math inline">\(\Gamma_{\text{lin}} &gt; 0\)</span> (an inversion where <span class="math inline">\(T_2 &gt; T_1\)</span>), <span class="math inline">\(T(z)\)</span> becomes cooler than <span class="math inline">\(T_1\)</span>.</li><li><strong>Upward above highest input level (<span class="math inline">\(z \ge z_{nz}\)</span>):</strong> Uses the gradient between the top two input levels (<code>nz</code> and <code>nz-1</code>), projecting linearly from <span class="math inline">\((z_{nz}, T_{nz})\)</span>.</li></ul><hr /><h2 id="lapse-rate-extrapolation-extrap_type-2">2. <code>'lapse-rate'</code> Extrapolation (<code>extrap_type == 2</code>)</h2><p>Replaces the data-derived slope with a <strong>fixed standard lapse rate</strong> <span class="math inline">\(\Gamma_{\text{std}} \approx -6.5 \times 10^{-3}\text{ K/m}\)</span> (<span class="math inline">\(-6.5\text{ K/km}\)</span>) for downward extrapolation below the lowest input level:</p><p><span class="math display">\[T(z) = T_1 + \Gamma_{\text{std}} \cdot (z - z_1)\]</span></p><ul><li><strong>Downward below lowest input level (<span class="math inline">\(z &lt; z_1\)</span>):</strong> Since <span class="math inline">\(\Gamma_{\text{std}} &lt; 0\)</span> and <span class="math inline">\((z - z_1) &lt; 0\)</span>, the product <span class="math inline">\(\Gamma_{\text{std}} \cdot (z - z_1)\)</span> is <strong>positive</strong>, so temperature increases smoothly downward toward warmer lower-elevation air—even if a local inversion sits between <code>1000</code> hPa and <code>925</code> hPa.</li><li><strong>Upward above highest input level (<span class="math inline">\(z \ge z_{nz}\)</span>):</strong> Not implemented in <code>vertical_interp</code>, which <span style="color: red;">logs <code>extrap_type == 2 not implemented for target_z &gt;= zf(1,nz)</code> and flags an error <span>.</li></ul><hr /><h2 id="constant-extrapolation-extrap_type-0">3. <code>'constant'</code> Extrapolation (<code>extrap_type == 0</code>)</h2><p>The extrapolated value equals the value at the nearest boundary input level (index <code>1</code> at the bottom, index <code>nz</code> at the top):</p><p><span class="math display">\[T(z) = T_{\text{boundary}}\]</span></p><ul><li><strong>Downward below lowest input level (<span class="math inline">\(z &lt; z_1\)</span>):</strong> Holds the temperature at the lowest input level (<code>1000</code> hPa, height <span class="math inline">\(z_1\)</span>):</li></ul><p><span class="math display">\[T(z) = T_1\]</span></p><ul><li><strong>Upward above highest input level (<span class="math inline">\(z \ge z_{nz}\)</span>):</strong> Holds the temperature at the highest input level (<code>10</code> hPa, height <span class="math inline">\(z_{nz}\)</span>):</li></ul><p><span class="math display">\[T(z) = T_{nz}\]</span></p><ul><li><strong>No slope / zero vertical temperature gradient in extrapolated layers:</strong> Because <span class="math inline">\(T(z)\)</span> does not change with height outside the input range, it avoids runaway cooling from an inverted <code>1000–925</code> hPa gradient (<code>'linear'</code>) and avoids forcing a fixed tropospheric lapse rate into regions where it doesn't apply.</li><li><strong>Works both above and below input levels:</strong> Unlike <code>'lapse-rate'</code> (which errors out when <code>target_z &gt;= zf(1,nz)</code>), <code>'constant'</code> is implemented in both directions.</li><li><strong>Trade-off:</strong> Holding temperature constant over a thick layer creates a sharp jump in vertical temperature gradient (<span class="math inline">\(\partial T / \partial z\)</span> drops to zero in the extrapolated zone) right at the boundary level (<span class="math inline">\(z_1\)</span> or <span class="math inline">\(z_{nz}\)</span>). For example, holding <code>10</code> hPa temperature constant up to <code>30 km</code> ignores real stratospheric temperature structure above <code>10</code> hPa, and holding <code>1000</code> hPa temperature constant down into a deep valley ignores adiabatic warming with increasing pressure.</li></ul><hr /><h2 id="side-by-side-comparison">Side-by-Side Comparison</h2><table><thead><tr class="header"><th>Aspect</th><th><code>'constant'</code></th><th><code>'linear'</code></th><th><code>'lapse-rate'</code></th></tr></thead><tbody><tr class="odd"><td>Method (<code>config_extrap_airtemp</code>)</td><td><code>extrap_type == 0</code></td><td><code>extrap_type == 1</code></td><td><code>extrap_type == 2</code></td></tr><tr class="even"><td><strong>Slope / Lapse Rate</strong></td><td>---</td><td>Local data gradient <span class="math inline">\(\frac{T_2 - T_1}{z_2 - z_1}\)</span></td><td>Fixed standard lapse rate (<span class="math inline">\(\approx -0.0065\text{ K/m}\)</span>)</td></tr><tr class="odd"><td><strong>Below Lowest Level (<span class="math inline">\(z &lt; z_1\)</span>)</strong></td><td><span class="math inline">\(T(z) = T_1\)</span> (below <span class="math inline">\(z_1\)</span>)</td><td><span class="math inline">\(T_1 + \frac{T_2 - T_1}{z_2 - z_1}(z - z_1)\)</span></td><td><span class="math inline">\(T_1 - 0.0065\,(z - z_1)\)</span></td></tr><tr class="even"><td><strong>Above Top Level (<span class="math inline">\(z \ge z_{nz}\)</span>)</strong></td><td><span class="math inline">\(T(z) = T_{nz}\)</span></td><td><span class="math inline">\(T_{nz} + \frac{T_{nz} - T_{nz-1}}{z_{nz} - z_{nz-1}}(z - z_{nz})\)</span></td><td>Not implemented (triggers error)</td></tr><tr class="odd"><td><strong>Sensitivity to Inversions</strong></td><td>Flat profile; avoids slope runaway, creates kink at boundary</td><td>High — extrapolates inversions or sharp gradients</td><td>Low — smooths via fixed lapse rate</td></tr></tbody></table><h2 id="for-case-of-ifs-as-ic">For case of IFS as IC</h2><p>First, a quick clarification on the <code>10 hPa</code> limit: <strong><code>'lapse-rate'</code> is only blocked when <code>target_z &gt;= zf(1,nz)**</code> (i.e., when your MPAS model levels reach higher than the <code>10 hPa</code> geopotential height, around ~30–31 km). If you keep <code>config_ztop</code> around </strong><code>26000.0</code>–<code>27000.0</code> m** (26–27 km), your model top stays <strong>below</strong> the <code>10 hPa</code> level, meaning you can still use <code>'lapse-rate'</code> without hitting that error.</p><p>However, <strong>if you keep <code>config_ztop</code> at <code>30000.0</code> m (30 km) or higher</strong>—forcing upward extrapolation past <code>10 hPa</code>—you cannot use <code>'lapse-rate'</code> and must choose between <strong><code>'constant'</code></strong> and <strong><code>'linear'</code></strong>. Between those two, <strong><code>'constant'</code> is generally the safer choice</strong> for upward extrapolation near <code>10 hPa</code>.</p><hr /><h3 id="why-constant-is-usually-better-than-linear-above-10-hpa">Why <code>'constant'</code> Is Usually Better Than <code>'linear'</code> Above <code>10 hPa</code></h3><ul><li><strong>Avoids stratospheric slope runaway (<code>'linear'</code>):</strong> Above <code>10 hPa</code> (~30–31 km), temperature gradients in the upper stratosphere / stratopause region can shift sharply between input levels (<code>50 hPa</code>, <code>10 hPa</code>). Linearly projecting a steep gradient upward to <code>30+ km</code> can push temperatures into unphysical extremes, distorting potential temperature (<span class="math inline">\(\theta\)</span>), air density (<span class="math inline">\(\rho\)</span>), and hydrostatic pressure near the model top.</li><li><strong>Caps the perturbation (<code>'constant'</code>):</strong> Holding temperature constant at the <code>10 hPa</code> boundary value (<code>T_10hPa</code>) keeps the upper boundary bounded and predictable, even if it creates a kink in <span class="math inline">\(\partial T / \partial z\)</span> right at the <code>10 hPa</code> level.</li></ul><hr /><h3 id="quick-comparison-constant-vs.-linear-when-ztop-reaches-10-hpa">Quick Comparison: <code>'constant'</code> vs. <code>'linear'</code> When <code>ztop</code> Reaches <code>10 hPa</code></h3><table><thead><tr class="header"><th>Criterion</th><th><code>'constant'</code> (<code>extrap_type == 0</code>)</th><th><code>'linear'</code> (<code>extrap_type == 1</code>)</th></tr></thead><tbody><tr class="odd"><td><strong>Upward above <code>10 hPa</code> (e.g., <code>ztop = 30 km</code>)</strong></td><td><strong>Safer</strong> — holds <span class="math inline">\(T_{10\text{hPa}}\)</span> steady; less risk of extreme stratospheric temperatures</td><td><strong>Riskier</strong> — extrapolates upper-level slope; can overshoot at model top</td></tr><tr class="even"><td><strong>Downward below <code>1000 hPa</code> (e.g., <code>1040 hPa</code> / valleys)</strong></td><td>Flat profile (<span class="math inline">\(0^\circ\text{C}\)</span> change); can under-warm valleys</td><td>Can over-cool in strong inversions; sensitive to <code>1000–925 hPa</code> gradient</td></tr><tr class="odd"><td><strong>Vertical gradient (<span class="math inline">\(\partial T / \partial z\)</span>) at boundary</strong></td><td>Step/kink at boundary, zero slope beyond</td><td>Continuous slope across boundary, may diverge away from boundary</td></tr></tbody></table><hr /><h3 id="practical-recommendation">Practical Recommendation</h3><ol type="1"><li><strong>Best overall setup:</strong> Lower <code>config_ztop</code> to <strong><code>26000.0</code>–<code>27000.0**</code> (26–27 km) and use </strong><code>config_extrap_airtemp = 'lapse-rate'</code>**—this avoids upward extrapolation past <code>10 hPa</code> altogether while keeping downward extrapolation realistic.</li><li><strong>If you must keep <code>config_ztop = 30000.0</code> (30 km):</strong> Choose <strong><code>config_extrap_airtemp = 'constant'</code></strong> over <code>'linear'</code> to prevent upward slope runaway near the model top, and pair it with damping/sponge-layer settings in <code>namelist.atmosphere</code> if you see top-of-model wave reflection.</li></ol><h3 id="ifs-pressure-levels">IFS pressure levels</h3><p>When <code>config_ztop = 30000.0</code> (30 km) with IFS pressure levels up to <code>10 hPa</code> (~30–31 km), <code>'lapse-rate'</code> can hit the <code>target_z &gt;= zf(1,nz)</code> error where model levels extend above the top input level. That leaves <strong><code>'constant'</code></strong> vs. <strong><code>'linear'</code></strong> for <code>config_extrap_airtemp</code>.</p><h3 id="choose-linear-near-the-ground-when">1. Choose <code>'linear'</code> Near the Ground When:</h3><ul><li><strong>The lower atmosphere (<code>1000</code>–<code>925 hPa</code>) is roughly well-mixed or follows a normal decrease of temperature with height</strong> (no strong surface inversion or cold pool).</li><li><strong>Surface pressure is near standard (~1000 hPa)</strong> and terrain is moderate, so downward extrapolation below <code>1000 hPa</code> only spans a small height interval.</li><li>In those conditions, <code>'linear'</code> preserves the local vertical temperature slope from the lowest two pressure levels rather than abruptly flattening the profile at <code>1000 hPa</code>.</li></ul><h3 id="choose-constant-near-the-ground-when">2. Choose <code>'constant'</code> Near the Ground When:</h3><ul><li><strong>You have high surface pressure (e.g., <code>1040 hPa</code>), deep valleys/basins, or strong near-surface inversions</strong> where <code>1000 hPa</code> sits noticeably above the ground and the <code>1000</code>–<code>925 hPa</code> layer has a strong inversion or steep gradient.</li><li>As we saw earlier, if <code>1000 hPa</code> is colder than <code>925 hPa</code> (an inversion), <code>'linear'</code> extrapolates downward with a negative temperature change that can over-cool and over-densify the near-ground column, whereas <code>'constant'</code> holds <span class="math inline">\(T\)</span> at the <code>1000 hPa</code> value without amplifying an inversion slope into extra cooling.</li><li><code>'constant'</code> is also safer <strong>at the top (<code>30 km</code>)</strong> when <code>10 hPa</code> is near or slightly above <code>30 km</code>.</li></ul><hr /><h3 id="practical-rule-of-thumb-for-your-setup-100010-hpa-ztop-30-km">Practical Rule of Thumb for Your Setup (<code>1000–10 hPa</code> + <code>ztop = 30 km</code>)</h3><ul><li>Because you have to pick <strong>one</strong> <code>config_extrap_airtemp</code> value for both bottom and top in MPAS-A:</li><li><strong><code>'constant'</code></strong> is generally the <strong>more conservative choice</strong> when <code>ztop = 30 km</code> and high-pressure / inversion / valley cases are part of your run, because it prevents both stratospheric slope runaway near <code>30 km</code> and runaway cooling from a strong <code>1000–925 hPa</code> inversion near the ground.</li><li><strong><code>'linear'</code></strong> is only preferable near the ground if your cases lack strong low-level inversions / high-pressure downward offsets and you specifically want the <code>1000–925 hPa</code> vertical gradient carried downward.</li></ul><h2 id="case-strong-high-pressure-system-e.g.-use-ifs-as-ic">Case: Strong high-pressure system (e.g. use IFS as IC)</h2><p>For a strong high-pressure system with <strong>surface pressure <span class="math inline">\(p_{\text{sfc}} = 1040\text{ hPa}\)</span></strong> over low/coastal terrain (<span class="math inline">\(z_{\text{sfc}} \approx 0\text{ m}\)</span>), the <code>1000 hPa</code> input level sits noticeably higher above the ground than usual—typically around <strong><span class="math inline">\(320\text{–}330\text{ m}\)</span></strong> above sea level.</p><p>Because <code>1000 hPa</code> is elevated by roughly <strong><span class="math inline">\(325\text{ m}\)</span></strong> above a sea-level grid point, downward temperature extrapolation to the ground spans <strong><span class="math inline">\(\Delta z \approx -325\text{ m}\)</span></strong> (taking <span class="math inline">\(z_1\)</span> as the <code>1000 hPa</code> height and <span class="math inline">\(z = 0\text{ m}\)</span> as the target height).</p><hr /><h3 id="estimating-the-height-offset-at-1040text-hpa">1. Estimating the Height Offset at <span class="math inline">\(1040\text{ hPa}\)</span></h3><p>Using the hypsometric relation <span class="math inline">\(\Delta z \approx \frac{R_d \bar{T}_v}{g}\ln(p_{\text{sfc}}/1000)\)</span> with <span class="math inline">\(R_d/g \approx 29.27\text{ m/K}\)</span>:</p><ul><li><strong>Cool anticyclone (<span class="math inline">\(\bar{T}_v \approx 280\text{ K}\)</span>, <span class="math inline">\(7^\circ\text{C}\)</span>):</strong> <span class="math inline">\(z_{1000} - z_{1040} \approx 29.27 \times 280 \times \ln(1.04) \approx \mathbf{321\text{ m}}\)</span></li><li><strong>Warmer/standard column (<span class="math inline">\(\bar{T}_v \approx 288\text{ K}\)</span>, <span class="math inline">\(15^\circ\text{C}\)</span>):</strong> <span class="math inline">\(z_{1000} - z_{1040} \approx 29.27 \times 288 \times \ln(1.04) \approx \mathbf{331\text{ m}}\)</span></li></ul><p>So for a cell near <span class="math inline">\(z = 0\text{ m}\)</span> with <span class="math inline">\(p_{\text{sfc}} = 1040\text{ hPa}\)</span>, downward extrapolation below <code>1000 hPa</code> covers roughly <strong><span class="math inline">\(-325\text{ m}\)</span></strong> (and even more in a deep basin/valley).</p><hr /><h3 id="estimated-temperature-change-delta-t-tz0---t_1000texthpa-across-methods">2. Estimated Temperature Change <span class="math inline">\(\Delta T = T(z=0) - T_{1000\text{hPa}}\)</span> Across Methods</h3><p>Using a representative <code>1000 hPa</code> to <code>925 hPa</code> thickness of <span class="math inline">\(\Delta z_{12} \approx 650\text{ m}\)</span> and <span class="math inline">\(\Delta z = -325\text{ m}\)</span> from <code>1000 hPa</code> to <span class="math inline">\(z = 0\text{ m}\)</span>:</p><h4 id="case-a-weak-inversion-mild-anticyclone-t_1000-5.0circtextc-t_925-6.0circtextc">Case A: Weak Inversion / Mild Anticyclone (<span class="math inline">\(T_{1000} = 5.0^\circ\text{C}\)</span>, <span class="math inline">\(T_{925} = 6.0^\circ\text{C}\)</span>)</h4><p>Here the <code>1000–925 hPa</code> layer has a mild inversion slope of <span class="math inline">\(\Gamma_{\text{lin}} = (6.0 - 5.0)/650 \approx +0.00154\text{ K/m}\)</span>:</p><ul><li><strong><code>'constant'</code> (<code>extrap_type == 0</code>):</strong> <span class="math inline">\(\Delta T = \mathbf{0.0^\circ\text{C}}\)</span> <span class="math inline">\(\rightarrow T(0) = 5.0^\circ\text{C}\)</span></li><li><strong><code>'lapse-rate'</code> (<code>extrap_type == 2</code>, <span class="math inline">\(-0.0065\text{ K/m}\)</span>):</strong> <span class="math inline">\(\Delta T = (-0.0065) \times (-325) \approx \mathbf{+2.1^\circ\text{C}}\)</span> <span class="math inline">\(\rightarrow T(0) \approx 7.1^\circ\text{C}\)</span></li><li><strong><code>'linear'</code> (<code>extrap_type == 1</code>):</strong> <span class="math inline">\(\Delta T = (+0.00154) \times (-325) \approx \mathbf{-0.5^\circ\text{C}}\)</span> <span class="math inline">\(\rightarrow T(0) \approx 4.5^\circ\text{C}\)</span></li></ul><h4 id="case-b-strong-low-level-inversion-in-a-high-pressure-system-t_1000-2.0circtextc-t_925-9.0circtextc">Case B: Strong Low-Level Inversion in a High-Pressure System (<span class="math inline">\(T_{1000} = 2.0^\circ\text{C}\)</span>, <span class="math inline">\(T_{925} = 9.0^\circ\text{C}\)</span>)</h4><p>High-pressure systems frequently trap cold air near the surface beneath a strong inversion, giving <span class="math inline">\(\Gamma_{\text{lin}} = (9.0 - 2.0)/650 \approx +0.0108\text{ K/m}\)</span> (<span class="math inline">\(+10.8\text{ K/km}\)</span>):</p><ul><li><strong><code>'constant'</code> (<code>extrap_type == 0</code>):</strong> <span class="math inline">\(\Delta T = \mathbf{0.0^\circ\text{C}}\)</span> <span class="math inline">\(\rightarrow T(0) = 2.0^\circ\text{C}\)</span></li><li><strong><code>'lapse-rate'</code> (<code>extrap_type == 2</code>):</strong> <span class="math inline">\(\Delta T = (-0.0065) \times (-325) \approx \mathbf{+2.1^\circ\text{C}}\)</span> <span class="math inline">\(\rightarrow T(0) \approx 4.1^\circ\text{C}\)</span></li><li><strong><code>'linear'</code> (<code>extrap_type == 1</code>):</strong> <span class="math inline">\(\Delta T = (+0.0108) \times (-325) \approx \mathbf{-3.5^\circ\text{C}}\)</span> <span class="math inline">\(\rightarrow T(0) \approx -1.5^\circ\text{C}\)</span></li></ul><hr /><h3 id="summary-table-delta-t-from-1000-hpa-to-z-0text-m-at-p_textsfc-1040text-hpa-delta-z-approx--325text-m">Summary Table (<span class="math inline">\(\Delta T\)</span> from <code>1000 hPa</code> to <span class="math inline">\(z = 0\text{ m}\)</span> at <span class="math inline">\(p_{\text{sfc}} = 1040\text{ hPa}\)</span>, <span class="math inline">\(\Delta z \approx -325\text{ m}\)</span>)</h3><table><thead><tr class="header"><th>Method (<code>config_extrap_airtemp</code>)</th><th>Formula Applied (<span class="math inline">\(\Delta z = z - z_{1000}\)</span>)</th><th>Case A: Mild Inversion (<span class="math inline">\(T_{1000}=5^\circ\text{C}, T_{925}=6^\circ\text{C}\)</span>)</th><th>Case B: Strong Inversion (<span class="math inline">\(T_{1000}=2^\circ\text{C}, T_{925}=9^\circ\text{C}\)</span>)</th><th>Upward Extrapolation (<span class="math inline">\(\ge z_{10\text{hPa}}\)</span>)</th></tr></thead><tbody><tr class="odd"><td><strong><code>'constant'</code></strong> (<code>0</code>)</td><td><span class="math inline">\(\Delta T = 0\)</span></td><td><strong><span class="math inline">\(\approx 0.0^\circ\text{C}\)</span></strong></td><td><strong><span class="math inline">\(\approx 0.0^\circ\text{C}\)</span></strong></td><td><span class="math inline">\(\Delta T = 0^\circ\text{C}\)</span> (flat above <code>10 hPa</code>)</td></tr><tr class="even"><td><strong><code>'lapse-rate'</code></strong> (<code>2</code>)</td><td><span class="math inline">\(\Delta T = -0.0065\,\Delta z\)</span></td><td><strong><span class="math inline">\(\approx +2.1^\circ\text{C}\)</span></strong></td><td><strong><span class="math inline">\(\approx +2.1^\circ\text{C}\)</span></strong></td><td>Not implemented (aborts if <span class="math inline">\(z \ge z_{nz}\)</span>)</td></tr><tr class="odd"><td><strong><code>'linear'</code></strong> (<code>1</code>)</td><td><span class="math inline">\(\Delta T = \frac{T_{925}-T_{1000}}{z_{925}-z_{1000}}\,\Delta z\)</span></td><td><strong><span class="math inline">\(\approx -0.5^\circ\text{C}\)</span></strong></td><td><strong><span class="math inline">\(\approx -3.5^\circ\text{C}\)</span></strong></td><td>Uses <code>10 hPa</code>–<code>50 hPa</code> gradient if <span class="math inline">\(z &gt; z_{10\text{hPa}}\)</span></td></tr></tbody></table><h3 id="key-takeaway-for-1040text-hpa">Key Takeaway for <span class="math inline">\(1040\text{ hPa}\)</span></h3><p>Under a strong inversion in a <span class="math inline">\(1040\text{ hPa}\)</span> high-pressure system, <strong><code>'linear'</code></strong> can pull the extrapolated near-surface temperature <strong><span class="math inline">\(\sim 5\text{–}6^\circ\text{C}\)</span> colder</strong> than <strong><code>'lapse-rate'</code></strong> (<span class="math inline">\(\approx -3.5^\circ\text{C}\)</span> vs. <span class="math inline">\(+2.1^\circ\text{C}\)</span> change from <code>1000 hPa</code>), whereas <strong><code>'constant'</code></strong> stays fixed at <span class="math inline">\(0^\circ\text{C}\)</span> change.</p>]]></content>
+    <content type="html"><![CDATA[<ul><li><a href="https://waipangsze.github.io/2024/11/12/ECMWF-IFS/#error-error-extrap_type-2-not-implemented-for-target_z-zf1nz"><strong>ECMWF-IFS error-extrap</strong></a></li></ul><hr /><ul><li><a href="https://github.com/MPAS-Dev/MPAS-Model/blob/master/src/core_init_atmosphere/mpas_init_atm_vinterp.F" class="uri">https://github.com/MPAS-Dev/MPAS-Model/blob/master/src/core_init_atmosphere/mpas_init_atm_vinterp.F</a></li></ul><hr /><p><img src="https://i.imgur.com/3YVpwei.jpeg" /></p><h1 id="config_extrap_airtemp">config_extrap_airtemp</h1><table><thead><tr class="header"><th>Field</th><th>Value</th></tr></thead><tbody><tr class="odd"><td>Name</td><td>A.5 interpolation_control <code>config_extrap_airtemp</code></td></tr><tr class="even"><td>Type</td><td>character</td></tr><tr class="odd"><td>Units</td><td>—</td></tr><tr class="even"><td>Description</td><td>Method of extrapolation of air temperature above/below first-guess levels.</td></tr><tr class="odd"><td>Possible Values</td><td><code>constant</code> (last valid value), <code>linear</code> (linear extrapolation based on last two values), <code>lapse-rate</code> (0.0065 K/m from last valid value)</td></tr><tr class="even"><td>Default</td><td><code>lapse-rate</code></td></tr></tbody></table><p>In MPAS-Atmosphere's vertical interpolation (<code>vertical_interp</code> in <code>mpas_init_atm_vinterp.F</code>), both <code>'linear'</code> (<code>extrap_type == 1</code>) and <code>'lapse-rate'</code> (<code>extrap_type == 2</code>) extrapolate temperature vertically from a reference input height <span class="math inline">\(z_{\text{ref}}\)</span> and temperature <span class="math inline">\(T_{\text{ref}}\)</span> to a target height <span class="math inline">\(z\)</span> outside the input column.</p><h2 id="linear-extrapolation-extrap_type-1">1. <code>'linear'</code> Extrapolation (<code>extrap_type == 1</code>)</h2><p>Uses the <strong>actual vertical temperature gradient between the two nearest boundary input levels</strong> (for downward extrapolation below the lowest level, index <code>1</code> and <code>2</code>; for upward extrapolation above the top level, indices <code>nz</code> and <code>nz-1</code>):</p><p><span class="math display">\[\Gamma_{\text{lin}} = \frac{T_2 - T_1}{z_2 - z_1}\]</span></p><p><span class="math display">\[T(z) = T_1 + \Gamma_{\text{lin}} \cdot (z - z_1)\]</span></p><ul><li><strong>Downward below lowest input level (<span class="math inline">\(z &lt; z_1\)</span>):</strong> <code>1</code> is the lowest pressure level (e.g., <code>1000</code> hPa at height <span class="math inline">\(z_1\)</span> and temperature <span class="math inline">\(T_1\)</span>) and <code>2</code> is the next level up (<code>925</code> hPa at height <span class="math inline">\(z_2\)</span> and temperature <span class="math inline">\(T_2\)</span>). Because <span class="math inline">\(z &lt; z_1\)</span>, <span class="math inline">\((z - z_1)\)</span> is negative: if <span class="math inline">\(\Gamma_{\text{lin}} &gt; 0\)</span> (an inversion where <span class="math inline">\(T_2 &gt; T_1\)</span>), <span class="math inline">\(T(z)\)</span> becomes cooler than <span class="math inline">\(T_1\)</span>.</li><li><strong>Upward above highest input level (<span class="math inline">\(z \ge z_{nz}\)</span>):</strong> Uses the gradient between the top two input levels (<code>nz</code> and <code>nz-1</code>), projecting linearly from <span class="math inline">\((z_{nz}, T_{nz})\)</span>.</li></ul><hr /><h2 id="lapse-rate-extrapolation-extrap_type-2">2. <code>'lapse-rate'</code> Extrapolation (<code>extrap_type == 2</code>)</h2><p>Replaces the data-derived slope with a <strong>fixed standard lapse rate</strong> <span class="math inline">\(\Gamma_{\text{std}} \approx -6.5 \times 10^{-3}\text{ K/m}\)</span> (<span class="math inline">\(-6.5\text{ K/km}\)</span>) for downward extrapolation below the lowest input level:</p><p><span class="math display">\[T(z) = T_1 + \Gamma_{\text{std}} \cdot (z - z_1)\]</span></p><ul><li><strong>Downward below lowest input level (<span class="math inline">\(z &lt; z_1\)</span>):</strong> Since <span class="math inline">\(\Gamma_{\text{std}} &lt; 0\)</span> and <span class="math inline">\((z - z_1) &lt; 0\)</span>, the product <span class="math inline">\(\Gamma_{\text{std}} \cdot (z - z_1)\)</span> is <strong>positive</strong>, so temperature increases smoothly downward toward warmer lower-elevation air—even if a local inversion sits between <code>1000</code> hPa and <code>925</code> hPa.</li><li><strong>Upward above highest input level (<span class="math inline">\(z \ge z_{nz}\)</span>):</strong> Not implemented in <code>vertical_interp</code>, which <span style="color: red;">logs <code>extrap_type == 2 not implemented for target_z &gt;= zf(1,nz)</code> and flags an error <span>.</li></ul><hr /><h2 id="constant-extrapolation-extrap_type-0">3. <code>'constant'</code> Extrapolation (<code>extrap_type == 0</code>)</h2><p>The extrapolated value equals the value at the nearest boundary input level (index <code>1</code> at the bottom, index <code>nz</code> at the top):</p><p><span class="math display">\[T(z) = T_{\text{boundary}}\]</span></p><ul><li><strong>Downward below lowest input level (<span class="math inline">\(z &lt; z_1\)</span>):</strong> Holds the temperature at the lowest input level (<code>1000</code> hPa, height <span class="math inline">\(z_1\)</span>):</li></ul><p><span class="math display">\[T(z) = T_1\]</span></p><ul><li><strong>Upward above highest input level (<span class="math inline">\(z \ge z_{nz}\)</span>):</strong> Holds the temperature at the highest input level (<code>10</code> hPa, height <span class="math inline">\(z_{nz}\)</span>):</li></ul><p><span class="math display">\[T(z) = T_{nz}\]</span></p><ul><li><strong>No slope / zero vertical temperature gradient in extrapolated layers:</strong> Because <span class="math inline">\(T(z)\)</span> does not change with height outside the input range, it avoids runaway cooling from an inverted <code>1000–925</code> hPa gradient (<code>'linear'</code>) and avoids forcing a fixed tropospheric lapse rate into regions where it doesn't apply.</li><li><strong>Works both above and below input levels:</strong> Unlike <code>'lapse-rate'</code> (which errors out when <code>target_z &gt;= zf(1,nz)</code>), <code>'constant'</code> is implemented in both directions.</li><li><strong>Trade-off:</strong> Holding temperature constant over a thick layer creates a sharp jump in vertical temperature gradient (<span class="math inline">\(\partial T / \partial z\)</span> drops to zero in the extrapolated zone) right at the boundary level (<span class="math inline">\(z_1\)</span> or <span class="math inline">\(z_{nz}\)</span>). For example, holding <code>10</code> hPa temperature constant up to <code>30 km</code> ignores real stratospheric temperature structure above <code>10</code> hPa, and holding <code>1000</code> hPa temperature constant down into a deep valley ignores adiabatic warming with increasing pressure.</li></ul><hr /><h2 id="side-by-side-comparison">Side-by-Side Comparison</h2><table><thead><tr class="header"><th>Aspect</th><th><code>'constant'</code></th><th><code>'linear'</code></th><th><code>'lapse-rate'</code></th></tr></thead><tbody><tr class="odd"><td>Method (<code>config_extrap_airtemp</code>)</td><td><code>extrap_type == 0</code></td><td><code>extrap_type == 1</code></td><td><code>extrap_type == 2</code></td></tr><tr class="even"><td><strong>Slope / Lapse Rate</strong></td><td>---</td><td>Local data gradient <span class="math inline">\(\frac{T_2 - T_1}{z_2 - z_1}\)</span></td><td>Fixed standard lapse rate (<span class="math inline">\(\approx -0.0065\text{ K/m}\)</span>)</td></tr><tr class="odd"><td><strong>Below Lowest Level (<span class="math inline">\(z &lt; z_1\)</span>)</strong></td><td><span class="math inline">\(T(z) = T_1\)</span> (below <span class="math inline">\(z_1\)</span>)</td><td><span class="math inline">\(T_1 + \frac{T_2 - T_1}{z_2 - z_1}(z - z_1)\)</span></td><td><span class="math inline">\(T_1 - 0.0065\,(z - z_1)\)</span></td></tr><tr class="even"><td><strong>Above Top Level (<span class="math inline">\(z \ge z_{nz}\)</span>)</strong></td><td><span class="math inline">\(T(z) = T_{nz}\)</span></td><td><span class="math inline">\(T_{nz} + \frac{T_{nz} - T_{nz-1}}{z_{nz} - z_{nz-1}}(z - z_{nz})\)</span></td><td>Not implemented (triggers error)</td></tr><tr class="odd"><td><strong>Sensitivity to Inversions</strong></td><td>Flat profile; avoids slope runaway, creates kink at boundary</td><td>High — extrapolates inversions or sharp gradients</td><td>Low — smooths via fixed lapse rate</td></tr></tbody></table><h2 id="for-case-of-ifs-as-ic">For case of IFS as IC</h2><p>First, a quick clarification on the <code>10 hPa</code> limit: <strong><code>'lapse-rate'</code> is only blocked when <code>target_z &gt;= zf(1,nz)**</code> (i.e., when your MPAS model levels reach higher than the <code>10 hPa</code> geopotential height, around ~30–31 km). If you keep <code>config_ztop</code> around </strong><code>26000.0</code>–<code>27000.0</code> m** (26–27 km), your model top stays <strong>below</strong> the <code>10 hPa</code> level, meaning you can still use <code>'lapse-rate'</code> without hitting that error.</p><p>However, <strong>if you keep <code>config_ztop</code> at <code>30000.0</code> m (30 km) or higher</strong>—forcing upward extrapolation past <code>10 hPa</code>—you cannot use <code>'lapse-rate'</code> and must choose between <strong><code>'constant'</code></strong> and <strong><code>'linear'</code></strong>. Between those two, <strong><code>'constant'</code> is generally the safer choice</strong> for upward extrapolation near <code>10 hPa</code>.</p><hr /><h3 id="why-constant-is-usually-better-than-linear-above-10-hpa">Why <code>'constant'</code> Is Usually Better Than <code>'linear'</code> Above <code>10 hPa</code></h3><ul><li><strong>Avoids stratospheric slope runaway (<code>'linear'</code>):</strong> Above <code>10 hPa</code> (~30–31 km), temperature gradients in the upper stratosphere / stratopause region can shift sharply between input levels (<code>50 hPa</code>, <code>10 hPa</code>). Linearly projecting a steep gradient upward to <code>30+ km</code> can push temperatures into unphysical extremes, distorting potential temperature (<span class="math inline">\(\theta\)</span>), air density (<span class="math inline">\(\rho\)</span>), and hydrostatic pressure near the model top.</li><li><strong>Caps the perturbation (<code>'constant'</code>):</strong> Holding temperature constant at the <code>10 hPa</code> boundary value (<code>T_10hPa</code>) keeps the upper boundary bounded and predictable, even if it creates a kink in <span class="math inline">\(\partial T / \partial z\)</span> right at the <code>10 hPa</code> level.</li></ul><hr /><h3 id="quick-comparison-constant-vs.-linear-when-ztop-reaches-10-hpa">Quick Comparison: <code>'constant'</code> vs. <code>'linear'</code> When <code>ztop</code> Reaches <code>10 hPa</code></h3><table><thead><tr class="header"><th>Criterion</th><th><code>'constant'</code> (<code>extrap_type == 0</code>)</th><th><code>'linear'</code> (<code>extrap_type == 1</code>)</th></tr></thead><tbody><tr class="odd"><td><strong>Upward above <code>10 hPa</code> (e.g., <code>ztop = 30 km</code>)</strong></td><td><strong>Safer</strong> — holds <span class="math inline">\(T_{10\text{hPa}}\)</span> steady; less risk of extreme stratospheric temperatures</td><td><strong>Riskier</strong> — extrapolates upper-level slope; can overshoot at model top</td></tr><tr class="even"><td><strong>Downward below <code>1000 hPa</code> (e.g., <code>1040 hPa</code> / valleys)</strong></td><td>Flat profile (<span class="math inline">\(0^\circ\text{C}\)</span> change); can under-warm valleys</td><td>Can over-cool in strong inversions; sensitive to <code>1000–925 hPa</code> gradient</td></tr><tr class="odd"><td><strong>Vertical gradient (<span class="math inline">\(\partial T / \partial z\)</span>) at boundary</strong></td><td>Step/kink at boundary, zero slope beyond</td><td>Continuous slope across boundary, may diverge away from boundary</td></tr></tbody></table><hr /><h3 id="practical-recommendation">Practical Recommendation</h3><ol type="1"><li><strong>Best overall setup:</strong> Lower <code>config_ztop</code> to <strong><code>26000.0</code>–<code>27000.0**</code> (26–27 km) and use </strong><code>config_extrap_airtemp = 'lapse-rate'</code>**—this avoids upward extrapolation past <code>10 hPa</code> altogether while keeping downward extrapolation realistic.</li><li><strong>If you must keep <code>config_ztop = 30000.0</code> (30 km):</strong> Choose <strong><code>config_extrap_airtemp = 'constant'</code></strong> over <code>'linear'</code> to prevent upward slope runaway near the model top, and pair it with damping/sponge-layer settings in <code>namelist.atmosphere</code> if you see top-of-model wave reflection.</li></ol><h3 id="ifs-pressure-levels">IFS pressure levels</h3><p>When <code>config_ztop = 30000.0</code> (30 km) with IFS pressure levels up to <code>10 hPa</code> (~30–31 km), <code>'lapse-rate'</code> can hit the <code>target_z &gt;= zf(1,nz)</code> error where model levels extend above the top input level. That leaves <strong><code>'constant'</code></strong> vs. <strong><code>'linear'</code></strong> for <code>config_extrap_airtemp</code>.</p><h3 id="choose-linear-near-the-ground-when">1. Choose <code>'linear'</code> Near the Ground When:</h3><ul><li><strong>The lower atmosphere (<code>1000</code>–<code>925 hPa</code>) is roughly well-mixed or follows a normal decrease of temperature with height</strong> (no strong surface inversion or cold pool).</li><li><strong>Surface pressure is near standard (~1000 hPa)</strong> and terrain is moderate, so downward extrapolation below <code>1000 hPa</code> only spans a small height interval.</li><li>In those conditions, <code>'linear'</code> preserves the local vertical temperature slope from the lowest two pressure levels rather than abruptly flattening the profile at <code>1000 hPa</code>.</li></ul><h3 id="choose-constant-near-the-ground-when">2. Choose <code>'constant'</code> Near the Ground When:</h3><ul><li><strong>You have high surface pressure (e.g., <code>1040 hPa</code>), deep valleys/basins, or strong near-surface inversions</strong> where <code>1000 hPa</code> sits noticeably above the ground and the <code>1000</code>–<code>925 hPa</code> layer has a strong inversion or steep gradient.</li><li>As we saw earlier, if <code>1000 hPa</code> is colder than <code>925 hPa</code> (an inversion), <code>'linear'</code> extrapolates downward with a negative temperature change that can over-cool and over-densify the near-ground column, whereas <code>'constant'</code> holds <span class="math inline">\(T\)</span> at the <code>1000 hPa</code> value without amplifying an inversion slope into extra cooling.</li><li><code>'constant'</code> is also safer <strong>at the top (<code>30 km</code>)</strong> when <code>10 hPa</code> is near or slightly above <code>30 km</code>.</li></ul><hr /><h3 id="practical-rule-of-thumb-for-your-setup-100010-hpa-ztop-30-km">Practical Rule of Thumb for Your Setup (<code>1000–10 hPa</code> + <code>ztop = 30 km</code>)</h3><ul><li>Because you have to pick <strong>one</strong> <code>config_extrap_airtemp</code> value for both bottom and top in MPAS-A:</li><li><strong><code>'constant'</code></strong> is generally the <strong>more conservative choice</strong> when <code>ztop = 30 km</code> and high-pressure / inversion / valley cases are part of your run, because it prevents both stratospheric slope runaway near <code>30 km</code> and runaway cooling from a strong <code>1000–925 hPa</code> inversion near the ground.</li><li><strong><code>'linear'</code></strong> is only preferable near the ground if your cases lack strong low-level inversions / high-pressure downward offsets and you specifically want the <code>1000–925 hPa</code> vertical gradient carried downward.</li></ul><h2 id="case-strong-high-pressure-system-e.g.-use-ifs-as-ic">Case: Strong high-pressure system (e.g. use IFS as IC)</h2><p>For a strong high-pressure system with <strong>surface pressure <span class="math inline">\(p_{\text{sfc}} = 1040\text{ hPa}\)</span></strong> over low/coastal terrain (<span class="math inline">\(z_{\text{sfc}} \approx 0\text{ m}\)</span>), the <code>1000 hPa</code> input level sits noticeably higher above the ground than usual—typically around <strong><span class="math inline">\(320\text{–}330\text{ m}\)</span></strong> above sea level.</p><p>Because <code>1000 hPa</code> is elevated by roughly <strong><span class="math inline">\(325\text{ m}\)</span></strong> above a sea-level grid point, downward temperature extrapolation to the ground spans <strong><span class="math inline">\(\Delta z \approx -325\text{ m}\)</span></strong> (taking <span class="math inline">\(z_1\)</span> as the <code>1000 hPa</code> height and <span class="math inline">\(z = 0\text{ m}\)</span> as the target height).</p><hr /><h3 id="estimating-the-height-offset-at-1040text-hpa">1. Estimating the Height Offset at <span class="math inline">\(1040\text{ hPa}\)</span></h3><p>Using the hypsometric relation <span class="math inline">\(\Delta z \approx \frac{R_d \bar{T}_v}{g}\ln(p_{\text{sfc}}/1000)\)</span> with <span class="math inline">\(R_d/g \approx 29.27\text{ m/K}\)</span>:</p><ul><li><strong>Cool anticyclone (<span class="math inline">\(\bar{T}_v \approx 280\text{ K}\)</span>, <span class="math inline">\(7^\circ\text{C}\)</span>):</strong> <span class="math inline">\(z_{1000} - z_{1040} \approx 29.27 \times 280 \times \ln(1.04) \approx \mathbf{321\text{ m}}\)</span></li><li><strong>Warmer/standard column (<span class="math inline">\(\bar{T}_v \approx 288\text{ K}\)</span>, <span class="math inline">\(15^\circ\text{C}\)</span>):</strong> <span class="math inline">\(z_{1000} - z_{1040} \approx 29.27 \times 288 \times \ln(1.04) \approx \mathbf{331\text{ m}}\)</span></li></ul><p>So for a cell near <span class="math inline">\(z = 0\text{ m}\)</span> with <span class="math inline">\(p_{\text{sfc}} = 1040\text{ hPa}\)</span>, downward extrapolation below <code>1000 hPa</code> covers roughly <strong><span class="math inline">\(-325\text{ m}\)</span></strong> (and even more in a deep basin/valley).</p><hr /><h3 id="estimated-temperature-change-delta-t-tz0---t_1000texthpa-across-methods">2. Estimated Temperature Change <span class="math inline">\(\Delta T = T(z=0) - T_{1000\text{hPa}}\)</span> Across Methods</h3><p>Using a representative <code>1000 hPa</code> to <code>925 hPa</code> thickness of <span class="math inline">\(\Delta z_{12} \approx 650\text{ m}\)</span> and <span class="math inline">\(\Delta z = -325\text{ m}\)</span> from <code>1000 hPa</code> to <span class="math inline">\(z = 0\text{ m}\)</span>:</p><h4 id="case-a-weak-inversion-mild-anticyclone-t_1000-5.0circtextc-t_925-6.0circtextc">Case A: Weak Inversion / Mild Anticyclone (<span class="math inline">\(T_{1000} = 5.0^\circ\text{C}\)</span>, <span class="math inline">\(T_{925} = 6.0^\circ\text{C}\)</span>)</h4><p>Here the <code>1000–925 hPa</code> layer has a mild inversion slope of <span class="math inline">\(\Gamma_{\text{lin}} = (6.0 - 5.0)/650 \approx +0.00154\text{ K/m}\)</span>:</p><ul><li><strong><code>'constant'</code> (<code>extrap_type == 0</code>):</strong> <span class="math inline">\(\Delta T = \mathbf{0.0^\circ\text{C}}\)</span> <span class="math inline">\(\rightarrow T(0) = 5.0^\circ\text{C}\)</span></li><li><strong><code>'lapse-rate'</code> (<code>extrap_type == 2</code>, <span class="math inline">\(-0.0065\text{ K/m}\)</span>):</strong> <span class="math inline">\(\Delta T = (-0.0065) \times (-325) \approx \mathbf{+2.1^\circ\text{C}}\)</span> <span class="math inline">\(\rightarrow T(0) \approx 7.1^\circ\text{C}\)</span></li><li><strong><code>'linear'</code> (<code>extrap_type == 1</code>):</strong> <span class="math inline">\(\Delta T = (+0.00154) \times (-325) \approx \mathbf{-0.5^\circ\text{C}}\)</span> <span class="math inline">\(\rightarrow T(0) \approx 4.5^\circ\text{C}\)</span></li></ul><h4 id="case-b-strong-low-level-inversion-in-a-high-pressure-system-t_1000-2.0circtextc-t_925-9.0circtextc">Case B: Strong Low-Level Inversion in a High-Pressure System (<span class="math inline">\(T_{1000} = 2.0^\circ\text{C}\)</span>, <span class="math inline">\(T_{925} = 9.0^\circ\text{C}\)</span>)</h4><p>High-pressure systems frequently trap cold air near the surface beneath a strong inversion, giving <span class="math inline">\(\Gamma_{\text{lin}} = (9.0 - 2.0)/650 \approx +0.0108\text{ K/m}\)</span> (<span class="math inline">\(+10.8\text{ K/km}\)</span>):</p><ul><li><strong><code>'constant'</code> (<code>extrap_type == 0</code>):</strong> <span class="math inline">\(\Delta T = \mathbf{0.0^\circ\text{C}}\)</span> <span class="math inline">\(\rightarrow T(0) = 2.0^\circ\text{C}\)</span></li><li><strong><code>'lapse-rate'</code> (<code>extrap_type == 2</code>):</strong> <span class="math inline">\(\Delta T = (-0.0065) \times (-325) \approx \mathbf{+2.1^\circ\text{C}}\)</span> <span class="math inline">\(\rightarrow T(0) \approx 4.1^\circ\text{C}\)</span></li><li><strong><code>'linear'</code> (<code>extrap_type == 1</code>):</strong> <span class="math inline">\(\Delta T = (+0.0108) \times (-325) \approx \mathbf{-3.5^\circ\text{C}}\)</span> <span class="math inline">\(\rightarrow T(0) \approx -1.5^\circ\text{C}\)</span></li></ul><hr /><h3 id="summary-table-delta-t-from-1000-hpa-to-z-0text-m-at-p_textsfc-1040text-hpa-delta-z-approx--325text-m">Summary Table (<span class="math inline">\(\Delta T\)</span> from <code>1000 hPa</code> to <span class="math inline">\(z = 0\text{ m}\)</span> at <span class="math inline">\(p_{\text{sfc}} = 1040\text{ hPa}\)</span>, <span class="math inline">\(\Delta z \approx -325\text{ m}\)</span>)</h3><table><thead><tr class="header"><th>Method (<code>config_extrap_airtemp</code>)</th><th>Formula Applied (<span class="math inline">\(\Delta z = z - z_{1000}\)</span>)</th><th>Case A: Mild Inversion (<span class="math inline">\(T_{1000}=5^\circ\text{C}, T_{925}=6^\circ\text{C}\)</span>)</th><th>Case B: Strong Inversion (<span class="math inline">\(T_{1000}=2^\circ\text{C}, T_{925}=9^\circ\text{C}\)</span>)</th><th>Upward Extrapolation (<span class="math inline">\(\ge z_{10\text{hPa}}\)</span>)</th></tr></thead><tbody><tr class="odd"><td><strong><code>'constant'</code></strong> (<code>0</code>)</td><td><span class="math inline">\(\Delta T = 0\)</span></td><td><strong><span class="math inline">\(\approx 0.0^\circ\text{C}\)</span></strong></td><td><strong><span class="math inline">\(\approx 0.0^\circ\text{C}\)</span></strong></td><td><span class="math inline">\(\Delta T = 0^\circ\text{C}\)</span> (flat above <code>10 hPa</code>)</td></tr><tr class="even"><td><strong><code>'lapse-rate'</code></strong> (<code>2</code>)</td><td><span class="math inline">\(\Delta T = -0.0065\,\Delta z\)</span></td><td><strong><span class="math inline">\(\approx +2.1^\circ\text{C}\)</span></strong></td><td><strong><span class="math inline">\(\approx +2.1^\circ\text{C}\)</span></strong></td><td>Not implemented (aborts if <span class="math inline">\(z \ge z_{nz}\)</span>)</td></tr><tr class="odd"><td><strong><code>'linear'</code></strong> (<code>1</code>)</td><td><span class="math inline">\(\Delta T = \frac{T_{925}-T_{1000}}{z_{925}-z_{1000}}\,\Delta z\)</span></td><td><strong><span class="math inline">\(\approx -0.5^\circ\text{C}\)</span></strong></td><td><strong><span class="math inline">\(\approx -3.5^\circ\text{C}\)</span></strong></td><td>Uses <code>10 hPa</code>–<code>50 hPa</code> gradient if <span class="math inline">\(z &gt; z_{10\text{hPa}}\)</span></td></tr></tbody></table><h3 id="key-takeaway-for-1040text-hpa">Key Takeaway for <span class="math inline">\(1040\text{ hPa}\)</span></h3><p>Under a strong inversion in a <span class="math inline">\(1040\text{ hPa}\)</span> high-pressure system, <strong><code>'linear'</code></strong> can pull the extrapolated near-surface temperature <strong><span class="math inline">\(\sim 5\text{–}6^\circ\text{C}\)</span> colder</strong> than <strong><code>'lapse-rate'</code></strong> (<span class="math inline">\(\approx -3.5^\circ\text{C}\)</span> vs. <span class="math inline">\(+2.1^\circ\text{C}\)</span> change from <code>1000 hPa</code>), whereas <strong><code>'constant'</code></strong> stays fixed at <span class="math inline">\(0^\circ\text{C}\)</span> change.</p>]]></content>
     
     
     <categories>
@@ -20,11 +49,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -49,11 +78,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>HKO</tag>
       
@@ -144,11 +173,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -173,11 +202,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -202,11 +231,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -274,13 +303,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>OpenFOAM</tag>
       
@@ -315,11 +344,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -381,11 +410,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>CMA</tag>
       
@@ -435,11 +464,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -606,11 +635,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>DA</tag>
       
@@ -639,11 +668,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -668,11 +697,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>Microphysics</tag>
       
@@ -699,11 +728,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>NaN</tag>
       
@@ -732,11 +761,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -833,11 +862,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>TKE</tag>
       
@@ -874,13 +903,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
+      <tag>slurm</tag>
       
       <tag>HPC</tag>
       
       <tag>NWP</tag>
       
-      <tag>slurm</tag>
+      <tag>WRF</tag>
       
       <tag>sinfo</tag>
       
@@ -909,9 +938,9 @@
       
       <tag>WRF</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>ECMWF</tag>
       
@@ -942,11 +971,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>CMA</tag>
       
@@ -979,11 +1008,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -1024,11 +1053,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -1067,11 +1096,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -1174,11 +1203,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -1300,11 +1329,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -1339,11 +1368,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -1475,11 +1504,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -1555,11 +1584,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -1617,11 +1646,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>SMIOL</tag>
       
@@ -1648,11 +1677,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>Tangential Velocity</tag>
       
@@ -1679,11 +1708,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>HKO</tag>
       
@@ -1755,11 +1784,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>Water Vapor Budget Equation</tag>
       
@@ -1790,11 +1819,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>HKO</tag>
       
@@ -1827,9 +1856,9 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
       
       <tag>MAPS</tag>
       
@@ -1860,11 +1889,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>ERA5</tag>
       
@@ -1893,11 +1922,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -1944,11 +1973,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -2150,11 +2179,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>ECMWF</tag>
       
@@ -2216,11 +2245,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -2253,11 +2282,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -2294,9 +2323,9 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>NWP</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>HKO</tag>
       
@@ -2331,9 +2360,9 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
       
       <tag>ERA5</tag>
       
@@ -2362,11 +2391,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -2440,11 +2469,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -2485,11 +2514,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>Boussinesq</tag>
       
@@ -2553,9 +2582,9 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>NWP</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>meshDensity</tag>
       
@@ -2586,9 +2615,9 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
       
       <tag>MAPS</tag>
       
@@ -2617,9 +2646,9 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
       
       <tag>MAPS</tag>
       
@@ -2646,11 +2675,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -2695,9 +2724,9 @@
       
       <tag>WRF</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -2734,11 +2763,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -2773,11 +2802,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -2812,11 +2841,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>MMM</tag>
       
@@ -2843,11 +2872,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>diffusion</tag>
       
@@ -2874,11 +2903,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>HKO</tag>
       
@@ -2909,11 +2938,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>HKO</tag>
       
@@ -2946,9 +2975,9 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>NWP</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>HKO</tag>
       
@@ -2983,11 +3012,11 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
       
       <tag>domain</tag>
       
@@ -3020,9 +3049,9 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
       
       <tag>MAPS</tag>
       
@@ -3076,17 +3105,17 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
       
-      <tag>NWP</tag>
-      
-      <tag>PGW</tag>
-      
       <tag>GFS</tag>
       
       <tag>ERA5</tag>
+      
+      <tag>PGW</tag>
       
       <tag>GRIB</tag>
       
@@ -3121,11 +3150,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>Urban</tag>
       
@@ -3158,11 +3187,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>FDDA</tag>
       
@@ -3191,11 +3220,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>partition</tag>
       
@@ -3230,13 +3259,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>NWP</tag>
       
+      <tag>WRF</tag>
+      
       <tag>Installation</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Urban</tag>
       
@@ -3267,11 +3296,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>Climate</tag>
       
@@ -3298,9 +3327,9 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>NWP</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -3325,15 +3354,15 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
       
       <tag>WPS</tag>
       
       <tag>Installation</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Intel OneAPI</tag>
       
@@ -3364,11 +3393,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>partition</tag>
       
@@ -3403,11 +3432,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -3440,11 +3469,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -3473,11 +3502,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>DA</tag>
       
@@ -3518,11 +3547,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>PBL</tag>
       
@@ -3549,9 +3578,9 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
       
       <tag>MAPS</tag>
       
@@ -3578,11 +3607,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>cloud fraction</tag>
       
@@ -3611,9 +3640,9 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
       
       <tag>MAPS</tag>
       
@@ -3640,9 +3669,9 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
       
       <tag>MAPS</tag>
       
@@ -3669,11 +3698,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -3698,11 +3727,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -3727,11 +3756,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -3756,11 +3785,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>Meteorology</tag>
       
@@ -3791,11 +3820,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -3853,11 +3882,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>CCPP</tag>
       
@@ -3884,11 +3913,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>TKE</tag>
       
@@ -3919,11 +3948,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -3948,11 +3977,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>ecFlow</tag>
       
@@ -4086,11 +4115,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>mesh generation</tag>
       
@@ -4125,11 +4154,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>mesh generation</tag>
       
@@ -4164,11 +4193,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>Meteorology</tag>
       
@@ -4203,11 +4232,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>HKO</tag>
       
@@ -4236,11 +4265,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -4265,13 +4294,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>PGW</tag>
       
@@ -4298,13 +4327,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Linux</tag>
       
@@ -4333,13 +4362,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Noah surface scheme</tag>
       
@@ -4395,13 +4424,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>mesh generation</tag>
       
@@ -4432,13 +4461,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>UCM</tag>
       
@@ -4465,13 +4494,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>NWP</tag>
       
+      <tag>WRF</tag>
+      
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>GFS</tag>
       
@@ -4510,11 +4539,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>HKO</tag>
       
@@ -4547,11 +4576,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>CMA</tag>
       
@@ -4582,11 +4611,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>DA</tag>
       
@@ -4619,11 +4648,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>DA</tag>
       
@@ -4656,11 +4685,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>DA</tag>
       
@@ -4722,11 +4751,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>Precipitation</tag>
       
@@ -4786,11 +4815,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>IC</tag>
       
@@ -4819,11 +4848,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>FDDA</tag>
       
@@ -4885,11 +4914,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -4922,11 +4951,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -4959,11 +4988,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>DA</tag>
       
@@ -4992,11 +5021,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -5021,11 +5050,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -5056,11 +5085,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -5093,11 +5122,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -5126,11 +5155,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>PINN</tag>
       
@@ -5163,11 +5192,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -5198,11 +5227,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -5231,13 +5260,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>HKO</tag>
       
@@ -5270,11 +5299,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>mesh generation</tag>
       
@@ -5303,17 +5332,17 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
       
-      <tag>NWP</tag>
-      
-      <tag>PGW</tag>
-      
       <tag>GFS</tag>
       
       <tag>ERA5</tag>
+      
+      <tag>PGW</tag>
       
       <tag>GRIB</tag>
       
@@ -5344,11 +5373,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -5377,11 +5406,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>GFS</tag>
       
@@ -5410,17 +5439,17 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
       
-      <tag>NWP</tag>
-      
-      <tag>PGW</tag>
-      
       <tag>GFS</tag>
       
       <tag>ERA5</tag>
+      
+      <tag>PGW</tag>
       
       <tag>GRIB</tag>
       
@@ -5447,17 +5476,17 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
       
-      <tag>NWP</tag>
-      
-      <tag>PGW</tag>
-      
       <tag>GFS</tag>
       
       <tag>ERA5</tag>
+      
+      <tag>PGW</tag>
       
       <tag>GRIB</tag>
       
@@ -5488,17 +5517,17 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
       
-      <tag>NWP</tag>
-      
-      <tag>PGW</tag>
-      
       <tag>GFS</tag>
       
       <tag>ERA5</tag>
+      
+      <tag>PGW</tag>
       
       <tag>NetCDF</tag>
       
@@ -5531,17 +5560,17 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
       
-      <tag>NWP</tag>
-      
-      <tag>PGW</tag>
-      
       <tag>GFS</tag>
       
       <tag>ERA5</tag>
+      
+      <tag>PGW</tag>
       
       <tag>NetCDF</tag>
       
@@ -5576,17 +5605,17 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
       
-      <tag>NWP</tag>
-      
-      <tag>PGW</tag>
-      
       <tag>GFS</tag>
       
       <tag>ERA5</tag>
+      
+      <tag>PGW</tag>
       
       <tag>GRIB</tag>
       
@@ -5648,17 +5677,17 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
       
-      <tag>NWP</tag>
-      
-      <tag>PGW</tag>
-      
       <tag>GFS</tag>
       
       <tag>ERA5</tag>
+      
+      <tag>PGW</tag>
       
       <tag>GRIB</tag>
       
@@ -5877,13 +5906,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>UCM</tag>
       
@@ -5910,13 +5939,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>UCM</tag>
       
@@ -6044,13 +6073,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>MPI</tag>
       
@@ -6110,11 +6139,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>DA</tag>
       
@@ -6817,13 +6846,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -6848,13 +6877,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>MPI</tag>
       
@@ -6885,13 +6914,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -7153,9 +7182,9 @@
       
       <tag>WRF</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -7240,11 +7269,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -7345,9 +7374,9 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
       
       <tag>MAPS</tag>
       
@@ -7376,9 +7405,9 @@
       
       <tag>WRF</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -7407,9 +7436,9 @@
       
       <tag>WRF</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -7440,11 +7469,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -7469,11 +7498,11 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
       
       <tag>WPS</tag>
       
@@ -7500,13 +7529,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -7531,11 +7560,11 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
       
     </tags>
     
@@ -7560,9 +7589,9 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
       
     </tags>
     
@@ -7799,11 +7828,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>ECMWF</tag>
       
@@ -7872,11 +7901,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -7934,11 +7963,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -8109,11 +8138,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>Google</tag>
       
@@ -8140,11 +8169,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
     </tags>
     
@@ -8169,11 +8198,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>PGW</tag>
       
@@ -8200,11 +8229,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>PGW</tag>
       
@@ -8231,11 +8260,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>PGW</tag>
       
@@ -8262,11 +8291,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>DA</tag>
       
@@ -8430,11 +8459,11 @@
     
     <tags>
       
+      <tag>NWP</tag>
+      
       <tag>WRF</tag>
       
       <tag>MPAS</tag>
-      
-      <tag>NWP</tag>
       
       <tag>DA</tag>
       
@@ -8463,9 +8492,9 @@
       
       <tag>WRF</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -8502,9 +8531,9 @@
       
       <tag>WRF</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -8535,15 +8564,15 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>NWP</tag>
       
       <tag>gnu</tag>
       
+      <tag>WRF</tag>
+      
       <tag>Installation</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>DA</tag>
       
@@ -8792,9 +8821,9 @@
       
       <tag>WRF</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>Installation</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Micromamba</tag>
       
@@ -8983,9 +9012,9 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>Installation</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>Spack</tag>
       
@@ -9255,9 +9284,9 @@
     
     <tags>
       
-      <tag>MPAS</tag>
-      
       <tag>Installation</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -9558,9 +9587,9 @@
       
       <tag>WRF</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>tile files</tag>
       
@@ -9782,9 +9811,9 @@
       
       <tag>WRF</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -9842,9 +9871,9 @@
       
       <tag>WRF</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -9929,9 +9958,9 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
       <tag>HPC</tag>
+      
+      <tag>WRF</tag>
       
     </tags>
     
@@ -9956,13 +9985,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
-      <tag>MPAS</tag>
-      
       <tag>HPC</tag>
       
+      <tag>WRF</tag>
+      
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
     </tags>
     
@@ -10016,9 +10045,9 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
       <tag>NWP</tag>
+      
+      <tag>WRF</tag>
       
       <tag>WPS</tag>
       
@@ -10109,9 +10138,9 @@
       
       <tag>WRF</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -10283,9 +10312,9 @@
       
       <tag>WRF</tag>
       
-      <tag>MPAS</tag>
-      
       <tag>WPS</tag>
+      
+      <tag>MPAS</tag>
       
       <tag>IC/BC</tag>
       
@@ -10432,13 +10461,13 @@
     
     <tags>
       
-      <tag>WRF</tag>
-      
       <tag>NWP</tag>
       
       <tag>gnu</tag>
       
       <tag>gcc</tag>
+      
+      <tag>WRF</tag>
       
       <tag>WPS</tag>
       
@@ -10467,11 +10496,11 @@
     
     <tags>
       
+      <tag>slurm</tag>
+      
       <tag>HPC</tag>
       
       <tag>NWP</tag>
-      
-      <tag>slurm</tag>
       
     </tags>
     
