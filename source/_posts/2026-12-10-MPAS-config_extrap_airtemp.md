@@ -17,6 +17,10 @@ banner_img: https://i.imgur.com/3YVpwei.jpeg
 
 ---
 
+- <https://github.com/MPAS-Dev/MPAS-Model/blob/master/src/core_init_atmosphere/mpas_init_atm_vinterp.F>
+
+---
+
 ![](https://i.imgur.com/3YVpwei.jpeg)
 
 # config_extrap_airtemp
