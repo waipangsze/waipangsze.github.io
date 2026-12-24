@@ -36,6 +36,8 @@ export timestep="90" # 324s is 6x but in drder to match timing of fdda then set 
 ![](https://i.imgur.com/w5tPsFI.png)
 {% endgi %}
 
+- 目前的landuse顯然有誤；針對香港地區，必須重新建立一套解析度達 200 公尺的合適landuse，特別是針對香港機場三跑的部分。
+
 {% gi 4 2-2 %}
 ![](https://i.imgur.com/Hb9GM6P.gif)
 ![](https://i.imgur.com/tAc40XP.gif)
