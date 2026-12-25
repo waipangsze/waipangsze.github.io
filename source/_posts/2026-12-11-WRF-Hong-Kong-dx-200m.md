@@ -13,6 +13,8 @@ index_img: https://i.imgur.com/w5tPsFI.png
 banner_img: https://i.imgur.com/w5tPsFI.png
 ---
 
+# namelist setup
+
 ```namelist.wps
 export MAX_DOM="4"
 
@@ -29,6 +31,8 @@ export timestep="90" # 324s is 6x but in drder to match timing of fdda then set 
 
 ![](https://i.imgur.com/i3St0e1.png)
 
+# geo_em.d0*
+
 {% gi 4 2-2 %}
 ![](https://i.imgur.com/xtyIMCs.png)
 ![](https://i.imgur.com/1xNHi9Z.png)
@@ -39,13 +43,21 @@ export timestep="90" # 324s is 6x but in drder to match timing of fdda then set 
 - 目前的landuse顯然有誤；針對香港地區，必須重新建立一套解析度達 200 公尺的合適landuse，特別是針對香港機場三跑的部分。
 
 {% gi 4 2-2 %}
+![](https://i.imgur.com/c9uUz85.png)
+![](https://i.imgur.com/TwfBtOd.png)
+{% endgi %}
+
+
+# Results
+
+{% gi 4 2-2 %}
 ![](https://i.imgur.com/Hb9GM6P.gif)
 ![](https://i.imgur.com/tAc40XP.gif)
 ![](https://i.imgur.com/ypYnN4k.gif)
 ![](https://i.imgur.com/ZEwjXh7.gif)
 {% endgi %}
 
-# Zoom in HKIA (dx=200m)
+## Zoom in HKIA (dx=200m)
 {% gi 4 2-2 %}
 ![](https://i.imgur.com/VJcWfIe.gif)
 ![](https://i.imgur.com/92VbPkJ.png)
